@@ -172,11 +172,11 @@ tetris_html = """
   }
 
   .vista-ctrl-btn:active {
-    background: linear-gradient(to bottom, #f59e00 0%, #de8000 49.5%, #c76800 50.5%, #a85200 100%);
-    border-color: #8f4700;
+    background: linear-gradient(to bottom, #ffbd2e 0%, #f59c00 49.5%, #e38600 50.5%, #c76b00 100%);
+    border-color: #9e5300;
     color: #071324;
-    box-shadow: inset 0 2px 4px rgba(55, 22, 0, 0.65),
-                inset 0 1px 0 rgba(255, 235, 175, 0.55);
+    box-shadow: inset 0 1.5px 3px rgba(95, 42, 0, 0.45),
+                inset 0 1px 0 rgba(255, 240, 185, 0.7);
   }
 
   .window-body {
@@ -266,13 +266,13 @@ tetris_html = """
     line-height: 1.5;
   }
 
-  /* Windows Vista / 7 Buttons with Exact Hovered & Pressed States */
+  /* Windows Vista / 7 Buttons — Clean Top Rim, No Fake Inner White Border, Softer Pressed Tone */
   .vista-btn {
     background: linear-gradient(to bottom, #f5faff 0%, #d2e7fc 44%, #a8cef4 84%, #8bbceb 100%);
     border: 1px solid #4283c2;
     border-radius: 5px;
-    box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.95), 
-                inset 0 -1px 1px rgba(20, 80, 145, 0.22);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 
+                inset 0 -1px 1px rgba(20, 80, 145, 0.18);
     color: #071324;
     font-family: 'Segoe UI', Tahoma, sans-serif;
     font-size: 11px;
@@ -290,18 +290,17 @@ tetris_html = """
     background: linear-gradient(to bottom, #fffce3 0%, #ffef99 49.5%, #ffd026 50.5%, #f59c00 100%);
     border-color: #d98200;
     color: #071324;
-    box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
-                inset 0 0 0 1px rgba(255, 245, 175, 0.65),
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95),
                 0 0 10px rgba(255, 198, 25, 0.72),
                 0 0 4px rgba(245, 165, 0, 0.45);
   }
 
   .vista-btn:active {
-    background: linear-gradient(to bottom, #f59c00 0%, #de7e00 49.5%, #c76600 50.5%, #a85200 100%);
-    border-color: #8f4700;
+    background: linear-gradient(to bottom, #ffbd2e 0%, #f59c00 49.5%, #e38600 50.5%, #c76b00 100%);
+    border-color: #9e5300;
     color: #071324;
-    box-shadow: inset 0 2px 5px rgba(55, 22, 0, 0.65),
-                inset 0 1.5px 0 rgba(255, 235, 175, 0.55);
+    box-shadow: inset 0 1.5px 3px rgba(95, 42, 0, 0.45),
+                inset 0 1px 0 rgba(255, 240, 185, 0.7);
   }
 
   /* Mobile Touch Controls Bar — Sleek 2010s Glass Dock */
