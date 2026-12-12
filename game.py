@@ -160,23 +160,23 @@ tetris_html = """
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
     text-shadow: none;
     user-select: none;
-    transition: transform 0.1s ease, box-shadow 0.12s ease, background 0.12s ease, border-color 0.12s ease;
+    transition: box-shadow 0.1s ease, background 0.1s ease, border-color 0.1s ease;
   }
 
   .vista-ctrl-btn:hover {
-    background: linear-gradient(to bottom, #fffef6 0%, #ffea96 48%, #ffc42e 86%, #ffde6b 100%);
-    border-color: #d48e08;
-    color: #0d1f33;
-    transform: translateY(-0.5px);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1),
-                inset 0 -1px 1px rgba(140, 80, 0, 0.22);
+    background: linear-gradient(to bottom, #fffbe0 0%, #fff099 49.5%, #ffd22e 50.5%, #f59e00 100%);
+    border-color: #d98200;
+    color: #071324;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95),
+                0 0 7px rgba(255, 198, 25, 0.75);
   }
 
   .vista-ctrl-btn:active {
-    background: linear-gradient(to bottom, #d18b10 0%, #eba622 48%, #ffc338 86%, #ffe17d 100%);
-    border-color: #875503;
-    transform: translateY(0.5px);
-    box-shadow: inset 0 2px 4px rgba(50, 24, 0, 0.52);
+    background: linear-gradient(to bottom, #f59e00 0%, #de8000 49.5%, #c76800 50.5%, #a85200 100%);
+    border-color: #8f4700;
+    color: #071324;
+    box-shadow: inset 0 2px 4px rgba(55, 22, 0, 0.65),
+                inset 0 1px 0 rgba(255, 235, 175, 0.55);
   }
 
   .window-body {
@@ -266,14 +266,14 @@ tetris_html = """
     line-height: 1.5;
   }
 
-  /* Windows Vista Pill Buttons — Crisp Gradient & Gold Hover Without Side Glow */
+  /* Windows Vista / 7 Buttons with Exact Hovered & Pressed States */
   .vista-btn {
     background: linear-gradient(to bottom, #f5faff 0%, #d2e7fc 44%, #a8cef4 84%, #8bbceb 100%);
     border: 1px solid #4283c2;
     border-radius: 5px;
     box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.95), 
                 inset 0 -1px 1px rgba(20, 80, 145, 0.22);
-    color: #09213b;
+    color: #071324;
     font-family: 'Segoe UI', Tahoma, sans-serif;
     font-size: 11px;
     font-weight: 700;
@@ -281,26 +281,27 @@ tetris_html = """
     cursor: pointer;
     width: 100%;
     text-align: center;
-    transition: transform 0.1s ease, box-shadow 0.12s ease, background 0.12s ease, border-color 0.12s ease;
+    transition: box-shadow 0.1s ease, background 0.1s ease, border-color 0.1s ease;
     margin-bottom: 5px;
     user-select: none;
   }
 
   .vista-btn:hover {
-    background: linear-gradient(to bottom, #fffef7 0%, #ffeba0 44%, #ffc533 84%, #ffdc69 100%);
-    border-color: #d48e08;
-    color: #081b30;
-    transform: translateY(-0.5px);
-    box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 1), 
-                inset 0 -1px 2px rgba(155, 92, 0, 0.25);
+    background: linear-gradient(to bottom, #fffce3 0%, #ffef99 49.5%, #ffd026 50.5%, #f59c00 100%);
+    border-color: #d98200;
+    color: #071324;
+    box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
+                inset 0 0 0 1px rgba(255, 245, 175, 0.65),
+                0 0 10px rgba(255, 198, 25, 0.72),
+                0 0 4px rgba(245, 165, 0, 0.45);
   }
 
   .vista-btn:active {
-    background: linear-gradient(to bottom, #d18b10 0%, #eba622 44%, #ffc338 84%, #ffe17d 100%);
-    border-color: #875503;
-    transform: translateY(0.5px);
-    box-shadow: inset 0 2px 5px rgba(50, 24, 0, 0.55),
-                inset 0 -1px 1px rgba(255, 255, 255, 0.55);
+    background: linear-gradient(to bottom, #f59c00 0%, #de7e00 49.5%, #c76600 50.5%, #a85200 100%);
+    border-color: #8f4700;
+    color: #071324;
+    box-shadow: inset 0 2px 5px rgba(55, 22, 0, 0.65),
+                inset 0 1.5px 0 rgba(255, 235, 175, 0.55);
   }
 
   /* Mobile Touch Controls Bar — Sleek 2010s Glass Dock */
