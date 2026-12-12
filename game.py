@@ -114,24 +114,24 @@ tetris_html = """
     font-family: 'Segoe UI', sans-serif;
     color: #1e395b;
     cursor: pointer;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.95), 0 1px 2px rgba(0,0,0,0.15);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.95), 0 1px 2px rgba(0,0,0,0.14);
     text-shadow: none;
     user-select: none;
-    transition: transform 0.05s ease, box-shadow 0.05s ease, background 0.08s ease;
+    transition: transform 0.06s ease, box-shadow 0.08s ease, background 0.1s ease;
   }
 
   .vista-ctrl-btn:hover {
-    background: linear-gradient(to bottom, #fffdf2 0%, #ffe9a6 48%, #ffd15c 49%, #fff2c2 100%);
-    border-color: #d99b16;
-    color: #1a2c42;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,1), 0 0 5px rgba(255, 200, 60, 0.7);
+    background: linear-gradient(to bottom, #ffffff 0%, #eaf5ff 48%, #c9e4ff 49%, #e4f2ff 100%);
+    border-color: #2b75b8;
+    color: #0b294a;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,1), 0 1px 4px rgba(35, 125, 215, 0.32);
   }
 
   .vista-ctrl-btn:active {
-    background: linear-gradient(to bottom, #e6a82e 0%, #f5c351 48%, #ffd875 49%, #ffeaad 100%);
-    border-color: #9e6b08;
+    background: linear-gradient(to bottom, #9ac6ee 0%, #bddcf8 48%, #d7ebfd 49%, #ebf6ff 100%);
+    border-color: #2c6294;
     transform: translateY(1px);
-    box-shadow: inset 0 2px 5px rgba(65, 35, 0, 0.55), inset 0 0 2px rgba(0,0,0,0.3);
+    box-shadow: inset 0 1px 3px rgba(10, 45, 85, 0.35);
   }
 
   .window-body {
@@ -201,15 +201,15 @@ tetris_html = """
     font-weight: 400;
   }
 
-  /* Vista Buttons */
+  /* Frutiger Aero Glass Buttons */
   .vista-btn {
-    background: linear-gradient(to bottom, #ffffff 0%, #f4f9ff 45%, #d4e7fc 50%, #9bc6f3 100%);
-    border: 1px solid #3c7fb1;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.96) 0%, rgba(226, 243, 255, 0.85) 48%, rgba(162, 210, 250, 0.88) 50%, rgba(212, 238, 255, 0.95) 100%);
+    border: 1px solid #3b7db5;
     border-radius: 4px;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1), 
-                inset 0 -1px 2px rgba(0, 50, 100, 0.2),
-                0 2px 4px rgba(0, 0, 0, 0.15);
-    color: #1e395b;
+                inset 0 -1px 1px rgba(25, 85, 145, 0.18),
+                0 2px 4px rgba(10, 40, 80, 0.15);
+    color: #122d4d;
     font-family: 'Segoe UI', Tahoma, sans-serif;
     font-size: 11px;
     font-weight: 700;
@@ -217,26 +217,26 @@ tetris_html = """
     cursor: pointer;
     width: 100%;
     text-align: center;
-    transition: transform 0.05s ease, box-shadow 0.08s ease, background 0.08s ease;
+    transition: transform 0.06s ease, box-shadow 0.08s ease, background 0.1s ease;
     margin-bottom: 5px;
     user-select: none;
   }
 
   .vista-btn:hover {
-    background: linear-gradient(to bottom, #fffef7 0%, #fff0bd 45%, #ffd970 50%, #ffbe3b 100%);
-    border-color: #d49415;
-    color: #12263a;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 1) 0%, rgba(235, 248, 255, 0.95) 48%, rgba(145, 206, 252, 0.92) 50%, rgba(205, 236, 255, 0.98) 100%);
+    border-color: #256aa8;
+    color: #081e38;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1), 
-                inset 0 -1px 2px rgba(140, 85, 0, 0.25),
-                0 2px 6px rgba(220, 150, 0, 0.35);
+                inset 0 -1px 2px rgba(20, 90, 160, 0.25),
+                0 2px 6px rgba(25, 115, 205, 0.28);
   }
 
   .vista-btn:active {
-    background: linear-gradient(to bottom, #df9d1f 0%, #f3be46 45%, #ffd66b 50%, #ffe8a3 100%);
-    border-color: #8f5e06;
+    background: linear-gradient(to bottom, rgba(148, 198, 238, 0.92) 0%, rgba(184, 222, 250, 0.9) 48%, rgba(212, 236, 254, 0.92) 50%, rgba(235, 247, 255, 0.96) 100%);
+    border-color: #2b5e8c;
     transform: translateY(1px);
-    box-shadow: inset 0 2px 6px rgba(55, 28, 0, 0.6),
-                inset 0 -1px 1px rgba(255, 255, 255, 0.5);
+    box-shadow: inset 0 1px 3px rgba(10, 42, 78, 0.35),
+                inset 0 -1px 1px rgba(255, 255, 255, 0.7);
   }
 
   /* Mobile Touch Controls Bar (Fully inside window, no clipping) */
@@ -251,16 +251,16 @@ tetris_html = """
     align-items: center;
   }
 
-  /* Borderless Aero Spheres with deep click depth */
+  /* Glossy Frutiger Aero Spheres (warm amber/cyan orb feel, subtle depth) */
   .aero-circle-btn {
     width: 50px;
     height: 50px;
     border-radius: 50%;
-    background: radial-gradient(circle at 45% 25%, #7ac5ff 0%, #1e7bd6 50%, #083c84 100%);
-    border: none;
-    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.45), 
-                inset 0 3px 6px rgba(255, 255, 255, 0.95), 
-                inset 0 -4px 6px rgba(0, 25, 80, 0.8);
+    background: radial-gradient(circle at 38% 24%, rgba(255, 255, 255, 0.95) 0%, rgba(135, 212, 255, 0.92) 26%, rgba(30, 130, 220, 0.95) 68%, rgba(12, 68, 145, 0.98) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    box-shadow: 0 3px 8px rgba(8, 35, 75, 0.32), 
+                inset 0 2px 4px rgba(255, 255, 255, 0.9), 
+                inset 0 -2px 4px rgba(8, 35, 85, 0.55);
     color: white;
     font-size: 19px;
     font-weight: bold;
@@ -270,22 +270,23 @@ tetris_html = """
     cursor: pointer;
     user-select: none;
     -webkit-tap-highlight-color: transparent;
-    text-shadow: 0 1px 2px rgba(0,0,0,0.6);
-    transition: transform 0.05s ease, filter 0.05s ease, box-shadow 0.05s ease, background 0.08s ease;
+    text-shadow: 0 1px 2px rgba(0, 20, 50, 0.55);
+    transition: transform 0.06s ease, box-shadow 0.08s ease, background 0.12s ease;
   }
 
   .aero-circle-btn:hover {
-    background: radial-gradient(circle at 45% 25%, #fff6c2 0%, #ffbe2e 52%, #b86900 100%);
-    box-shadow: 0 5px 16px rgba(230, 155, 0, 0.55), 
-                inset 0 3px 6px rgba(255, 255, 255, 0.98), 
-                inset 0 -4px 6px rgba(90, 40, 0, 0.8);
+    background: radial-gradient(circle at 38% 24%, rgba(255, 255, 255, 0.98) 0%, rgba(255, 232, 155, 0.95) 28%, rgba(248, 182, 52, 0.96) 70%, rgba(196, 118, 12, 0.98) 100%);
+    border-color: rgba(255, 250, 220, 0.95);
+    box-shadow: 0 3px 10px rgba(140, 95, 10, 0.28), 
+                inset 0 2px 5px rgba(255, 255, 255, 0.95), 
+                inset 0 -2px 4px rgba(120, 65, 0, 0.5);
   }
 
   .aero-circle-btn:active {
-    transform: scale(0.88) translateY(4px);
-    background: radial-gradient(circle at 45% 35%, #e69d17 0%, #b56c00 55%, #592e00 100%);
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.65), 
-                inset 0 6px 12px rgba(35, 15, 0, 0.95);
+    transform: scale(0.93) translateY(2px);
+    background: radial-gradient(circle at 45% 35%, rgba(235, 175, 55, 0.95) 0%, rgba(210, 138, 22, 0.96) 65%, rgba(145, 82, 5, 0.98) 100%);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35), 
+                inset 0 2px 5px rgba(55, 25, 0, 0.65);
   }
 
   .dpad-group {
@@ -301,10 +302,10 @@ tetris_html = """
   /* Windows 7 Pulse Animation */
   @keyframes win7Pulse {
     0% {
-      box-shadow: 0 0 0 0 rgba(74, 144, 226, 0.7), inset 0 1px 0 rgba(255,255,255,1);
+      box-shadow: 0 0 0 0 rgba(74, 144, 226, 0.65), inset 0 1px 0 rgba(255,255,255,1);
     }
     70% {
-      box-shadow: 0 0 0 10px rgba(74, 144, 226, 0), inset 0 1px 0 rgba(255,255,255,1);
+      box-shadow: 0 0 0 8px rgba(74, 144, 226, 0), inset 0 1px 0 rgba(255,255,255,1);
     }
     100% {
       box-shadow: 0 0 0 0 rgba(74, 144, 226, 0), inset 0 1px 0 rgba(255,255,255,1);
