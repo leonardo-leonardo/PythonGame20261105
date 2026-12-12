@@ -64,11 +64,51 @@ tetris_html = """
     box-sizing: border-box;
     position: relative;
     overflow: hidden;
-    transition: width 0.18s ease, box-shadow 0.18s ease;
+    transform-origin: center center;
+    transition: width 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+                max-width 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.2s ease,
+                box-shadow 0.24s ease;
+  }
+
+  .window.expanding {
+    animation: aeroExpand 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .window.minimizing {
+    animation: aeroMinimize 0.24s cubic-bezier(0.36, 0, 0.66, -0.56) forwards;
+  }
+
+  @keyframes aeroExpand {
+    0% {
+      transform: scale(0.95);
+    }
+    55% {
+      transform: scale(1.02);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  @keyframes aeroMinimize {
+    0% {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(0.72) translateY(70px);
+    }
   }
 
   .window.maximized {
-    width: 620px;
+    width: 720px;
+    max-width: 96vw;
+    box-shadow: 0 32px 75px rgba(0, 5, 15, 0.92), 
+                inset 0 1px 0 rgba(255, 255, 255, 0.95),
+                0 0 0 1px rgba(30, 90, 160, 0.75);
   }
 
   .window.minimized .window-body,
@@ -145,10 +185,14 @@ tetris_html = """
     gap: 12px;
     background: linear-gradient(135deg, rgba(238, 246, 254, 0.8) 0%, rgba(205, 228, 250, 0.7) 100%);
     align-items: flex-start;
+    transition: padding 0.24s cubic-bezier(0.22, 1, 0.36, 1), gap 0.24s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .window.maximized .window-body {
+    padding: 18px 24px;
+    gap: 24px;
     justify-content: center;
+    align-items: center;
   }
 
   canvas {
@@ -156,6 +200,12 @@ tetris_html = """
     border: 2px solid #326ea6;
     border-radius: 4px;
     box-shadow: inset 0 0 15px rgba(0,0,0,0.95), 0 3px 10px rgba(10,35,70,0.25);
+    transition: width 0.26s cubic-bezier(0.22, 1, 0.36, 1), height 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .window.maximized canvas {
+    width: 320px;
+    height: 544px;
   }
 
   .side-panel {
@@ -163,6 +213,11 @@ tetris_html = """
     flex-direction: column;
     justify-content: space-between;
     width: 170px;
+    transition: width 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .window.maximized .side-panel {
+    width: 220px;
   }
 
   /* Larger Score and Level Vista Panels */
@@ -204,6 +259,11 @@ tetris_html = """
     border-top: 1px solid rgba(138, 180, 223, 0.6);
     padding-top: 6px;
     font-weight: 400;
+  }
+
+  .window.maximized .controls-hint {
+    font-size: 10px;
+    line-height: 1.5;
   }
 
   /* Windows Vista Pill Buttons — Crisp Gradient & Gold Hover Without Side Glow */
@@ -448,6 +508,10 @@ tetris_html = """
     canvas {
       width: 170px;
       height: 289px;
+    }
+    .window.maximized canvas {
+      width: 190px;
+      height: 323px;
     }
   }
 </style>
@@ -812,20 +876,39 @@ const minBtn = document.getElementById('minBtn');
 const maxBtn = document.getElementById('maxBtn');
 const closeBtn = document.getElementById('closeBtn');
 
+function triggerAnim(className, duration = 260) {
+    mainWindow.classList.remove('expanding', 'minimizing');
+    void mainWindow.offsetWidth;
+    mainWindow.classList.add(className);
+    setTimeout(() => mainWindow.classList.remove(className), duration);
+}
+
 minBtn.addEventListener('click', (e) => {
     e.stopPropagation();
-    const isNowMinimized = mainWindow.classList.toggle('minimized');
-    if (isNowMinimized && isRunning) {
+    if (mainWindow.classList.contains('minimized')) {
+        mainWindow.classList.remove('minimized');
+        triggerAnim('expanding', 260);
+        return;
+    }
+    if (isRunning) {
         isRunning = false;
         startBtn.innerText = "😊 START";
     }
+    triggerAnim('minimizing', 240);
+    setTimeout(() => {
+        mainWindow.classList.add('minimized');
+        mainWindow.classList.remove('minimizing');
+    }, 235);
 });
 
 maxBtn.addEventListener('click', (e) => {
     e.stopPropagation();
-    mainWindow.classList.remove('minimized');
+    if (mainWindow.classList.contains('minimized')) {
+        mainWindow.classList.remove('minimized');
+    }
     const isNowMax = mainWindow.classList.toggle('maximized');
     maxBtn.innerText = isNowMax ? "❐" : "🗖";
+    triggerAnim('expanding', 260);
 });
 
 closeBtn.addEventListener('click', (e) => {
