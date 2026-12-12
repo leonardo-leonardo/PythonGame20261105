@@ -77,14 +77,14 @@ tetris_html = """
   }
 
   .window-header {
-    background: linear-gradient(115deg, #e8f5ff 0%, #bfe2ff 36%, #88c5fa 72%, #5ca4eb 100%);
+    background: linear-gradient(to bottom, #e6f2fc 0%, #c6e0f8 45%, #a2cbf3 80%, #83b7ec 100%);
     padding: 6px 10px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 1px solid #3f82c4;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92);
-    color: #081e38;
+    border-bottom: 1px solid #5a94ce;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    color: #0b233d;
     font-weight: 600;
     font-size: 11px;
     white-space: nowrap;
@@ -127,16 +127,15 @@ tetris_html = """
     background: linear-gradient(to bottom, #fffef6 0%, #ffea96 48%, #ffc42e 86%, #ffde6b 100%);
     border-color: #d48e08;
     color: #0d1f33;
-    transform: translateY(-0.5px) scale(1.02);
+    transform: translateY(-0.5px);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1),
-                0 0 8px rgba(255, 190, 20, 0.78),
-                0 1px 3px rgba(120, 75, 0, 0.22);
+                inset 0 -1px 1px rgba(140, 80, 0, 0.22);
   }
 
   .vista-ctrl-btn:active {
     background: linear-gradient(to bottom, #d18b10 0%, #eba622 48%, #ffc338 86%, #ffe17d 100%);
     border-color: #875503;
-    transform: translateY(0.5px) scale(0.98);
+    transform: translateY(0.5px);
     box-shadow: inset 0 2px 4px rgba(50, 24, 0, 0.52);
   }
 
@@ -207,14 +206,13 @@ tetris_html = """
     font-weight: 400;
   }
 
-  /* Colorful Professional Aero Buttons with Subtle Lift & Gold Glow */
+  /* Windows Vista Pill Buttons — Crisp Gradient & Gold Hover Without Side Glow */
   .vista-btn {
-    background: linear-gradient(120deg, #f4faff 0%, #c7e5ff 42%, #8ec7fa 78%, #67b0f0 100%);
+    background: linear-gradient(to bottom, #f5faff 0%, #d2e7fc 44%, #a8cef4 84%, #8bbceb 100%);
     border: 1px solid #4283c2;
     border-radius: 5px;
     box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.95), 
-                inset 0 -1px 1px rgba(20, 80, 145, 0.22),
-                0 2px 4px rgba(12, 45, 85, 0.16);
+                inset 0 -1px 1px rgba(20, 80, 145, 0.22);
     color: #09213b;
     font-family: 'Segoe UI', Tahoma, sans-serif;
     font-size: 11px;
@@ -229,20 +227,18 @@ tetris_html = """
   }
 
   .vista-btn:hover {
-    background: linear-gradient(120deg, #fffef7 0%, #ffeba0 42%, #ffc533 78%, #ffdc69 100%);
+    background: linear-gradient(to bottom, #fffef7 0%, #ffeba0 44%, #ffc533 84%, #ffdc69 100%);
     border-color: #d48e08;
     color: #081b30;
-    transform: translateY(-0.5px) scale(1.01);
+    transform: translateY(-0.5px);
     box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 1), 
-                inset 0 -1px 2px rgba(155, 92, 0, 0.25),
-                0 0 10px rgba(255, 190, 20, 0.78),
-                0 2px 5px rgba(130, 80, 0, 0.24);
+                inset 0 -1px 2px rgba(155, 92, 0, 0.25);
   }
 
   .vista-btn:active {
-    background: linear-gradient(120deg, #d18b10 0%, #eba622 42%, #ffc338 78%, #ffe17d 100%);
+    background: linear-gradient(to bottom, #d18b10 0%, #eba622 44%, #ffc338 84%, #ffe17d 100%);
     border-color: #875503;
-    transform: translateY(0.5px) scale(0.985);
+    transform: translateY(0.5px);
     box-shadow: inset 0 2px 5px rgba(50, 24, 0, 0.55),
                 inset 0 -1px 1px rgba(255, 255, 255, 0.55);
   }
@@ -260,7 +256,7 @@ tetris_html = """
     align-items: center;
   }
 
-  /* Glossy Frutiger Aero Glass Orbs with Curved Specular Dome */
+  /* Glossy Frutiger Aero Glass Orbs with Curved Specular Dome (No Side Glow) */
   .aero-circle-btn {
     position: relative;
     width: 52px;
@@ -269,9 +265,7 @@ tetris_html = """
     background: radial-gradient(circle at 50% 85%, rgba(120, 240, 225, 0.68) 0%, transparent 55%),
                 radial-gradient(circle at 45% 28%, #9ce2ff 0%, #2093f0 48%, #0a52b5 88%, #06357a 100%);
     border: 1px solid #1762b5;
-    box-shadow: 0 3px 7px rgba(8, 35, 75, 0.35), 
-                0 1px 0 rgba(255, 255, 255, 0.85),
-                inset 0 2px 3px rgba(255, 255, 255, 0.92), 
+    box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.92), 
                 inset 0 -3px 5px rgba(5, 30, 80, 0.65);
     color: white;
     display: flex;
@@ -302,7 +296,7 @@ tetris_html = """
     z-index: 2;
     width: 24px;
     height: 24px;
-    filter: drop-shadow(0 1px 2px rgba(4, 24, 58, 0.75)) drop-shadow(0 0 2px rgba(255, 255, 255, 0.35));
+    filter: drop-shadow(0 1px 1px rgba(4, 24, 58, 0.7));
     transition: transform 0.1s ease;
   }
 
@@ -310,27 +304,16 @@ tetris_html = """
     background: radial-gradient(circle at 50% 85%, rgba(145, 255, 235, 0.85) 0%, transparent 58%),
                 radial-gradient(circle at 45% 28%, #c4eeff 0%, #32adff 48%, #0d66d4 88%, #084296 100%);
     border-color: #1477d4;
-    transform: translateY(-0.5px) scale(1.02);
-    box-shadow: 0 0 10px rgba(52, 185, 255, 0.78),
-                0 3px 8px rgba(10, 50, 110, 0.38), 
-                inset 0 2px 4px rgba(255, 255, 255, 0.98), 
+    transform: translateY(-0.5px);
+    box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.98), 
                 inset 0 -3px 5px rgba(8, 45, 110, 0.6);
   }
 
-  .aero-circle-btn:hover svg {
-    transform: scale(1.03);
-  }
-
   .aero-circle-btn:active {
-    transform: scale(0.96) translateY(1px);
+    transform: translateY(0.5px);
     background: radial-gradient(circle at 50% 85%, rgba(100, 215, 220, 0.55) 0%, transparent 55%),
                 radial-gradient(circle at 45% 35%, #5ab6f5 0%, #196ec4 52%, #08387d 100%);
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 
-                inset 0 2px 5px rgba(4, 20, 52, 0.68);
-  }
-
-  .aero-circle-btn:active svg {
-    transform: scale(0.97) translateY(0.5px);
+    box-shadow: inset 0 2px 5px rgba(4, 20, 52, 0.68);
   }
 
   .dpad-group {
@@ -394,14 +377,14 @@ tetris_html = """
   }
 
   .dialog-header {
-    background: linear-gradient(115deg, #e8f5ff 0%, #bfe2ff 40%, #88c5fa 78%, #5ca4eb 100%);
-    color: #081e38;
+    background: linear-gradient(to bottom, #e6f2fc 0%, #c6e0f8 45%, #a2cbf3 85%, #83b7ec 100%);
+    color: #0b233d;
     padding: 7px 10px;
     font-size: 11px;
     font-weight: 600;
     text-align: left;
-    border-bottom: 1px solid #3f82c4;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92);
+    border-bottom: 1px solid #5a94ce;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
   }
 
   .dialog-content {
