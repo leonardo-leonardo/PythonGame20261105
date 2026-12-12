@@ -8,7 +8,7 @@ st.markdown(
     """
     <style>
     .stApp {
-        background-color: #000000;
+        background: radial-gradient(ellipse at 50% 25%, #163254 0%, #0b192e 55%, #040914 100%) !important;
         overflow: hidden;
     }
     /* Prevent main page scrolling */
@@ -32,7 +32,9 @@ tetris_html = """
 <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   html, body {
-    background-color: #000000;
+    background: radial-gradient(ellipse at 25% 15%, rgba(45, 125, 210, 0.35) 0%, transparent 55%),
+                radial-gradient(ellipse at 80% 85%, rgba(20, 145, 185, 0.25) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 35%, #173559 0%, #0b1a30 58%, #040a14 100%);
     color: #1e395b;
     font-family: 'Segoe UI', Tahoma, sans-serif;
     display: flex;
@@ -54,7 +56,7 @@ tetris_html = """
     -webkit-backdrop-filter: blur(25px);
     border: 1px solid rgba(255, 255, 255, 0.95);
     border-radius: 8px 8px 6px 6px;
-    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.95), 
+    box-shadow: 0 25px 60px rgba(0, 5, 15, 0.85), 
                 inset 0 1px 0 rgba(255, 255, 255, 0.95),
                 0 0 0 1px rgba(30, 90, 160, 0.65);
     width: 480px;
@@ -240,55 +242,85 @@ tetris_html = """
                 inset 0 -1px 1px rgba(255, 255, 255, 0.55);
   }
 
-  /* Mobile Touch Controls Bar (Fully inside window, no clipping) */
+  /* Mobile Touch Controls Bar — Sleek 2010s Glass Dock */
   .mobile-touch-pad {
     display: none;
     width: 100%;
-    padding: 8px 12px 14px 12px;
-    background: linear-gradient(135deg, rgba(220, 238, 255, 0.9) 0%, rgba(185, 215, 248, 0.85) 100%);
-    border-top: 1px solid rgba(138, 180, 223, 0.8);
+    padding: 10px 14px 14px 14px;
+    background: linear-gradient(to bottom, rgba(235, 246, 255, 0.92) 0%, rgba(198, 224, 250, 0.88) 49%, rgba(176, 210, 246, 0.9) 50%, rgba(206, 230, 253, 0.95) 100%);
+    border-top: 1px solid rgba(112, 162, 214, 0.85);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
     box-sizing: border-box;
     justify-content: space-around;
     align-items: center;
   }
 
-  /* Glossy Frutiger Aero Control Orbs (No gold glow — bright Aero cyan/azure sheen) */
+  /* Glossy Frutiger Aero Glass Orbs with Curved Specular Dome */
   .aero-circle-btn {
-    width: 50px;
-    height: 50px;
+    position: relative;
+    width: 52px;
+    height: 52px;
     border-radius: 50%;
-    background: radial-gradient(circle at 38% 24%, rgba(255, 255, 255, 0.96) 0%, rgba(135, 214, 255, 0.92) 28%, rgba(30, 132, 224, 0.95) 70%, rgba(12, 68, 148, 0.98) 100%);
-    border: 1px solid rgba(255, 255, 255, 0.85);
-    box-shadow: 0 3px 8px rgba(8, 35, 75, 0.3), 
-                inset 0 2px 4px rgba(255, 255, 255, 0.92), 
-                inset 0 -2px 4px rgba(8, 35, 85, 0.52);
+    background: radial-gradient(circle at 50% 85%, rgba(135, 228, 255, 0.72) 0%, transparent 55%),
+                radial-gradient(circle at 45% 28%, #8fd6ff 0%, #248be8 48%, #0b4a9e 88%, #073373 100%);
+    border: 1px solid #1b5ea8;
+    box-shadow: 0 3px 7px rgba(8, 35, 75, 0.35), 
+                0 1px 0 rgba(255, 255, 255, 0.85),
+                inset 0 2px 3px rgba(255, 255, 255, 0.9), 
+                inset 0 -3px 5px rgba(5, 30, 80, 0.65);
     color: white;
-    font-size: 19px;
-    font-weight: bold;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
     user-select: none;
     -webkit-tap-highlight-color: transparent;
-    text-shadow: 0 1px 2px rgba(0, 20, 50, 0.55);
     transition: transform 0.05s ease, box-shadow 0.08s ease, background 0.1s ease;
+    overflow: hidden;
+  }
+
+  /* Top curved liquid-glass highlight dome */
+  .aero-circle-btn::before {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 14%;
+    width: 72%;
+    height: 44%;
+    border-radius: 50% 50% 45% 45% / 65% 65% 35% 35%;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.18) 100%);
+    pointer-events: none;
+  }
+
+  .aero-circle-btn svg {
+    position: relative;
+    z-index: 2;
+    width: 24px;
+    height: 24px;
+    filter: drop-shadow(0 1px 2px rgba(4, 24, 58, 0.75)) drop-shadow(0 0 2px rgba(255, 255, 255, 0.35));
+    transition: transform 0.06s ease;
   }
 
   .aero-circle-btn:hover {
-    background: radial-gradient(circle at 38% 24%, rgba(255, 255, 255, 0.99) 0%, rgba(168, 232, 255, 0.96) 28%, rgba(45, 162, 255, 0.97) 70%, rgba(16, 88, 185, 0.99) 100%);
-    border-color: rgba(255, 255, 255, 0.98);
-    box-shadow: 0 0 10px rgba(65, 185, 255, 0.65),
-                0 3px 9px rgba(10, 50, 110, 0.35), 
-                inset 0 2px 5px rgba(255, 255, 255, 0.96), 
-                inset 0 -2px 4px rgba(8, 42, 105, 0.55);
+    background: radial-gradient(circle at 50% 85%, rgba(170, 244, 255, 0.85) 0%, transparent 58%),
+                radial-gradient(circle at 45% 28%, #b8e8ff 0%, #38a5ff 48%, #0f5ec4 88%, #093f8c 100%);
+    border-color: #1672c9;
+    box-shadow: 0 0 11px rgba(56, 182, 255, 0.75),
+                0 3px 8px rgba(10, 50, 110, 0.38), 
+                inset 0 2px 4px rgba(255, 255, 255, 0.98), 
+                inset 0 -3px 5px rgba(8, 45, 110, 0.6);
   }
 
   .aero-circle-btn:active {
-    transform: scale(0.93) translateY(2px);
-    background: radial-gradient(circle at 45% 35%, rgba(75, 165, 240, 0.96) 0%, rgba(24, 108, 195, 0.97) 68%, rgba(9, 48, 108, 0.99) 100%);
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35), 
-                inset 0 2px 5px rgba(5, 22, 55, 0.65);
+    transform: scale(0.94) translateY(2px);
+    background: radial-gradient(circle at 50% 85%, rgba(110, 200, 245, 0.55) 0%, transparent 55%),
+                radial-gradient(circle at 45% 35%, #5ab6f5 0%, #196ec4 52%, #08387d 100%);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 
+                inset 0 2px 5px rgba(4, 20, 52, 0.7);
+  }
+
+  .aero-circle-btn:active svg {
+    transform: translateY(0.5px);
   }
 
   .dpad-group {
@@ -482,13 +514,39 @@ tetris_html = """
   <!-- Mobile Touch Controls Bar -->
   <div class="mobile-touch-pad" id="mobileTouchPad">
     <div class="dpad-group">
-      <div class="aero-circle-btn" id="btnLeft">←</div>
-      <div class="aero-circle-btn" id="btnRight">→</div>
+      <div class="aero-circle-btn" id="btnLeft" title="Move Left">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="19" y1="12" x2="6" y2="12"></line>
+          <polyline points="12 6 6 12 12 18"></polyline>
+        </svg>
+      </div>
+      <div class="aero-circle-btn" id="btnRight" title="Move Right">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="18" y2="12"></line>
+          <polyline points="12 6 18 12 12 18"></polyline>
+        </svg>
+      </div>
     </div>
     <div class="action-group">
-      <div class="aero-circle-btn" id="btnRotate">⟳</div>
-      <div class="aero-circle-btn" id="btnDown">↓</div>
-      <div class="aero-circle-btn" id="btnDrop">⤓</div>
+      <div class="aero-circle-btn" id="btnRotate" title="Rotate">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12a9 9 0 1 1-3-6.7L21 8"></path>
+          <polyline points="21 3 21 8 16 8"></polyline>
+        </svg>
+      </div>
+      <div class="aero-circle-btn" id="btnDown" title="Soft Drop">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="5" x2="12" y2="18"></line>
+          <polyline points="6 12 12 18 18 12"></polyline>
+        </svg>
+      </div>
+      <div class="aero-circle-btn" id="btnDrop" title="Hard Drop">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="4" x2="12" y2="15"></line>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="6" y1="19" x2="18" y2="19"></line>
+        </svg>
+      </div>
     </div>
   </div>
 </div>
