@@ -62,22 +62,31 @@ tetris_html = """
     box-sizing: border-box;
     position: relative;
     overflow: hidden;
+    transition: width 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .window.maximized {
+    width: 620px;
+  }
+
+  .window.minimized .window-body,
+  .window.minimized .mobile-touch-pad {
+    display: none !important;
   }
 
   .window-header {
-    background: linear-gradient(to bottom, #f0f7ff 0%, #c4e0fb 38%, #7db6ed 39%, #468cd2 100%);
+    background: linear-gradient(to bottom, #eef6ff 0%, #c7e2fc 48%, #77b3ec 49%, #498fd4 100%);
     padding: 6px 10px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 1px solid #2866a6;
-    color: #061529;
+    border-bottom: 1px solid #2b67a3;
+    color: #07192e;
     font-weight: 600;
     font-size: 11px;
     white-space: nowrap;
-    text-shadow: 0 0 6px rgba(255, 255, 255, 0.95), 
-                 0 0 12px rgba(255, 255, 255, 0.8), 
-                 0 1px 0 rgba(255, 255, 255, 0.9);
+    text-shadow: none;
+    user-select: none;
   }
 
   .window-title {
@@ -93,20 +102,36 @@ tetris_html = """
   }
 
   .vista-ctrl-btn {
-    width: 20px;
-    height: 15px;
-    background: linear-gradient(to bottom, #ffffff 0%, #e2effd 50%, #c5def7 51%, #eaf4ff 100%);
+    width: 22px;
+    height: 16px;
+    background: linear-gradient(to bottom, #ffffff 0%, #e4f0fc 48%, #c2dcf7 49%, #e8f3ff 100%);
     border: 1px solid #3c7fb1;
     border-radius: 2px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 8px;
+    font-size: 9px;
     font-family: 'Segoe UI', sans-serif;
     color: #1e395b;
     cursor: pointer;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.9);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.95), 0 1px 2px rgba(0,0,0,0.15);
     text-shadow: none;
+    user-select: none;
+    transition: transform 0.05s ease, box-shadow 0.05s ease, background 0.08s ease;
+  }
+
+  .vista-ctrl-btn:hover {
+    background: linear-gradient(to bottom, #fffdf2 0%, #ffe9a6 48%, #ffd15c 49%, #fff2c2 100%);
+    border-color: #d99b16;
+    color: #1a2c42;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,1), 0 0 5px rgba(255, 200, 60, 0.7);
+  }
+
+  .vista-ctrl-btn:active {
+    background: linear-gradient(to bottom, #e6a82e 0%, #f5c351 48%, #ffd875 49%, #ffeaad 100%);
+    border-color: #9e6b08;
+    transform: translateY(1px);
+    box-shadow: inset 0 2px 5px rgba(65, 35, 0, 0.55), inset 0 0 2px rgba(0,0,0,0.3);
   }
 
   .window-body {
@@ -115,6 +140,10 @@ tetris_html = """
     gap: 12px;
     background: linear-gradient(135deg, rgba(238, 246, 254, 0.8) 0%, rgba(205, 228, 250, 0.7) 100%);
     align-items: flex-start;
+  }
+
+  .window.maximized .window-body {
+    justify-content: center;
   }
 
   canvas {
@@ -188,18 +217,26 @@ tetris_html = """
     cursor: pointer;
     width: 100%;
     text-align: center;
-    transition: all 0.1s ease;
+    transition: transform 0.05s ease, box-shadow 0.08s ease, background 0.08s ease;
     margin-bottom: 5px;
+    user-select: none;
   }
 
   .vista-btn:hover {
-    background: linear-gradient(to bottom, #ffffff 0%, #ffffff 45%, #e3f0fe 50%, #afdfed 100%);
-    border-color: #2b628d;
+    background: linear-gradient(to bottom, #fffef7 0%, #fff0bd 45%, #ffd970 50%, #ffbe3b 100%);
+    border-color: #d49415;
+    color: #12263a;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1), 
+                inset 0 -1px 2px rgba(140, 85, 0, 0.25),
+                0 2px 6px rgba(220, 150, 0, 0.35);
   }
 
   .vista-btn:active {
-    background: linear-gradient(to bottom, #89bfe8 0%, #b8defc 50%, #e3f0fe 100%);
-    box-shadow: inset 0 2px 4px rgba(10, 40, 80, 0.3);
+    background: linear-gradient(to bottom, #df9d1f 0%, #f3be46 45%, #ffd66b 50%, #ffe8a3 100%);
+    border-color: #8f5e06;
+    transform: translateY(1px);
+    box-shadow: inset 0 2px 6px rgba(55, 28, 0, 0.6),
+                inset 0 -1px 1px rgba(255, 255, 255, 0.5);
   }
 
   /* Mobile Touch Controls Bar (Fully inside window, no clipping) */
@@ -234,14 +271,21 @@ tetris_html = """
     user-select: none;
     -webkit-tap-highlight-color: transparent;
     text-shadow: 0 1px 2px rgba(0,0,0,0.6);
-    transition: transform 0.05s ease, filter 0.05s ease, box-shadow 0.05s ease;
+    transition: transform 0.05s ease, filter 0.05s ease, box-shadow 0.05s ease, background 0.08s ease;
+  }
+
+  .aero-circle-btn:hover {
+    background: radial-gradient(circle at 45% 25%, #fff6c2 0%, #ffbe2e 52%, #b86900 100%);
+    box-shadow: 0 5px 16px rgba(230, 155, 0, 0.55), 
+                inset 0 3px 6px rgba(255, 255, 255, 0.98), 
+                inset 0 -4px 6px rgba(90, 40, 0, 0.8);
   }
 
   .aero-circle-btn:active {
     transform: scale(0.88) translateY(4px);
-    filter: brightness(0.85);
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.6), 
-                inset 0 6px 12px rgba(0, 15, 50, 0.95);
+    background: radial-gradient(circle at 45% 35%, #e69d17 0%, #b56c00 55%, #592e00 100%);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.65), 
+                inset 0 6px 12px rgba(35, 15, 0, 0.95);
   }
 
   .dpad-group {
@@ -346,6 +390,9 @@ tetris_html = """
     .window {
       width: 350px;
     }
+    .window.maximized {
+      width: 365px;
+    }
     .window-body {
       flex-direction: column;
       align-items: center;
@@ -378,15 +425,15 @@ tetris_html = """
 </head>
 <body>
 
-<div class="window">
+<div class="window" id="mainWindow">
   <div class="window-header">
     <div class="window-title">
       <span>🪟</span> Tetris - Windows Vista Aero Edition
     </div>
     <div class="window-controls">
-      <div class="vista-ctrl-btn">🗕</div>
-      <div class="vista-ctrl-btn">🗖</div>
-      <div class="vista-ctrl-btn close">✕</div>
+      <div class="vista-ctrl-btn" id="minBtn" title="Minimize">🗕</div>
+      <div class="vista-ctrl-btn" id="maxBtn" title="Maximize">🗖</div>
+      <div class="vista-ctrl-btn close" id="closeBtn" title="Close">✕</div>
     </div>
   </div>
 
@@ -704,6 +751,40 @@ function updateScore() {
     dropInterval = Math.max(180, 900 - (player.level - 1) * 60);
 }
 
+/* Window Titlebar Controls */
+const mainWindow = document.getElementById('mainWindow');
+const minBtn = document.getElementById('minBtn');
+const maxBtn = document.getElementById('maxBtn');
+const closeBtn = document.getElementById('closeBtn');
+
+minBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const isNowMinimized = mainWindow.classList.toggle('minimized');
+    if (isNowMinimized && isRunning) {
+        isRunning = false;
+        startBtn.innerText = "😊 START";
+    }
+});
+
+maxBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    mainWindow.classList.remove('minimized');
+    const isNowMax = mainWindow.classList.toggle('maximized');
+    maxBtn.innerText = isNowMax ? "❐" : "🗖";
+});
+
+closeBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    isRunning = false;
+    startBtn.innerText = "😊 START";
+    mainWindow.classList.remove('minimized');
+    showPopup(
+        "🪟 Exit Tetris?",
+        "Closing Tetris will reset your current score and board. Start a fresh session?",
+        "Reset Board"
+    );
+});
+
 window.addEventListener('click', () => {
     window.focus();
     canvas.focus();
@@ -772,7 +853,7 @@ document.getElementById('popupBtn').addEventListener('click', () => {
         return; // Just close help, don't auto-start
     }
 
-    if (title.includes("Game Over")) {
+    if (title.includes("Game Over") || title.includes("Exit Tetris")) {
         arena.forEach(row => row.fill(0));
         pieceBag = [];
         player.score = 0;
@@ -781,7 +862,7 @@ document.getElementById('popupBtn').addEventListener('click', () => {
     }
 
     isRunning = true;
-    if (!player.matrix || title.includes("Game Over")) {
+    if (!player.matrix || title.includes("Game Over") || title.includes("Exit Tetris")) {
         playerReset();
     }
     lastTime = performance.now();
