@@ -77,13 +77,14 @@ tetris_html = """
   }
 
   .window-header {
-    background: linear-gradient(to bottom, #eef6ff 0%, #c7e2fc 48%, #77b3ec 49%, #498fd4 100%);
+    background: linear-gradient(to bottom, #e6f2fc 0%, #c6e0f8 45%, #a2cbf3 80%, #83b7ec 100%);
     padding: 6px 10px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 1px solid #2b67a3;
-    color: #07192e;
+    border-bottom: 1px solid #5a94ce;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    color: #0b233d;
     font-weight: 600;
     font-size: 11px;
     white-space: nowrap;
@@ -106,34 +107,34 @@ tetris_html = """
   .vista-ctrl-btn {
     width: 22px;
     height: 16px;
-    background: linear-gradient(to bottom, #ffffff 0%, #e4f0fc 48%, #c2dcf7 49%, #e8f3ff 100%);
-    border: 1px solid #3c7fb1;
+    background: linear-gradient(to bottom, #e8f3fd 0%, #c9e2f9 50%, #a5cdf3 85%, #88baed 100%);
+    border: 1px solid #5992cb;
     border-radius: 2px;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 9px;
     font-family: 'Segoe UI', sans-serif;
-    color: #1e395b;
+    color: #0f2c4c;
     cursor: pointer;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.95), 0 1px 2px rgba(0,0,0,0.14);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
     text-shadow: none;
     user-select: none;
-    transition: transform 0.05s ease, box-shadow 0.08s ease, background 0.08s ease;
+    transition: transform 0.05s ease, box-shadow 0.08s ease, background 0.1s ease;
   }
 
   .vista-ctrl-btn:hover {
-    background: linear-gradient(to bottom, #fffef5 0%, #ffea9e 48%, #ffc83d 49%, #fff0b8 100%);
-    border-color: #d6920c;
-    color: #14263b;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,1), 0 0 6px rgba(255, 195, 35, 0.75);
+    background: linear-gradient(to bottom, #f2f8fe 0%, #d7eafc 50%, #b5d7f7 85%, #99c6f2 100%);
+    border-color: #4682be;
+    color: #081c33;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
   }
 
   .vista-ctrl-btn:active {
-    background: linear-gradient(to bottom, #d99318 0%, #f0b83d 48%, #ffd15c 49%, #ffe699 100%);
-    border-color: #8c5a04;
+    background: linear-gradient(to bottom, #9ac4ed 0%, #b7d8f7 50%, #cde5fc 85%, #e2f0fd 100%);
+    border-color: #487eb5;
     transform: translateY(1px);
-    box-shadow: inset 0 2px 4px rgba(55, 28, 0, 0.55);
+    box-shadow: inset 0 1px 3px rgba(15, 50, 90, 0.35);
   }
 
   .window-body {
@@ -203,15 +204,14 @@ tetris_html = """
     font-weight: 400;
   }
 
-  /* Action & Dialog Buttons — Energetic Gold Glow Hover + Late-2000s Pressed Depth */
+  /* Buttons matching the smooth sky-blue gradient style */
   .vista-btn {
-    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.96) 0%, rgba(226, 243, 255, 0.86) 48%, rgba(162, 210, 250, 0.88) 50%, rgba(212, 238, 255, 0.95) 100%);
-    border: 1px solid #3b7db5;
+    background: linear-gradient(to bottom, #e7f2fc 0%, #c7e1f8 48%, #a2ccf3 85%, #84b8ec 100%);
+    border: 1px solid #5992cb;
     border-radius: 4px;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1), 
-                inset 0 -1px 1px rgba(25, 85, 145, 0.18),
-                0 2px 4px rgba(10, 40, 80, 0.15);
-    color: #122d4d;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 
+                0 1px 2px rgba(15, 50, 90, 0.14);
+    color: #0d2744;
     font-family: 'Segoe UI', Tahoma, sans-serif;
     font-size: 11px;
     font-weight: 700;
@@ -219,27 +219,24 @@ tetris_html = """
     cursor: pointer;
     width: 100%;
     text-align: center;
-    transition: transform 0.05s ease, box-shadow 0.08s ease, background 0.09s ease;
+    transition: transform 0.05s ease, box-shadow 0.08s ease, background 0.1s ease;
     margin-bottom: 5px;
     user-select: none;
   }
 
   .vista-btn:hover {
-    background: linear-gradient(to bottom, #fffef7 0%, #ffefad 46%, #ffcb3d 50%, #ffdf73 100%);
-    border-color: #d4910e;
-    color: #0e2238;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1), 
-                inset 0 -1px 2px rgba(150, 90, 0, 0.25),
-                0 0 8px rgba(255, 195, 30, 0.65),
-                0 2px 5px rgba(120, 75, 0, 0.25);
+    background: linear-gradient(to bottom, #f2f8fe 0%, #d8ebfc 48%, #b6d8f7 85%, #99c6f2 100%);
+    border-color: #4682be;
+    color: #081c33;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 
+                0 2px 4px rgba(15, 55, 100, 0.2);
   }
 
   .vista-btn:active {
-    background: linear-gradient(to bottom, #d69014 0%, #eba828 46%, #ffc745 50%, #ffe082 100%);
-    border-color: #875503;
+    background: linear-gradient(to bottom, #9ac4ed 0%, #b7d8f7 48%, #cde5fc 85%, #e2f0fd 100%);
+    border-color: #487eb5;
     transform: translateY(1px);
-    box-shadow: inset 0 2px 5px rgba(50, 24, 0, 0.6),
-                inset 0 -1px 1px rgba(255, 255, 255, 0.55);
+    box-shadow: inset 0 1px 3px rgba(15, 50, 90, 0.35);
   }
 
   /* Mobile Touch Controls Bar — Sleek 2010s Glass Dock */
@@ -384,13 +381,14 @@ tetris_html = """
   }
 
   .dialog-header {
-    background: linear-gradient(to bottom, #e4f2ff 0%, #7db6ed 100%);
-    color: #0b2545;
+    background: linear-gradient(to bottom, #e6f2fc 0%, #c6e0f8 45%, #a2cbf3 85%, #83b7ec 100%);
+    color: #0b233d;
     padding: 7px 10px;
     font-size: 11px;
     font-weight: 600;
     text-align: left;
-    border-bottom: 1px solid #3c7fb1;
+    border-bottom: 1px solid #5a94ce;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
   }
 
   .dialog-content {
