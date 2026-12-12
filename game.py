@@ -71,10 +71,13 @@ tetris_html = """
     justify-content: space-between;
     align-items: center;
     border-bottom: 1px solid #2866a6;
-    color: #0b2545;
+    color: #061529;
     font-weight: 600;
     font-size: 11px;
     white-space: nowrap;
+    text-shadow: 0 0 6px rgba(255, 255, 255, 0.95), 
+                 0 0 12px rgba(255, 255, 255, 0.8), 
+                 0 1px 0 rgba(255, 255, 255, 0.9);
   }
 
   .window-title {
@@ -103,6 +106,7 @@ tetris_html = """
     color: #1e395b;
     cursor: pointer;
     box-shadow: inset 0 1px 0 rgba(255,255,255,0.9);
+    text-shadow: none;
   }
 
   .window-body {
