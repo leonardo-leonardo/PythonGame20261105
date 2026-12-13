@@ -485,22 +485,22 @@ tetris_html = r"""
     }
   }
 
-  /* Low-Jump Aero Glass Button with Soft Shadow & Deeper Press Color */
+  /* Low-Jump Aero Glass Button with Soft Shadow, Slightly Larger Text & Crisp Corners */
   .vista-btn {
     position: relative;
     background: linear-gradient(180deg, #b2e2ff 0%, #7ec6ff 44%, #4ca1f5 84%, #85caff 100%);
     border: 1px solid #2b73c4;
-    border-radius: 6px;
+    border-radius: 4px;
     box-shadow:
       0 7px 15px rgba(8, 38, 82, 0.24),
       0 2px 5px rgba(15, 72, 138, 0.16),
       inset 0 1.5px 0 rgba(255, 255, 255, 0.92);
     color: #06182e;
     font-family: 'Segoe UI', Tahoma, sans-serif;
-    font-size: 11.5px;
+    font-size: 12.5px;
     font-weight: 700;
-    letter-spacing: -0.1px;
-    padding: 8px 9px;
+    letter-spacing: -0.05px;
+    padding: 8px 10px;
     cursor: pointer;
     width: 100%;
     text-align: center;
@@ -521,14 +521,14 @@ tetris_html = r"""
     left: 2px;
     right: 2px;
     height: 55%;
-    border-radius: 5px;
+    border-radius: 3.5px;
     background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.16) 65%, rgba(255, 255, 255, 0) 100%);
     pointer-events: none;
   }
 
   .window.maximized .vista-btn {
-    font-size: 13px;
-    padding: 9px 13px;
+    font-size: 14px;
+    padding: 9px 14px;
   }
 
   @keyframes loginAeroBluePulse {
@@ -794,7 +794,7 @@ tetris_html = r"""
   .auth-tab-btn {
     flex: 1;
     padding: 6px 8px !important;
-    font-size: 11.5px !important;
+    font-size: 12px !important;
   }
 
   .auth-field-group {
@@ -835,7 +835,7 @@ tetris_html = r"""
     flex: 0 0 auto;
     margin-bottom: 0 !important;
     padding: 6px 13px !important;
-    font-size: 11.5px !important;
+    font-size: 12px !important;
   }
 
   .leaderboard-box {
@@ -876,6 +876,7 @@ tetris_html = r"""
     width: auto;
     min-width: 120px;
     margin-bottom: 0;
+    font-size: 13px;
   }
 
   @media (max-width: 768px), (pointer: coarse) {
@@ -889,8 +890,9 @@ tetris_html = r"""
     .stat-value { font-size: 15px; }
     .best-sub { font-size: 7.8px; }
     .side-actions { flex-direction: column; width: 100%; gap: 5px; margin-top: 0; }
-    .vista-btn { width: 100%; margin-bottom: 0; font-size: 9px; padding: 5.5px 4px; letter-spacing: -0.25px; }
-    #syncBoardBtn { font-size: 8.5px; padding: 5.5px 3px; letter-spacing: -0.35px; }
+    .vista-btn { width: 100%; margin-bottom: 0; font-size: 10px; padding: 5.5px 4px; letter-spacing: -0.2px; }
+    #syncBoardBtn { font-size: 9.5px; padding: 5.5px 3px; letter-spacing: -0.3px; }
+    .dialog-btn { font-size: 11px; }
     .win7-right-pane { flex: 1 1 0; min-width: 0; padding: 6px 7px; gap: 5px; }
     .win7-pane-header { font-size: 9.5px; padding-bottom: 3px; }
     .win7-account-card { padding: 5px 6px; }
