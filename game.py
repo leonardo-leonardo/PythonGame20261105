@@ -164,18 +164,18 @@ tetris_html = """
   }
 
   .vista-ctrl-btn:hover {
-    background: linear-gradient(to bottom, #fffbe0 0%, #fff099 49.5%, #ffd22e 50.5%, #f59e00 100%);
-    border-color: #d98200;
+    background: linear-gradient(to bottom, #fffde6 0%, #fff2a6 48%, #ffcf24 49%, #f59b00 84%, #ffd84d 95%, #e88c00 100%);
+    border-color: #d48800;
     color: #071324;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95),
-                0 0 7px rgba(255, 198, 25, 0.75);
+                0 0 8px rgba(255, 200, 30, 0.75);
   }
 
   .vista-ctrl-btn:active {
-    background: linear-gradient(to bottom, #ffbd2e 0%, #f59c00 49.5%, #e38600 50.5%, #c76b00 100%);
+    background: linear-gradient(to bottom, #ffbe2e 0%, #f59b00 49%, #e08200 50%, #c46800 100%);
     border-color: #9e5300;
     color: #071324;
-    box-shadow: inset 0 1.5px 3px rgba(95, 42, 0, 0.45),
+    box-shadow: inset 0 1.5px 3px rgba(95, 42, 0, 0.42),
                 inset 0 1px 0 rgba(255, 240, 185, 0.7);
   }
 
@@ -266,11 +266,11 @@ tetris_html = """
     line-height: 1.5;
   }
 
-  /* Windows Vista / 7 Buttons — Clean Top Rim, No Fake Inner White Border, Softer Pressed Tone */
+  /* Vista / 7 Golden Button Style Matching Reference */
   .vista-btn {
     background: linear-gradient(to bottom, #f5faff 0%, #d2e7fc 44%, #a8cef4 84%, #8bbceb 100%);
     border: 1px solid #4283c2;
-    border-radius: 5px;
+    border-radius: 6px;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 
                 inset 0 -1px 1px rgba(20, 80, 145, 0.18);
     color: #071324;
@@ -287,19 +287,19 @@ tetris_html = """
   }
 
   .vista-btn:hover {
-    background: linear-gradient(to bottom, #fffce3 0%, #ffef99 49.5%, #ffd026 50.5%, #f59c00 100%);
-    border-color: #d98200;
+    background: linear-gradient(to bottom, #fffde6 0%, #fff2a6 48%, #ffcf24 49%, #f59b00 84%, #ffd84d 95%, #e88c00 100%);
+    border-color: #d48800;
     color: #071324;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95),
-                0 0 10px rgba(255, 198, 25, 0.72),
-                0 0 4px rgba(245, 165, 0, 0.45);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.96),
+                0 0 12px rgba(255, 200, 30, 0.78),
+                0 0 5px rgba(255, 175, 10, 0.48);
   }
 
   .vista-btn:active {
-    background: linear-gradient(to bottom, #ffbd2e 0%, #f59c00 49.5%, #e38600 50.5%, #c76b00 100%);
+    background: linear-gradient(to bottom, #ffbe2e 0%, #f59b00 49%, #e08200 50%, #c46800 100%);
     border-color: #9e5300;
     color: #071324;
-    box-shadow: inset 0 1.5px 3px rgba(95, 42, 0, 0.45),
+    box-shadow: inset 0 1.5px 3px rgba(95, 42, 0, 0.42),
                 inset 0 1px 0 rgba(255, 240, 185, 0.7);
   }
 
