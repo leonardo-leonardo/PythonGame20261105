@@ -22,7 +22,7 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-tetris_html = """
+tetris_html = r"""
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -64,7 +64,7 @@ tetris_html = """
     box-shadow: 0 25px 60px rgba(0, 5, 15, 0.85), 
                 inset 0 1px 0 rgba(255, 255, 255, 0.95),
                 0 0 0 1px rgba(30, 90, 160, 0.65);
-    width: 520px;
+    width: 500px;
     max-width: 98vw;
     position: relative;
     overflow: hidden;
@@ -96,7 +96,7 @@ tetris_html = """
   }
 
   .window.maximized {
-    width: 860px;
+    width: 820px;
     max-width: 97vw;
     box-shadow: 0 32px 75px rgba(0, 5, 15, 0.92), 
                 inset 0 1px 0 rgba(255, 255, 255, 0.95),
@@ -132,24 +132,6 @@ tetris_html = """
     min-width: 0;
     overflow: hidden;
     flex: 1 1 auto;
-  }
-
-  .title-text {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .sync-pill {
-    font-size: 9px;
-    font-weight: 700;
-    color: #082c54;
-    background: linear-gradient(to bottom, #ffffff 0%, #cce6ff 100%);
-    border: 1px solid #4886c4;
-    border-radius: 3px;
-    padding: 1px 6px;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.9);
-    flex-shrink: 0;
   }
 
   .window-controls {
@@ -202,18 +184,17 @@ tetris_html = """
     background: linear-gradient(135deg, rgba(238, 246, 254, 0.82) 0%, rgba(205, 228, 250, 0.72) 100%);
     align-items: flex-start;
     justify-content: center;
-    perspective: 760px;
     transition: padding 0.24s cubic-bezier(0.22, 1, 0.36, 1), gap 0.24s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .window.maximized .window-body {
     padding: 22px 32px;
-    gap: 38px;
+    gap: 36px;
     justify-content: center;
     align-items: center;
   }
 
-  /* Floating 3D Early-2010s Playfield Board */
+  /* Perfectly Vertical Floating 3D Early-2010s Playfield Board */
   canvas {
     background-color: #051326;
     border: 2px solid #2b6fb3;
@@ -221,10 +202,9 @@ tetris_html = """
     width: 240px;
     height: 408px;
     flex-shrink: 0;
-    transform: rotateX(4deg) rotateY(3deg) translateZ(14px);
     box-shadow:
-      0 14px 24px rgba(6, 26, 56, 0.44),
-      0 5px 10px rgba(6, 26, 56, 0.28),
+      0 14px 24px rgba(6, 26, 56, 0.42),
+      0 5px 10px rgba(6, 26, 56, 0.26),
       0 0 0 1px rgba(255, 255, 255, 0.88),
       inset 0 1px 0 rgba(190, 230, 255, 0.45),
       inset 0 0 18px rgba(0, 0, 0, 0.78);
@@ -242,13 +222,13 @@ tetris_html = """
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    width: 195px;
+    width: 190px;
     flex-shrink: 0;
     transition: width 0.24s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .window.maximized .side-panel {
-    width: 270px;
+    width: 260px;
   }
 
   /* Early-2010s Floating Card Style in Vista Blue */
@@ -638,9 +618,7 @@ tetris_html = """
 <div class="window" id="mainWindow">
   <div class="window-header">
     <div class="window-title">
-      <span>🪟</span>
-      <span class="title-text">Tetris - Vista Aero</span>
-      <span class="sync-pill" id="headerSyncBadge">SYNC: AERO-01</span>
+      <span>🪟</span> Tetris - Windows Vista Aero Edition
     </div>
     <div class="window-controls">
       <div class="vista-ctrl-btn" id="minBtn" title="Minimize">🗕</div>
@@ -771,7 +749,6 @@ function cleanPlayerName(raw) {
 }
 
 function updateSyncUI() {
-  document.getElementById("headerSyncBadge").innerText = `SYNC: ${sessionSync.syncCode}`;
   document.getElementById("bestScoreSub").innerText = `BEST: ${sessionSync.bestScore}`;
   document.getElementById("bestLevelSub").innerText = `BEST LVL: ${sessionSync.bestLevel}`;
 }
@@ -874,7 +851,7 @@ async function fetchLeaderboardFromSupabase(limit = 10) {
 }
 
 /* =========================================================================
-   TETRIS GAME ENGINE (EARLY-2010S AERO + FLOATING 3D BOARD)
+   TETRIS GAME ENGINE (EARLY-2010S AERO + VERTICAL FLOATING 3D BOARD)
    ========================================================================= */
 const canvas = document.getElementById('tetris');
 const context = canvas.getContext('2d');
