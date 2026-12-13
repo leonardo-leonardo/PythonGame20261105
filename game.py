@@ -64,7 +64,7 @@ tetris_html = r"""
     box-shadow: 0 25px 60px rgba(0, 5, 15, 0.85), 
                 inset 0 1px 0 rgba(255, 255, 255, 0.95),
                 0 0 0 1px rgba(30, 90, 160, 0.65);
-    width: 500px;
+    width: 520px;
     max-width: 98vw;
     position: relative;
     overflow: hidden;
@@ -221,13 +221,13 @@ tetris_html = r"""
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    width: 196px;
+    width: 214px;
     flex-shrink: 0;
     transition: width 0.24s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .window.maximized .side-panel {
-    width: 280px;
+    width: 290px;
   }
 
   .side-actions {
@@ -333,19 +333,20 @@ tetris_html = r"""
   }
 
   .best-sub {
-    font-size: 9px;
+    font-size: 9.5px;
     color: #16487d;
     text-align: center;
     margin-top: 2px;
     font-weight: 600;
+    cursor: default;
   }
 
   .window.maximized .best-sub {
-    font-size: 10.5px;
+    font-size: 11px;
   }
 
   .controls-hint {
-    font-size: 9px;
+    font-size: 9.5px;
     line-height: 1.45;
     color: #1e395b;
     border-top: 1px solid rgba(138, 180, 223, 0.6);
@@ -359,24 +360,24 @@ tetris_html = r"""
     line-height: 1.55;
   }
 
-  /* Slightly Lighter Rich Aero Button (Default State Only) */
+  /* Slightly Lighter Rich Aero Button + Larger Text */
   .vista-btn {
     position: relative;
-    background: linear-gradient(180deg, #9bd6ff 0%, #69b8fc 44%, #3d93eb 84%, #72beff 100%);
+    background: linear-gradient(180deg, #b2e2ff 0%, #7ec6ff 44%, #4ca1f5 84%, #85caff 100%);
     border: 1px solid #2b73c4;
     border-radius: 6px;
     box-shadow:
       0 5px 0 #1d5b99,
       0 11px 20px rgba(7, 36, 78, 0.24),
       0 18px 30px rgba(38, 118, 198, 0.16),
-      inset 0 2px 1px rgba(255, 255, 255, 0.92),
-      inset 0 -3px 6px rgba(24, 84, 152, 0.24);
+      inset 0 2px 1px rgba(255, 255, 255, 0.94),
+      inset 0 -3px 6px rgba(24, 84, 152, 0.22);
     color: #06182e;
     font-family: 'Segoe UI', Tahoma, sans-serif;
-    font-size: 10.5px;
+    font-size: 12px;
     font-weight: 700;
-    letter-spacing: -0.15px;
-    padding: 7px 8px;
+    letter-spacing: -0.1px;
+    padding: 8px 10px;
     cursor: pointer;
     width: 100%;
     text-align: center;
@@ -398,13 +399,13 @@ tetris_html = r"""
     right: 2px;
     height: 60%;
     border-radius: 5px;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.22) 60%, rgba(255, 255, 255, 0) 100%);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.74) 0%, rgba(255, 255, 255, 0.24) 60%, rgba(255, 255, 255, 0) 100%);
     pointer-events: none;
   }
 
   .window.maximized .vista-btn {
-    font-size: 12px;
-    padding: 8px 12px;
+    font-size: 13.5px;
+    padding: 9px 14px;
   }
 
   @keyframes loginAeroBluePulse {
@@ -487,6 +488,33 @@ tetris_html = r"""
       0 18px 30px rgba(38, 118, 198, 0.18),
       inset 0 3px 6px rgba(130, 68, 0, 0.46),
       inset 0 -2px 4px rgba(255, 240, 165, 0.68);
+  }
+
+  /* Classic Windows Vista Yellow Tooltip */
+  .vista-yellow-tooltip {
+    position: fixed;
+    z-index: 9999;
+    background: linear-gradient(180deg, #ffffe3 0%, #fff4b8 100%);
+    color: #111111;
+    border: 1px solid #767676;
+    border-radius: 1px;
+    padding: 5px 8px;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    font-size: 11px;
+    line-height: 1.35;
+    font-weight: 400;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(2px);
+    transition: opacity 0.12s ease, transform 0.12s ease;
+    max-width: 245px;
+    white-space: pre-line;
+  }
+
+  .vista-yellow-tooltip.visible {
+    opacity: 1;
+    transform: translateY(0);
   }
 
   /* Mobile Touch Controls Bar — Sleek Playful Glass Orbs */
@@ -689,8 +717,8 @@ tetris_html = r"""
 
   .auth-tab-btn {
     flex: 1;
-    padding: 5px 8px !important;
-    font-size: 10.5px !important;
+    padding: 6px 8px !important;
+    font-size: 11.5px !important;
   }
 
   .auth-field-group {
@@ -711,7 +739,7 @@ tetris_html = r"""
     flex: 1 1 0;
     min-width: 0;
     font-family: 'Segoe UI', Tahoma, sans-serif;
-    font-size: 11px;
+    font-size: 11.5px;
     padding: 6px 8px;
     border: 1px solid #4886c4;
     border-radius: 5px;
@@ -730,8 +758,8 @@ tetris_html = r"""
     width: auto !important;
     flex: 0 0 auto;
     margin-bottom: 0 !important;
-    padding: 6px 12px !important;
-    font-size: 11px !important;
+    padding: 6px 13px !important;
+    font-size: 11.5px !important;
   }
 
   .leaderboard-box {
@@ -770,19 +798,19 @@ tetris_html = r"""
 
   .dialog-btn {
     width: auto;
-    min-width: 110px;
+    min-width: 120px;
     margin-bottom: 0;
   }
 
   @media (max-width: 768px), (pointer: coarse) {
-    .window { width: 376px; }
+    .window { width: 382px; }
     .window.maximized { width: 95vw; }
     .window-body { flex-direction: column; align-items: center; padding: 12px; gap: 14px; }
     .side-panel { width: 100%; flex-direction: row; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
     .vista-groupbox { flex: 1 1 45%; margin-bottom: 0; padding: 6px 8px; }
-    .side-actions { flex-direction: row; flex-wrap: nowrap; width: 100%; gap: 4px; }
-    .vista-btn { flex: 0.88 1 0; min-width: 0; margin-bottom: 0; font-size: 8px; padding: 6px 3px; letter-spacing: -0.4px; }
-    #syncBoardBtn { flex: 1.52 1 0; font-size: 8px; padding: 6px 4px; letter-spacing: -0.35px; }
+    .side-actions { flex-direction: row; flex-wrap: nowrap; width: 100%; gap: 5px; }
+    .vista-btn { flex: 0.85 1 0; min-width: 0; margin-bottom: 0; font-size: 9.5px; padding: 6px 4px; letter-spacing: -0.35px; }
+    #syncBoardBtn { flex: 1.55 1 0; font-size: 9.5px; padding: 6px 5px; letter-spacing: -0.3px; }
     .controls-hint { display: none; }
     .mobile-touch-pad { display: flex; }
     canvas { width: 170px; height: 289px; }
@@ -791,6 +819,8 @@ tetris_html = r"""
 </style>
 </head>
 <body>
+
+<div class="vista-yellow-tooltip" id="accountStatusTooltip">Status: Not signed in (Guest session)</div>
 
 <div class="window" id="mainWindow">
   <div class="window-header">
@@ -938,22 +968,82 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
     return storedPass === String(enteredPass || "");
   }
 
+  function getAccountStatusText() {
+    if (sessionSync.loggedIn && sessionSync.playerName) {
+      return "Account: Signed in as " + sessionSync.playerName +
+        "\nBest: " + sessionSync.bestScore + " pts · Level " + sessionSync.bestLevel;
+    }
+    return "Account: Not signed in (Guest)\nClick LOGIN / TOP 10 to register or sign in";
+  }
+
   function updateSyncUI() {
     const bestScoreEl = document.getElementById("bestScoreSub");
     const bestLevelEl = document.getElementById("bestLevelSub");
     const loginBtn = document.getElementById("syncBoardBtn");
+    const tooltipEl = document.getElementById("accountStatusTooltip");
 
     const nameTag = sessionSync.loggedIn && sessionSync.playerName
       ? sessionSync.playerName + " (" + sessionSync.bestScore + ")"
       : String(sessionSync.bestScore);
     if (bestScoreEl) bestScoreEl.innerText = "BEST: " + nameTag;
     if (bestLevelEl) bestLevelEl.innerText = "BEST LVL: " + sessionSync.bestLevel;
+    if (tooltipEl) tooltipEl.innerText = getAccountStatusText();
 
     if (loginBtn) {
       if (sessionSync.loggedIn) loginBtn.classList.remove("login-remind-glow");
       else loginBtn.classList.add("login-remind-glow");
     }
   }
+
+  (function initVistaYellowTooltip() {
+    const tooltipEl = document.getElementById("accountStatusTooltip");
+    const targets = [
+      document.getElementById("syncBoardBtn"),
+      document.getElementById("bestScoreSub")
+    ];
+    if (!tooltipEl) return;
+
+    function positionTooltip(clientX, clientY, targetEl) {
+      const margin = 8;
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      let x = clientX + 12;
+      let y = clientY + 14;
+
+      if ((!clientX && !clientY) && targetEl) {
+        const r = targetEl.getBoundingClientRect();
+        x = r.left;
+        y = r.bottom + 6;
+      }
+
+      tooltipEl.innerText = getAccountStatusText();
+      const rect = tooltipEl.getBoundingClientRect();
+      const w = rect.width || 190;
+      const h = rect.height || 38;
+
+      if (x + w + margin > vw) x = Math.max(margin, vw - w - margin);
+      if (y + h + margin > vh) y = Math.max(margin, (clientY || targetEl.getBoundingClientRect().top) - h - 10);
+
+      tooltipEl.style.left = Math.round(x) + "px";
+      tooltipEl.style.top = Math.round(y) + "px";
+    }
+
+    targets.forEach(function (el) {
+      if (!el) return;
+      el.addEventListener("mouseenter", function (e) {
+        positionTooltip(e.clientX, e.clientY, el);
+        tooltipEl.classList.add("visible");
+      });
+      el.addEventListener("mousemove", function (e) {
+        if (tooltipEl.classList.contains("visible")) {
+          positionTooltip(e.clientX, e.clientY, el);
+        }
+      });
+      el.addEventListener("mouseleave", function () {
+        tooltipEl.classList.remove("visible");
+      });
+    });
+  })();
 
   async function fetchProfileByName(name) {
     if (!isSupabaseConfigured() || !name) return null;
