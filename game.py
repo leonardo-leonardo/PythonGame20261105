@@ -178,7 +178,7 @@ tetris_html = r"""
   }
 
   .window-body {
-    padding: 15px 16px;
+    padding: 16px;
     display: flex;
     gap: 18px;
     background: linear-gradient(135deg, rgba(238, 246, 254, 0.82) 0%, rgba(205, 228, 250, 0.72) 100%);
@@ -222,20 +222,27 @@ tetris_html = r"""
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    width: 190px;
+    width: 192px;
     flex-shrink: 0;
     transition: width 0.24s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .window.maximized .side-panel {
-    width: 260px;
+    width: 262px;
+  }
+
+  .side-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    margin-top: 2px;
   }
 
   /* Early-2010s Floating Card Style in Vista Blue */
   .vista-groupbox {
     background: linear-gradient(to bottom, #eef7ff 0%, #cbe5fc 48%, #95c6f5 49%, #b8dbfc 100%);
     border: 1px solid #3576b8;
-    border-radius: 4px;
+    border-radius: 6px;
     padding: 8px 11px;
     box-shadow:
       0 7px 14px rgba(12, 46, 88, 0.28),
@@ -294,7 +301,7 @@ tetris_html = r"""
     color: #092c54;
     background: linear-gradient(to bottom, #f4faff 0%, #aad3fa 100%);
     border: 1px solid #3576b8;
-    border-radius: 3px;
+    border-radius: 4px;
     box-shadow: 0 3px 7px rgba(12, 46, 88, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.95);
     padding: 1px 6px;
     pointer-events: none;
@@ -344,8 +351,8 @@ tetris_html = r"""
     line-height: 1.45;
     color: #1e395b;
     border-top: 1px solid rgba(138, 180, 223, 0.6);
-    padding-top: 7px;
-    margin-top: 6px;
+    padding-top: 8px;
+    margin-top: 12px;
     font-weight: 400;
   }
 
@@ -354,71 +361,81 @@ tetris_html = r"""
     line-height: 1.55;
   }
 
+  /* Early-2010s Squared-Rounded Physical Button Style */
   .vista-btn {
-    background: linear-gradient(to bottom, #f5faff 0%, #d2e7fc 44%, #a8cef4 84%, #8bbceb 100%);
-    border: 1px solid #4283c2;
-    border-radius: 4px;
-    box-shadow: 0 4px 8px rgba(12, 46, 88, 0.16),
-                inset 0 1px 0 rgba(255, 255, 255, 0.92), 
-                inset 0 -1px 1px rgba(20, 80, 145, 0.18);
+    background: linear-gradient(to bottom, #f7fbff 0%, #d4e8fc 46%, #a4ccf5 48%, #c5e0fb 100%);
+    border: 1px solid #3978b8;
+    border-radius: 6px;
+    box-shadow: 0 4px 0 #2a639e,
+                0 6px 10px rgba(10, 40, 80, 0.22),
+                inset 0 1px 0 rgba(255, 255, 255, 0.95);
     color: #071324;
     font-family: 'Segoe UI', Tahoma, sans-serif;
     font-size: 11px;
     font-weight: 700;
-    padding: 6px 10px;
+    padding: 7px 11px;
     cursor: pointer;
     width: 100%;
     text-align: center;
     white-space: nowrap;
-    transition: box-shadow 0.1s ease, background 0.1s ease, border-color 0.1s ease;
-    margin-bottom: 10px;
+    transition: transform 0.09s ease,
+                box-shadow 0.09s ease,
+                background 0.12s ease,
+                border-color 0.12s ease;
+    margin-bottom: 0;
     user-select: none;
   }
 
   .window.maximized .vista-btn {
     font-size: 12px;
-    padding: 8px 12px;
+    padding: 8px 13px;
   }
 
   .vista-btn:hover {
-    background: linear-gradient(to bottom, #fffde6 0%, #fff2a6 49%, #ffcf24 50%, #f59b00 100%);
-    border-color: #d48800;
+    background: linear-gradient(to bottom, #fffef0 0%, #fff3b0 47%, #ffcf24 49%, #f59b00 100%);
+    border-color: #c97d00;
     color: #071324;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95),
-                0 0 10px rgba(255, 200, 30, 0.75);
+    transform: translateY(-1px);
+    box-shadow: 0 5px 0 #b86c00,
+                0 8px 14px rgba(180, 110, 0, 0.28),
+                0 0 10px rgba(255, 200, 30, 0.65),
+                inset 0 1px 0 rgba(255, 255, 255, 0.98);
   }
 
   .vista-btn:active {
-    background: linear-gradient(to bottom, #ffd86b 0%, #f5b82e 49%, #e69e17 50%, #cf8408 100%);
-    border-color: #a86205;
+    background: linear-gradient(to bottom, #ffe07d 0%, #f5be38 48%, #e49b16 50%, #cf8408 100%);
+    border-color: #9e5c04;
     color: #071324;
-    box-shadow: inset 0 2px 4px rgba(105, 52, 0, 0.42),
-                inset 0 1px 0 rgba(255, 245, 195, 0.75);
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #8a4f03,
+                0 3px 6px rgba(10, 40, 80, 0.2),
+                inset 0 2px 4px rgba(105, 52, 0, 0.35),
+                inset 0 1px 0 rgba(255, 245, 195, 0.8);
   }
 
-  /* Mobile Touch Controls Bar — Playful Early-2010s Glass Orbs */
+  /* Mobile Touch Controls Bar — Playful Orbs with Gentle Press Depth & Spacing */
   .mobile-touch-pad {
     display: none;
     width: 100%;
-    padding: 11px 14px 15px 14px;
+    padding: 12px 16px 16px 16px;
     background: linear-gradient(to bottom, rgba(235, 246, 255, 0.94) 0%, rgba(198, 224, 250, 0.9) 49%, rgba(176, 210, 246, 0.92) 50%, rgba(206, 230, 253, 0.96) 100%);
     border-top: 1px solid rgba(112, 162, 214, 0.85);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
     justify-content: space-around;
     align-items: center;
+    gap: 14px;
   }
 
   @keyframes toyOrbHover {
-    0% { transform: translateY(-2px) scale(1.06) rotate(0deg); }
-    45% { transform: translateY(-4px) scale(1.1) rotate(-4deg); }
-    100% { transform: translateY(-2px) scale(1.07) rotate(3deg); }
+    0% { transform: translateY(-2px) scale(1.05) rotate(0deg); }
+    45% { transform: translateY(-4px) scale(1.08) rotate(-3.5deg); }
+    100% { transform: translateY(-2px) scale(1.06) rotate(2.5deg); }
   }
 
-  @keyframes toyOrbPop {
-    0% { transform: scale(1.15, 0.78); }
-    45% { transform: scale(0.92, 1.12); }
-    75% { transform: scale(1.05, 0.96); }
-    100% { transform: scale(1, 1); }
+  @keyframes toyOrbGentlePop {
+    0% { transform: translateY(2px) scale(1.06, 0.92); }
+    50% { transform: translateY(-2px) scale(0.97, 1.04); }
+    100% { transform: translateY(0) scale(1, 1); }
   }
 
   .aero-circle-btn {
@@ -439,14 +456,13 @@ tetris_html = r"""
     cursor: pointer;
     user-select: none;
     -webkit-tap-highlight-color: transparent;
-    transition: transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1),
-                box-shadow 0.16s ease,
-                background 0.16s ease,
-                border-color 0.16s ease;
+    transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+                box-shadow 0.14s ease,
+                background 0.14s ease,
+                border-color 0.14s ease;
     overflow: hidden;
   }
 
-  /* Top curved liquid-glass highlight dome */
   .aero-circle-btn::before {
     content: "";
     position: absolute;
@@ -457,10 +473,9 @@ tetris_html = r"""
     border-radius: 55% 55% 45% 45% / 70% 70% 30% 30%;
     background: linear-gradient(to bottom, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.2) 100%);
     pointer-events: none;
-    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.16s ease;
+    transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.14s ease;
   }
 
-  /* Cheeky little shine sparkle on bottom-left */
   .aero-circle-btn::after {
     content: "";
     position: absolute;
@@ -480,7 +495,7 @@ tetris_html = r"""
     width: 24px;
     height: 24px;
     filter: drop-shadow(0 1px 1px rgba(4, 24, 58, 0.75));
-    transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
 
   .aero-circle-btn:hover {
@@ -494,47 +509,44 @@ tetris_html = r"""
                 inset 0 -3px 5px rgba(7, 42, 105, 0.58);
   }
 
-  .aero-circle-btn:hover::before {
-    transform: scale(1.05, 1.08);
-  }
-
   .aero-circle-btn:hover svg {
-    transform: scale(1.16) rotate(-6deg);
+    transform: scale(1.14) rotate(-5deg);
   }
 
+  /* Subtle, tactile depth when pressed */
   .aero-circle-btn:active {
     animation: none;
-    transform: translateY(2px) scale(1.18, 0.78);
+    transform: translateY(2px) scale(1.06, 0.92);
     background: radial-gradient(circle at 50% 88%, rgba(120, 245, 225, 0.85) 0%, transparent 56%),
-                radial-gradient(circle at 45% 32%, #7cc8ff 0%, #1d86e8 48%, #08449c 100%);
+                radial-gradient(circle at 45% 30%, #8cd2ff 0%, #1d8be8 48%, #0848a3 100%);
     border-color: #0e52a3;
-    box-shadow: 0 2px 5px rgba(7, 42, 92, 0.35),
-                inset 0 3px 7px rgba(4, 20, 52, 0.75),
-                inset 0 -1px 3px rgba(155, 235, 255, 0.55);
+    box-shadow: 0 2px 6px rgba(7, 42, 92, 0.36),
+                inset 0 2px 5px rgba(4, 20, 52, 0.62),
+                inset 0 -3px 4px rgba(155, 235, 255, 0.55);
   }
 
   .aero-circle-btn:active::before {
-    transform: scaleX(1.08) scaleY(0.75);
-    opacity: 0.75;
+    transform: scaleX(1.04) scaleY(0.9);
+    opacity: 0.85;
   }
 
   .aero-circle-btn:active svg {
-    transform: scale(0.88) translateY(1px);
+    transform: scale(0.95) translateY(1px);
   }
 
   .aero-circle-btn.orb-bounce {
-    animation: toyOrbPop 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
+    animation: toyOrbGentlePop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
 
   .dpad-group, .action-group {
     display: flex;
-    gap: 10px;
+    gap: 12px;
   }
 
   @keyframes win7Pulse {
-    0% { box-shadow: 0 0 0 0 rgba(74, 144, 226, 0.65), inset 0 1px 0 rgba(255,255,255,1); }
-    70% { box-shadow: 0 0 0 8px rgba(74, 144, 226, 0), inset 0 1px 0 rgba(255,255,255,1); }
-    100% { box-shadow: 0 0 0 0 rgba(74, 144, 226, 0), inset 0 1px 0 rgba(255,255,255,1); }
+    0% { box-shadow: 0 4px 0 #2a639e, 0 0 0 0 rgba(74, 144, 226, 0.65), inset 0 1px 0 rgba(255,255,255,1); }
+    70% { box-shadow: 0 4px 0 #2a639e, 0 0 0 8px rgba(74, 144, 226, 0), inset 0 1px 0 rgba(255,255,255,1); }
+    100% { box-shadow: 0 4px 0 #2a639e, 0 0 0 0 rgba(74, 144, 226, 0), inset 0 1px 0 rgba(255,255,255,1); }
   }
 
   .pulse-btn {
@@ -568,8 +580,8 @@ tetris_html = r"""
   .dialog-box {
     background: linear-gradient(135deg, #f5fbff 0%, #d5eafc 100%);
     border: 2px solid #3c7fb1;
-    border-radius: 3px;
-    width: 400px;
+    border-radius: 5px;
+    width: 410px;
     max-width: 96%;
     box-shadow: 0 20px 45px rgba(5,20,40,0.5), inset 0 1px 0 rgba(255,255,255,0.95);
     overflow: hidden;
@@ -578,7 +590,7 @@ tetris_html = r"""
   }
 
   .window.maximized .dialog-box {
-    width: 480px;
+    width: 485px;
   }
 
   .dialog-header {
@@ -607,10 +619,33 @@ tetris_html = r"""
     text-align: center;
   }
 
-  .sync-form-row {
+  .auth-tabs {
     display: flex;
-    gap: 6px;
+    gap: 8px;
     margin-top: 8px;
+  }
+
+  .auth-tab-btn {
+    flex: 1;
+    padding: 5px 8px !important;
+    font-size: 10.5px !important;
+  }
+
+  .auth-tab-btn.active-tab {
+    background: linear-gradient(to bottom, #fffef0 0%, #fff0a3 48%, #ffcf24 50%, #f59b00 100%);
+    border-color: #c97d00;
+  }
+
+  .auth-field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-top: 8px;
+  }
+
+  .auth-row {
+    display: flex;
+    gap: 8px;
     align-items: center;
     width: 100%;
   }
@@ -620,9 +655,9 @@ tetris_html = r"""
     min-width: 0;
     font-family: 'Segoe UI', Tahoma, sans-serif;
     font-size: 11px;
-    padding: 5px 7px;
+    padding: 6px 8px;
     border: 1px solid #4886c4;
-    border-radius: 3px;
+    border-radius: 5px;
     background: #ffffff;
     color: #092c54;
     box-shadow: inset 0 1px 3px rgba(10, 40, 80, 0.18);
@@ -632,7 +667,7 @@ tetris_html = r"""
     width: auto !important;
     flex: 0 0 auto;
     margin-bottom: 0 !important;
-    padding: 5px 10px !important;
+    padding: 6px 12px !important;
     font-size: 11px !important;
   }
 
@@ -640,9 +675,9 @@ tetris_html = r"""
     margin-top: 10px;
     background: rgba(255, 255, 255, 0.78);
     border: 1px solid #6ba4dc;
-    border-radius: 3px;
+    border-radius: 5px;
     padding: 6px 8px;
-    max-height: 150px;
+    max-height: 145px;
     overflow-y: auto;
     font-size: 10.5px;
   }
@@ -680,8 +715,9 @@ tetris_html = r"""
     .window { width: 355px; }
     .window.maximized { width: 375px; }
     .window-body { flex-direction: column; align-items: center; padding: 12px; gap: 14px; }
-    .side-panel { width: 100%; flex-direction: row; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+    .side-panel { width: 100%; flex-direction: row; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
     .vista-groupbox { flex: 1 1 45%; margin-bottom: 0; padding: 6px 8px; }
+    .side-actions { flex-direction: row; flex-wrap: wrap; width: 100%; gap: 8px; }
     .vista-btn { flex: 1 1 30%; margin-bottom: 0; font-size: 10px; padding: 6px 6px; }
     .controls-hint { display: none; }
     .mobile-touch-pad { display: flex; }
@@ -718,9 +754,11 @@ tetris_html = r"""
           <p class="stat-value" id="level">1</p>
           <div class="best-sub" id="bestLevelSub">BEST LVL: 1</div>
         </div>
-        <button class="vista-btn" id="startBtn">😊 START</button>
-        <button class="vista-btn" id="syncBoardBtn">🌐 SYNC / TOP 10</button>
-        <button class="vista-btn" id="helpBtn">❓ HELP</button>
+        <div class="side-actions">
+          <button class="vista-btn" id="startBtn">😊 START</button>
+          <button class="vista-btn" id="syncBoardBtn">🌐 SYNC / TOP 10</button>
+          <button class="vista-btn" id="helpBtn">❓ HELP</button>
+        </div>
       </div>
       <div class="controls-hint">
         <strong>CONTROLS:</strong><br>
@@ -789,7 +827,7 @@ tetris_html = r"""
 
 <script>
 /* =========================================================================
-   SUPABASE CROSS-DEVICE SYNC & SHARED LEADERBOARD (NO localStorage)
+   SUPABASE LOGIN / REGISTER SYNC & SHARED LEADERBOARD (NO localStorage)
    ========================================================================= */
 const SUPABASE_URL = "https://msdfhdwxrpzwnkzfnpdf.supabase.co";
 const SUPABASE_KEY = "sb_publishable_lReL9_i1l2MAxMzJx1uG5Q_qaLa_Vo6";
@@ -802,11 +840,11 @@ const sbHeaders = {
 
 // Session-only state in memory (zero localStorage)
 const sessionSync = {
-  syncCode: "AERO-01",
-  playerName: "AeroPlayer",
+  loggedIn: false,
+  syncCode: "",
+  playerName: "",
   bestScore: 0,
-  bestLevel: 1,
-  cloudReady: false
+  bestLevel: 1
 };
 
 function isSupabaseConfigured() {
@@ -814,53 +852,122 @@ function isSupabaseConfigured() {
 }
 
 function cleanSyncCode(raw) {
-  return String(raw || "AERO-01")
+  return String(raw || "")
     .trim()
     .toUpperCase()
     .replace(/[^A-Z0-9_-]/g, "")
-    .slice(0, 24) || "AERO-01";
+    .slice(0, 24);
 }
 
 function cleanPlayerName(raw) {
-  return String(raw || "AeroPlayer").trim().slice(0, 16) || "AeroPlayer";
+  return String(raw || "").trim().slice(0, 16);
 }
 
 function updateSyncUI() {
-  document.getElementById("bestScoreSub").innerText = `BEST: ${sessionSync.bestScore}`;
+  const nameTag = sessionSync.loggedIn && sessionSync.playerName
+    ? `${sessionSync.playerName} (${sessionSync.bestScore})`
+    : `${sessionSync.bestScore}`;
+  document.getElementById("bestScoreSub").innerText = `BEST: ${nameTag}`;
   document.getElementById("bestLevelSub").innerText = `BEST LVL: ${sessionSync.bestLevel}`;
 }
 
-async function pullProfileFromSupabase(rawCode) {
+async function fetchProfileRow(code) {
+  if (!isSupabaseConfigured() || !code) return null;
+  const url = `${SUPABASE_URL}/rest/v1/player_profiles?sync_code=eq.${encodeURIComponent(code)}&select=*`;
+  const res = await fetch(url, { headers: sbHeaders });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const rows = await res.json();
+  return rows && rows.length > 0 ? rows[0] : null;
+}
+
+async function registerPlayerAccount(rawCode, rawName) {
   const code = cleanSyncCode(rawCode);
-  sessionSync.syncCode = code;
+  const name = cleanPlayerName(rawName);
+  if (!code) return { ok: false, message: "Please enter a Sync Code first." };
+  if (!name) return { ok: false, message: "First-time setup: please enter your Player Name to register." };
+
   if (!isSupabaseConfigured()) {
+    sessionSync.loggedIn = true;
+    sessionSync.syncCode = code;
+    sessionSync.playerName = name;
+    sessionSync.bestScore = Math.max(sessionSync.bestScore, player.score);
+    sessionSync.bestLevel = Math.max(sessionSync.bestLevel, player.level);
     updateSyncUI();
-    return { ok: false, reason: "Missing Publishable Key" };
+    return { ok: true, message: `Registered local session for ${name} [${code}].` };
   }
+
   try {
-    const url = `${SUPABASE_URL}/rest/v1/player_profiles?sync_code=eq.${encodeURIComponent(code)}&select=*`;
-    const res = await fetch(url, { headers: sbHeaders });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const rows = await res.json();
-    if (rows && rows.length > 0) {
-      sessionSync.playerName = cleanPlayerName(rows[0].player_name);
-      sessionSync.bestScore = Number(rows[0].best_score) || 0;
-      sessionSync.bestLevel = Number(rows[0].best_level) || 1;
+    const existing = await fetchProfileRow(code);
+    if (existing) {
+      return {
+        ok: false,
+        message: `Sync Code "${code}" is already registered to "${existing.player_name}". Switch to Login instead!`
+      };
     }
-    sessionSync.cloudReady = true;
+
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/player_profiles`, {
+      method: "POST",
+      headers: {
+        ...sbHeaders,
+        "Prefer": "return=representation"
+      },
+      body: JSON.stringify({
+        sync_code: code,
+        player_name: name,
+        best_score: player.score || 0,
+        best_level: player.level || 1,
+        updated_at: new Date().toISOString()
+      })
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+    sessionSync.loggedIn = true;
+    sessionSync.syncCode = code;
+    sessionSync.playerName = name;
+    sessionSync.bestScore = Math.max(player.score || 0, 0);
+    sessionSync.bestLevel = Math.max(player.level || 1, 1);
     updateSyncUI();
-    return { ok: true };
+    return { ok: true, message: `Registered! Welcome, ${name} (${code}).` };
   } catch (err) {
-    updateSyncUI();
-    return { ok: false, reason: err.message };
+    return { ok: false, message: `Register failed: ${err.message}` };
   }
 }
 
-async function upsertProfileToSupabase(score, level, name = sessionSync.playerName) {
-  const code = cleanSyncCode(sessionSync.syncCode);
-  const pName = cleanPlayerName(name);
-  sessionSync.syncCode = code;
-  sessionSync.playerName = pName;
+async function loginPlayerAccount(rawCode) {
+  const code = cleanSyncCode(rawCode);
+  if (!code) return { ok: false, message: "Enter your registered Sync Code to log in." };
+
+  if (!isSupabaseConfigured()) {
+    return { ok: false, message: "Supabase key not configured." };
+  }
+
+  try {
+    const row = await fetchProfileRow(code);
+    if (!row) {
+      return {
+        ok: false,
+        notFound: true,
+        message: `No account found for "${code}". Enter a Player Name and click Register to create one!`
+      };
+    }
+
+    sessionSync.loggedIn = true;
+    sessionSync.syncCode = row.sync_code;
+    sessionSync.playerName = row.player_name;
+    sessionSync.bestScore = Number(row.best_score) || 0;
+    sessionSync.bestLevel = Number(row.best_level) || 1;
+    updateSyncUI();
+    return {
+      ok: true,
+      message: `Logged in as ${sessionSync.playerName} (${sessionSync.syncCode}) · Best: ${sessionSync.bestScore} pts`
+    };
+  } catch (err) {
+    return { ok: false, message: `Login failed: ${err.message}` };
+  }
+}
+
+async function upsertProfileToSupabase(score, level) {
+  if (!sessionSync.loggedIn || !sessionSync.syncCode || !sessionSync.playerName) return false;
   sessionSync.bestScore = Math.max(sessionSync.bestScore, Number(score) || 0);
   sessionSync.bestLevel = Math.max(sessionSync.bestLevel, Number(level) || 1);
   updateSyncUI();
@@ -874,8 +981,8 @@ async function upsertProfileToSupabase(score, level, name = sessionSync.playerNa
         "Prefer": "resolution=merge-duplicates,return=minimal"
       },
       body: JSON.stringify({
-        sync_code: code,
-        player_name: pName,
+        sync_code: sessionSync.syncCode,
+        player_name: sessionSync.playerName,
         best_score: sessionSync.bestScore,
         best_level: sessionSync.bestLevel,
         updated_at: new Date().toISOString()
@@ -887,23 +994,22 @@ async function upsertProfileToSupabase(score, level, name = sessionSync.playerNa
   }
 }
 
-async function submitScoreToSupabase(score, level, name = sessionSync.playerName) {
-  const code = cleanSyncCode(sessionSync.syncCode);
-  const pName = cleanPlayerName(name);
+async function submitScoreToSupabase(score, level) {
   const finalScore = Math.max(0, Number(score) || 0);
   const finalLevel = Math.max(1, Number(level) || 1);
-  const deviceLabel = window.innerWidth <= 768 ? "Mobile" : "Desktop";
+  if (!sessionSync.loggedIn || !sessionSync.syncCode || !sessionSync.playerName) return false;
 
-  await upsertProfileToSupabase(finalScore, finalLevel, pName);
+  await upsertProfileToSupabase(finalScore, finalLevel);
   if (!isSupabaseConfigured() || finalScore === 0) return false;
 
+  const deviceLabel = window.innerWidth <= 768 ? "Mobile" : "Desktop";
   try {
     const res = await fetch(`${SUPABASE_URL}/rest/v1/leaderboard`, {
       method: "POST",
       headers: { ...sbHeaders, "Prefer": "return=minimal" },
       body: JSON.stringify({
-        player_name: pName,
-        sync_code: code,
+        player_name: sessionSync.playerName,
+        sync_code: sessionSync.syncCode,
         score: finalScore,
         level: finalLevel,
         device: deviceLabel
@@ -1152,10 +1258,12 @@ function playerReset() {
         startBtn.innerText = "😊 START";
         const finalScore = player.score;
         const finalLevel = player.level;
-        submitScoreToSupabase(finalScore, finalLevel, sessionSync.playerName);
+        submitScoreToSupabase(finalScore, finalLevel);
         showPopup(
             "🌟 Game Over",
-            `Score: ${finalScore} | Level: ${finalLevel}\nSynced to ${sessionSync.syncCode}. Play again?`,
+            sessionSync.loggedIn
+              ? `Score: ${finalScore} | Level: ${finalLevel}\nRecorded for ${sessionSync.playerName} (${sessionSync.syncCode}). Play again?`
+              : `Score: ${finalScore} | Level: ${finalLevel}\nLog in or register in SYNC / TOP 10 to save scores. Play again?`,
             "Play Again"
         );
     }
@@ -1261,8 +1369,8 @@ function arenaSweep() {
         if (player.level > prevLevel) {
             setTimeout(() => triggerScoreAnim('levelBox', 'level', `LEVEL UP!`), 140);
         }
-        if (player.score > sessionSync.bestScore || player.level > sessionSync.bestLevel) {
-            upsertProfileToSupabase(player.score, player.level, sessionSync.playerName);
+        if (sessionSync.loggedIn && (player.score > sessionSync.bestScore || player.level > sessionSync.bestLevel)) {
+            upsertProfileToSupabase(player.score, player.level);
         }
     }
 }
@@ -1384,7 +1492,6 @@ document.addEventListener('keydown', event => {
     else if (event.key === ' ') hardDrop();
 });
 
-/* Playful Touch Orb Bounce & Control Listeners */
 function bindPlayfulOrb(id, actionFn) {
     const el = document.getElementById(id);
     if (!el) return;
@@ -1393,7 +1500,7 @@ function bindPlayfulOrb(id, actionFn) {
         el.classList.remove('orb-bounce');
         void el.offsetWidth;
         el.classList.add('orb-bounce');
-        setTimeout(() => el.classList.remove('orb-bounce'), 350);
+        setTimeout(() => el.classList.remove('orb-bounce'), 310);
         if (isRunning) actionFn();
     };
     el.addEventListener('click', trigger);
@@ -1424,23 +1531,58 @@ startBtn.addEventListener('click', () => {
     }
 });
 
-syncBoardBtn.addEventListener('click', async () => {
+function openAccountAndLeaderboardModal(defaultMode = null) {
     isRunning = false;
     startBtn.innerText = "😊 START";
 
+    let mode = defaultMode || (sessionSync.loggedIn ? "login" : "register");
+
+    const leadPrompt = sessionSync.loggedIn
+      ? `Signed in as ${sessionSync.playerName} (${sessionSync.syncCode}).`
+      : "First time here? Enter your Player Name & Sync Code to Register, or switch to Login with an existing Sync Code:";
+
     const extraHtml = `
-      <div class="sync-form-row">
-        <input id="syncCodeInput" class="aero-input" type="text" value="${sessionSync.syncCode}" placeholder="Sync Code">
-        <input id="playerNameInput" class="aero-input" type="text" value="${sessionSync.playerName}" placeholder="Nickname">
-        <button type="button" class="vista-btn sync-action-btn" id="doSyncBtn">Sync</button>
+      <div class="auth-tabs">
+        <button type="button" class="vista-btn auth-tab-btn ${mode === "register" ? "active-tab" : ""}" id="tabRegisterBtn">✨ Register</button>
+        <button type="button" class="vista-btn auth-tab-btn ${mode === "login" ? "active-tab" : ""}" id="tabLoginBtn">🔑 Login</button>
+      </div>
+      <div class="auth-field-group">
+        <div id="registerNameRow" class="auth-row" style="${mode === "register" ? "" : "display:none;"}">
+          <input id="playerNameInput" class="aero-input" type="text" value="${sessionSync.playerName}" placeholder="Player Name (required to register)">
+        </div>
+        <div class="auth-row">
+          <input id="syncCodeInput" class="aero-input" type="text" value="${sessionSync.syncCode}" placeholder="Sync Code (e.g. AERO-01)">
+          <button type="button" class="vista-btn sync-action-btn" id="authSubmitBtn">${mode === "register" ? "Register" : "Login"}</button>
+        </div>
       </div>
       <div id="syncStatusText" style="font-size:9.5px;margin-top:6px;color:#16487d;">
-        Connected to Supabase (${sessionSync.syncCode}).
+        ${mode === "register" ? "New player: enter your Player Name and Sync Code to register." : "Returning player: enter your Sync Code to log in."}
       </div>
       <div class="leaderboard-box" id="lbListBox">Loading Top 10...</div>
     `;
 
-    showPopup("🌐 Cross-Device Sync & Top 10", "Enter the same Sync Code on any device to pull your best stats:", "Close", extraHtml);
+    showPopup("🌐 Player Login / Register & Top 10", leadPrompt, "Close", extraHtml);
+
+    const applyMode = (nextMode) => {
+      mode = nextMode;
+      const regBtn = document.getElementById("tabRegisterBtn");
+      const logBtn = document.getElementById("tabLoginBtn");
+      const nameRow = document.getElementById("registerNameRow");
+      const submitBtn = document.getElementById("authSubmitBtn");
+      const statusEl = document.getElementById("syncStatusText");
+      if (!regBtn || !logBtn || !nameRow || !submitBtn || !statusEl) return;
+
+      regBtn.classList.toggle("active-tab", mode === "register");
+      logBtn.classList.toggle("active-tab", mode === "login");
+      nameRow.style.display = mode === "register" ? "flex" : "none";
+      submitBtn.innerText = mode === "register" ? "Register" : "Login";
+      statusEl.innerText = mode === "register"
+        ? "Enter your Player Name and a Sync Code to create your profile."
+        : "Enter your registered Sync Code to load your profile & best stats.";
+    };
+
+    document.getElementById("tabRegisterBtn").addEventListener("click", () => applyMode("register"));
+    document.getElementById("tabLoginBtn").addEventListener("click", () => applyMode("login"));
 
     const renderRows = (rows) => {
       const box = document.getElementById("lbListBox");
@@ -1454,29 +1596,32 @@ syncBoardBtn.addEventListener('click', async () => {
       ).join("");
     };
 
-    document.getElementById("doSyncBtn").addEventListener("click", async () => {
+    document.getElementById("authSubmitBtn").addEventListener("click", async () => {
       const codeVal = document.getElementById("syncCodeInput").value;
-      const nameVal = document.getElementById("playerNameInput").value;
+      const nameEl = document.getElementById("playerNameInput");
+      const nameVal = nameEl ? nameEl.value : sessionSync.playerName;
       const statusEl = document.getElementById("syncStatusText");
-      statusEl.innerText = "Syncing with Supabase...";
-      sessionSync.playerName = cleanPlayerName(nameVal);
-      const result = await pullProfileFromSupabase(codeVal);
-      await upsertProfileToSupabase(player.score, player.level, sessionSync.playerName);
-      statusEl.innerText = result.ok
-        ? `Synced ${sessionSync.syncCode} (Best: ${sessionSync.bestScore} pts, L${sessionSync.bestLevel})`
-        : `Sync error: ${result.reason}`;
+      statusEl.innerText = mode === "register" ? "Registering player..." : "Logging in...";
+
+      const res = mode === "register"
+        ? await registerPlayerAccount(codeVal, nameVal)
+        : await loginPlayerAccount(codeVal);
+
+      statusEl.innerText = res.message;
       renderRows(await fetchLeaderboardFromSupabase(10));
     });
 
     renderRows(await fetchLeaderboardFromSupabase(10));
-});
+}
+
+syncBoardBtn.addEventListener('click', () => openAccountAndLeaderboardModal());
 
 helpBtn.addEventListener('click', () => {
     isRunning = false;
     startBtn.innerText = "😊 START";
     showPopup(
         "📖 How to Play Tetris",
-        "1. Position and rotate falling blocks to form complete horizontal lines.\n2. Completed lines clear instantly and award points.\n3. Every 500 points increases level and speed!\n4. Use Arrow keys / WASD, mobile Aero buttons, or click/hover the board.",
+        "1. Position and rotate falling blocks to form complete horizontal lines.\n2. Completed lines clear instantly and award points.\n3. Every 500 points increases level and speed!\n4. Register or Log In under SYNC / TOP 10 to save across devices.",
         "Got it!"
     );
 });
@@ -1486,7 +1631,7 @@ document.getElementById('popupBtn').addEventListener('click', () => {
     const title = document.getElementById('dialogTitle').innerText;
     hidePopup();
 
-    if (title.includes("How to Play") || title.includes("Cross-Device Sync")) {
+    if (title.includes("How to Play") || title.includes("Player Login / Register")) {
         return;
     }
 
