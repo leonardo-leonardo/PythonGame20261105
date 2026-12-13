@@ -221,7 +221,7 @@ tetris_html = r"""
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    width: 192px;
+    width: 196px;
     flex-shrink: 0;
     transition: width 0.24s cubic-bezier(0.22, 1, 0.36, 1);
   }
@@ -359,26 +359,27 @@ tetris_html = r"""
     line-height: 1.55;
   }
 
-  /* Early-2010s Squared-Rounded Physical Button:
+  /* Early-2010s Aqua-Teal Glossy Physical Button:
      - Clean, non-distorting top glass reflection across ALL buttons
-     - Glossy Aero transparent shadow underneath (neutral slate/blue)
+     - Glossy Aero transparent shadow underneath
      - Gold glow strictly on :hover and :active */
   .vista-btn {
     position: relative;
-    background: linear-gradient(to bottom, #ffffff 0%, #dceeff 45%, #9ec8f5 48%, #c6e1fc 85%, #e3f2ff 100%);
-    border: 1px solid #3575b5;
+    background: linear-gradient(to bottom, #ffffff 0%, #daf6ff 45%, #7fd4eb 48%, #b3e7f7 85%, #e0f8ff 100%);
+    border: 1px solid #297e9c;
     border-radius: 6px;
     box-shadow:
-      0 5px 0 #265e96,
+      0 5px 0 #1e6b87,
       0 11px 20px rgba(7, 36, 78, 0.24),
-      0 18px 30px rgba(38, 118, 198, 0.16),
+      0 18px 30px rgba(30, 125, 168, 0.16),
       inset 0 2px 1px rgba(255, 255, 255, 0.98),
-      inset 0 -3px 5px rgba(26, 84, 148, 0.24);
-    color: #071324;
+      inset 0 -3px 5px rgba(22, 94, 124, 0.24);
+    color: #07202e;
     font-family: 'Segoe UI', Tahoma, sans-serif;
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 700;
-    padding: 7px 11px;
+    letter-spacing: -0.15px;
+    padding: 7px 8px;
     cursor: pointer;
     width: 100%;
     text-align: center;
@@ -406,7 +407,39 @@ tetris_html = r"""
 
   .window.maximized .vista-btn {
     font-size: 12px;
-    padding: 8px 13px;
+    padding: 8px 12px;
+  }
+
+  @keyframes loginGlowPulse {
+    0% {
+      box-shadow:
+        0 5px 0 #1e6b87,
+        0 0 12px rgba(45, 212, 255, 0.65),
+        0 12px 22px rgba(20, 145, 195, 0.28),
+        inset 0 2px 1px rgba(255, 255, 255, 0.98),
+        inset 0 0 10px rgba(130, 240, 255, 0.65);
+    }
+    50% {
+      box-shadow:
+        0 5px 0 #1e6b87,
+        0 0 20px rgba(72, 224, 255, 0.92),
+        0 14px 26px rgba(20, 145, 195, 0.36),
+        inset 0 2px 2px rgba(255, 255, 255, 1),
+        inset 0 0 16px rgba(165, 248, 255, 0.88);
+    }
+    100% {
+      box-shadow:
+        0 5px 0 #1e6b87,
+        0 0 12px rgba(45, 212, 255, 0.65),
+        0 12px 22px rgba(20, 145, 195, 0.28),
+        inset 0 2px 1px rgba(255, 255, 255, 0.98),
+        inset 0 0 10px rgba(130, 240, 255, 0.65);
+    }
+  }
+
+  .vista-btn.login-remind-glow {
+    border-color: #1c96c7;
+    animation: loginGlowPulse 2.1s infinite ease-in-out;
   }
 
   .vista-btn:hover {
@@ -415,9 +448,9 @@ tetris_html = r"""
     color: #071324;
     transform: translateY(-1px);
     box-shadow:
-      0 6px 0 #265e96,
+      0 6px 0 #1e6b87,
       0 13px 22px rgba(7, 36, 78, 0.26),
-      0 20px 32px rgba(38, 118, 198, 0.18),
+      0 20px 32px rgba(30, 125, 168, 0.18),
       inset 0 2px 2px rgba(255, 255, 255, 1),
       inset 0 0 14px rgba(255, 224, 72, 0.92),
       inset 0 -3px 6px rgba(196, 112, 0, 0.36);
@@ -429,9 +462,9 @@ tetris_html = r"""
     color: #071324;
     transform: translateY(2px);
     box-shadow:
-      0 3px 0 #265e96,
+      0 3px 0 #1e6b87,
       0 9px 18px rgba(7, 36, 78, 0.24),
-      0 15px 26px rgba(38, 118, 198, 0.16),
+      0 15px 26px rgba(30, 125, 168, 0.16),
       inset 0 3px 7px rgba(130, 68, 0, 0.44),
       inset 0 0 12px rgba(255, 214, 58, 0.85),
       inset 0 -2px 4px rgba(255, 245, 185, 0.72);
@@ -441,9 +474,9 @@ tetris_html = r"""
   .sync-action-btn:active {
     transform: translateY(1px);
     box-shadow:
-      0 5px 0 #265e96,
+      0 5px 0 #1e6b87,
       0 11px 20px rgba(7, 36, 78, 0.26),
-      0 18px 30px rgba(38, 118, 198, 0.18),
+      0 18px 30px rgba(30, 125, 168, 0.18),
       inset 0 3px 6px rgba(130, 68, 0, 0.42),
       inset 0 0 12px rgba(255, 214, 58, 0.85);
   }
@@ -739,13 +772,13 @@ tetris_html = r"""
   }
 
   @media (max-width: 768px), (pointer: coarse) {
-    .window { width: 355px; }
+    .window { width: 365px; }
     .window.maximized { width: 95vw; }
     .window-body { flex-direction: column; align-items: center; padding: 12px; gap: 14px; }
     .side-panel { width: 100%; flex-direction: row; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
     .vista-groupbox { flex: 1 1 45%; margin-bottom: 0; padding: 6px 8px; }
-    .side-actions { flex-direction: row; flex-wrap: wrap; width: 100%; gap: 8px; }
-    .vista-btn { flex: 1 1 30%; margin-bottom: 0; font-size: 10px; padding: 6px 6px; }
+    .side-actions { flex-direction: row; flex-wrap: nowrap; width: 100%; gap: 6px; }
+    .vista-btn { flex: 1 1 0; min-width: 0; margin-bottom: 0; font-size: 9.5px; padding: 6px 5px; letter-spacing: -0.3px; }
     .controls-hint { display: none; }
     .mobile-touch-pad { display: flex; }
     canvas { width: 170px; height: 289px; }
@@ -783,7 +816,7 @@ tetris_html = r"""
         </div>
         <div class="side-actions">
           <button type="button" class="vista-btn" id="startBtn">😊 START</button>
-          <button type="button" class="vista-btn" id="syncBoardBtn">🌐 LOGIN / TOP 10</button>
+          <button type="button" class="vista-btn login-remind-glow" id="syncBoardBtn">🌐 LOGIN / TOP 10</button>
           <button type="button" class="vista-btn" id="helpBtn">❓ HELP</button>
         </div>
       </div>
@@ -803,11 +836,11 @@ tetris_html = r"""
         <div class="dialog-content">
           <div class="dialog-icon" id="popupIcon">🌟</div>
           <p id="popupMessage" style="margin:0;white-space:pre-line;">Hey there! Ready to play some Tetris?
-Jump right in, or open LOGIN / TOP 10 anytime to register or sign in with your Name & Password.</p>
+Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sign in with your Name & Password.</p>
           <div id="extraModalArea"></div>
         </div>
         <div class="dialog-footer" id="dialogFooter">
-          <button type="button" class="vista-btn dialog-btn" id="popupBtn">Play Now</button>
+          <button type="button" class="vista-btn dialog-btn" id="popupBtn">Continue</button>
         </div>
       </div>
     </div>
@@ -899,12 +932,18 @@ Jump right in, or open LOGIN / TOP 10 anytime to register or sign in with your N
   function updateSyncUI() {
     const bestScoreEl = document.getElementById("bestScoreSub");
     const bestLevelEl = document.getElementById("bestLevelSub");
+    const loginBtn = document.getElementById("syncBoardBtn");
 
     const nameTag = sessionSync.loggedIn && sessionSync.playerName
       ? sessionSync.playerName + " (" + sessionSync.bestScore + ")"
       : String(sessionSync.bestScore);
     if (bestScoreEl) bestScoreEl.innerText = "BEST: " + nameTag;
     if (bestLevelEl) bestLevelEl.innerText = "BEST LVL: " + sessionSync.bestLevel;
+
+    if (loginBtn) {
+      if (sessionSync.loggedIn) loginBtn.classList.remove("login-remind-glow");
+      else loginBtn.classList.add("login-remind-glow");
+    }
   }
 
   async function fetchProfileByName(name) {
@@ -1751,7 +1790,7 @@ Jump right in, or open LOGIN / TOP 10 anytime to register or sign in with your N
     const title = document.getElementById("dialogTitle").innerText;
     hidePopup();
 
-    if (title.indexOf("How to Play") !== -1 || title.indexOf("Player Login / Register") !== -1) {
+    if (title.indexOf("Hey, Welcome") !== -1 || title.indexOf("How to Play") !== -1 || title.indexOf("Player Login / Register") !== -1) {
       return;
     }
 
