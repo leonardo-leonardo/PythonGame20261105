@@ -359,19 +359,19 @@ tetris_html = r"""
     line-height: 1.55;
   }
 
-  /* Smooth Continuous Windows 7 Aero Blue Gradient Button (No Sharp Layer) */
+  /* Rich Aero Gradient Button (Default State Only; Hover & Pressed Use Previous Gold Version) */
   .vista-btn {
     position: relative;
-    background: linear-gradient(180deg, #ffffff 0%, #e7f5ff 28%, #bae2fc 64%, #82cbf7 92%, #b5e0fc 100%);
-    border: 1px solid #2b75bd;
+    background: linear-gradient(180deg, #87caff 0%, #50a7f5 42%, #2980dc 82%, #58aff9 100%);
+    border: 1px solid #2266b3;
     border-radius: 6px;
     box-shadow:
       0 5px 0 #1d5b99,
       0 11px 20px rgba(7, 36, 78, 0.24),
       0 18px 30px rgba(38, 118, 198, 0.16),
-      inset 0 2px 1px rgba(255, 255, 255, 0.98),
-      inset 0 -3px 6px rgba(24, 84, 152, 0.22);
-    color: #07192e;
+      inset 0 2px 1px rgba(255, 255, 255, 0.85),
+      inset 0 -3px 6px rgba(15, 64, 128, 0.28);
+    color: #06182e;
     font-family: 'Segoe UI', Tahoma, sans-serif;
     font-size: 10.5px;
     font-weight: 700;
@@ -381,10 +381,10 @@ tetris_html = r"""
     width: 100%;
     text-align: center;
     white-space: nowrap;
-    transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1),
-                box-shadow 0.14s ease,
-                background 0.16s ease,
-                border-color 0.16s ease;
+    transition: transform 0.1s cubic-bezier(0.34, 1.56, 0.64, 1),
+                box-shadow 0.12s ease,
+                background 0.14s ease,
+                border-color 0.14s ease;
     margin-bottom: 0;
     user-select: none;
     overflow: hidden;
@@ -396,9 +396,9 @@ tetris_html = r"""
     top: 1px;
     left: 2px;
     right: 2px;
-    height: 62%;
+    height: 60%;
     border-radius: 5px;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.28) 55%, rgba(255, 255, 255, 0) 100%);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.22) 60%, rgba(255, 255, 255, 0) 100%);
     pointer-events: none;
   }
 
@@ -440,7 +440,7 @@ tetris_html = r"""
   }
 
   .vista-btn:hover {
-    background: linear-gradient(180deg, #fffef5 0%, #fff3b8 32%, #ffd447 68%, #f59c00 94%, #ffdf78 100%);
+    background: linear-gradient(to bottom, #fffdf0 0%, #fff2ad 45%, #ffcf24 48%, #f59c00 86%, #ffe078 100%);
     border-color: #c77b00;
     color: #071324;
     transform: translateY(-1px);
@@ -454,7 +454,7 @@ tetris_html = r"""
   }
 
   .vista-btn:active {
-    background: linear-gradient(180deg, #ffe894 0%, #f7be3b 42%, #e39810 82%, #f5b42e 100%);
+    background: linear-gradient(to bottom, #ffe485 0%, #f5bc31 46%, #e0940d 50%, #f5b42e 100%);
     border-color: #9e5b03;
     color: #071324;
     transform: translateY(2px);
@@ -683,7 +683,7 @@ tetris_html = r"""
   }
 
   .auth-tab-btn.active-tab {
-    background: linear-gradient(180deg, #fffef5 0%, #fff2b0 35%, #ffd23f 72%, #f59b00 100%);
+    background: linear-gradient(to bottom, #fffdf0 0%, #fff0a3 46%, #ffcf24 50%, #f59b00 100%);
     border-color: #c97d00;
   }
 
