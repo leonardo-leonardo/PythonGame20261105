@@ -477,11 +477,11 @@ tetris_html = r"""
     0% {
       transform: translateY(0) scale(1);
     }
-    45% {
-      transform: translateY(1.5px) scale(0.988, 0.972);
+    40% {
+      transform: translateY(1.5px) scale(0.992, 0.978);
     }
     100% {
-      transform: translateY(1px) scale(0.994, 0.986);
+      transform: translateY(1px) scale(0.996, 0.99);
     }
   }
 
@@ -570,25 +570,17 @@ tetris_html = r"""
       inset 0 1.5px 0 rgba(255, 255, 255, 0.96);
   }
 
-  /* Pressed State: Slightly Deeper Gold + Snappy Press Animation + Low Visual Jump */
-  .vista-btn:active {
-    background: linear-gradient(to bottom, #ffe484 0%, #f5b314 47%, #d97c00 86%, #eb9908 100%);
-    border-color: #9e5600;
-    color: #071324;
-    animation: vistaPressPulse 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    box-shadow:
-      0 3px 8px rgba(8, 38, 82, 0.22),
-      inset 0 2px 6px rgba(102, 44, 0, 0.48);
-  }
-
+  /* Pressed State: Rich Amber-Gold + Smooth Press Animation + Low Visual Jump */
+  .vista-btn:active,
   .dialog-btn:active,
   .sync-action-btn:active {
-    background: linear-gradient(to bottom, #ffe484 0%, #f5b314 47%, #d97c00 86%, #eb9908 100%);
-    border-color: #9e5600;
-    animation: vistaPressPulse 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    background: linear-gradient(180deg, #ffbd2e 0%, #eb8c00 47%, #b85300 86%, #df8200 100%);
+    border-color: #8c4100;
+    color: #071324;
+    animation: vistaPressPulse 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     box-shadow:
       0 3px 8px rgba(8, 38, 82, 0.22),
-      inset 0 2px 6px rgba(102, 44, 0, 0.48);
+      inset 0 2px 5px rgba(82, 34, 0, 0.45);
   }
 
   /* Classic Windows Vista Yellow Tooltip */
@@ -636,10 +628,16 @@ tetris_html = r"""
     100% { transform: translateY(-1px) scale(1.02); }
   }
 
+  @keyframes orbPressAnim {
+    0% { transform: translateY(0) scale(1); }
+    45% { transform: translateY(1.5px) scale(0.95); }
+    100% { transform: translateY(1px) scale(0.97); }
+  }
+
   @keyframes playfulProTap {
-    0% { transform: translateY(1.5px) scale(0.98, 0.96); }
-    55% { transform: translateY(-0.5px) scale(1.01, 1.01); }
-    100% { transform: translateY(0) scale(1, 1); }
+    0% { transform: translateY(1.5px) scale(0.97); }
+    55% { transform: translateY(-0.5px) scale(1.02); }
+    100% { transform: translateY(0) scale(1); }
   }
 
   .aero-circle-btn {
@@ -666,15 +664,16 @@ tetris_html = r"""
     overflow: hidden;
   }
 
+  /* Curved spherical dome highlight — no square edges */
   .aero-circle-btn::before {
     content: "";
     position: absolute;
-    top: 3px;
-    left: 16%;
-    width: 68%;
-    height: 44%;
-    border-radius: 14px;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.16) 70%, rgba(255, 255, 255, 0) 100%);
+    top: 2px;
+    left: 8%;
+    width: 84%;
+    height: 52%;
+    border-radius: 50% 50% 42% 42%;
+    background: radial-gradient(ellipse at 50% 25%, rgba(255, 255, 255, 0.86) 0%, rgba(255, 255, 255, 0.28) 62%, rgba(255, 255, 255, 0) 100%);
     pointer-events: none;
   }
 
@@ -698,16 +697,15 @@ tetris_html = r"""
   }
 
   .aero-circle-btn:active {
-    animation: none;
-    transform: translateY(1.5px) scale(0.97, 0.95);
-    background: radial-gradient(circle at 45% 28%, #85d4ff 0%, #1476d1 52%, #05357d 100%);
-    border-color: #093b7a;
+    animation: orbPressAnim 0.18s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    background: radial-gradient(circle at 45% 28%, #ffcf5c 0%, #eb8c00 54%, #a84800 100%);
+    border-color: #873d00;
     box-shadow: 0 2px 6px rgba(5, 30, 72, 0.34),
-                inset 0 3px 7px rgba(2, 14, 38, 0.7);
+                inset 0 3px 7px rgba(72, 26, 0, 0.65);
   }
 
   .aero-circle-btn:active svg {
-    transform: scale(0.97) translateY(0.5px);
+    transform: scale(0.96) translateY(0.5px);
   }
 
   .aero-circle-btn.orb-bounce {
