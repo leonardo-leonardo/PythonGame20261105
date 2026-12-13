@@ -1256,10 +1256,7 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
       }
 
       const wasRunning = isRunning;
-      if (isRunning) {
-        isRunning = false;
-        startBtn.innerText = "😊 START";
-      }
+      setGameRunningState(false, true);
       showPopup(
         "🏆 New High Score!",
         "You passed your own high score! (Previous best: " + runBaselineBestScore + " pts)\nNew Best: " + scoreVal + " pts · Level " + levelVal + "\n\nDo you want to pause here to share with your friends or continue?",
@@ -1911,10 +1908,59 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
   let dropInterval = 900;
   let lastTime = 0;
   let isRunning = false;
+  let isPaused = false;
   const startBtn = document.getElementById("startBtn");
   const syncBoardBtn = document.getElementById("syncBoardBtn");
   const helpBtn = document.getElementById("helpBtn");
   const popupCancelBtn = document.getElementById("popupCancelBtn");
+
+  function hasResumableRun() {
+    return Boolean(player.matrix) && isPaused;
+  }
+
+  function syncPrimaryActionLabel() {
+    if (isRunning) {
+      startBtn.innerText = "🛑 PAUSE";
+    } else if (hasResumableRun()) {
+      startBtn.innerText = "▶️ RESUME";
+    } else {
+      startBtn.innerText = "😊 START";
+    }
+  }
+
+  function setGameRunningState(running, pausedMidRun) {
+    isRunning = Boolean(running);
+    if (isRunning) {
+      isPaused = false;
+    } else if (pausedMidRun && player.matrix) {
+      isPaused = true;
+    } else {
+      isPaused = false;
+    }
+    syncPrimaryActionLabel();
+  }
+
+  function resumeActiveRun() {
+    if (!player.matrix) {
+      startFreshRun();
+      return;
+    }
+    setGameRunningState(true, false);
+    lastTime = performance.now();
+    update(lastTime);
+    canvas.focus();
+  }
+
+  function startFreshRun() {
+    resetBoardState();
+    resetRunMilestoneTracking();
+    setGameRunningState(true, false);
+    playerReset();
+    if (!isRunning) return;
+    lastTime = performance.now();
+    update(lastTime);
+    canvas.focus();
+  }
 
   function updateScore() {
     document.getElementById("score").innerText = String(player.score);
@@ -1962,8 +2008,7 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
     player.squashX = 1.08;
     player.squashY = 0.92;
     if (collide(arena, player)) {
-      isRunning = false;
-      startBtn.innerText = "😊 START";
+      setGameRunningState(false, false);
       const finalScore = player.score;
       const finalLevel = player.level;
       submitScoreToSupabase(finalScore, finalLevel);
@@ -2089,8 +2134,7 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
       return;
     }
     if (isRunning) {
-      isRunning = false;
-      startBtn.innerText = "😊 START";
+      setGameRunningState(false, true);
     }
     triggerAnim("minimizing", 240);
     setTimeout(function () {
@@ -2116,8 +2160,7 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
 
   closeBtn.addEventListener("click", function (e) {
     e.stopPropagation();
-    isRunning = false;
-    startBtn.innerText = "😊 START";
+    setGameRunningState(false, false);
     mainWindow.classList.remove("minimized");
     showPopup(
       "🪟 Exit Tetris?",
@@ -2168,22 +2211,23 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
 
   startBtn.addEventListener("click", function () {
     canvas.focus();
-    if (!isRunning) {
+    if (isRunning) {
+      setGameRunningState(false, true);
+      showPopup("⏸️ Game Paused", "The game is currently paused. Take a breather!", "Resume");
+    } else if (hasResumableRun()) {
+      resumeActiveRun();
+    } else {
       showPopup(
         "🎮 Game Controls",
         "• Move: Arrow Keys / A & D\n• Rotate: Up Arrow / W\n• Soft Drop: Down Arrow / S\n• Hard Drop: Spacebar",
         "Start Game"
       );
-    } else {
-      isRunning = false;
-      startBtn.innerText = "😊 START";
-      showPopup("⏸️ Game Paused", "The game is currently paused. Take a breather!", "Resume");
     }
   });
 
   function openAccountAndLeaderboardModal() {
-    isRunning = false;
-    startBtn.innerText = "😊 START";
+    const wasRunning = isRunning;
+    setGameRunningState(false, wasRunning);
 
     let mode = sessionSync.loggedIn ? "login" : "register";
     const leadPrompt = sessionSync.loggedIn
@@ -2276,8 +2320,8 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
   syncBoardBtn.addEventListener("click", openAccountAndLeaderboardModal);
 
   helpBtn.addEventListener("click", function () {
-    isRunning = false;
-    startBtn.innerText = "😊 START";
+    const wasRunning = isRunning;
+    setGameRunningState(false, wasRunning);
     showPopup(
       "📖 How to Play Tetris",
       "1. Position and rotate falling blocks to form complete horizontal lines.\n2. Completed lines clear instantly and award points.\n3. Every 500 points increases level and speed!\n4. Register or Log In with Name & Password under LOGIN / TOP 10 to save progress.",
@@ -2289,12 +2333,10 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
     const title = document.getElementById("dialogTitle").innerText;
     hidePopup();
     if (title.indexOf("Game Over") !== -1) {
-      isRunning = false;
-      startBtn.innerText = "😊 START";
+      setGameRunningState(false, false);
       resetBoardState();
     } else if (title.indexOf("New High Score") !== -1) {
-      isRunning = false;
-      startBtn.innerText = "😊 START";
+      setGameRunningState(false, true);
       showNonBlockingToast("⏸️ Paused on your new high score — ready to share!");
     }
     canvas.focus();
@@ -2306,26 +2348,20 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
     hidePopup();
 
     if (title.indexOf("Hey, Welcome") !== -1 || title.indexOf("How to Play") !== -1 || title.indexOf("Player Login / Register") !== -1) {
+      syncPrimaryActionLabel();
       return;
     }
 
-    if (title.indexOf("Game Over") !== -1 || title.indexOf("Exit Tetris") !== -1) {
-      resetBoardState();
-      resetRunMilestoneTracking();
-    } else if (!player.matrix && title.indexOf("New High Score") === -1) {
-      resetRunMilestoneTracking();
+    if (title.indexOf("Game Over") !== -1 || title.indexOf("Exit Tetris") !== -1 || title.indexOf("Game Controls") !== -1) {
+      startFreshRun();
+      return;
     }
 
-    isRunning = true;
-    if (!player.matrix || title.indexOf("Game Over") !== -1 || title.indexOf("Exit Tetris") !== -1) {
-      playerReset();
-    }
-    lastTime = performance.now();
-    update(lastTime);
-    startBtn.innerText = "🛑 PAUSE";
+    resumeActiveRun();
   });
 
   updateSyncUI();
+  syncPrimaryActionLabel();
   refreshRightPaneLeaderboard();
   draw();
 })();
