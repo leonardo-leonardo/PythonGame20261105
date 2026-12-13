@@ -162,14 +162,14 @@ tetris_html = r"""
   }
 
   .vista-ctrl-btn:hover {
-    background: linear-gradient(to bottom, #fffef2 0%, #ffe68a 52%, #f5a614 100%);
+    background: linear-gradient(180deg, #fff9c9 0%, #ffd230 52%, #f59b00 100%);
     border-color: #d48800;
     color: #071324;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
   }
 
   .vista-ctrl-btn:active {
-    background: linear-gradient(to bottom, #ffe07d 0%, #f5b82e 55%, #d9890b 100%);
+    background: linear-gradient(180deg, #ffe073 0%, #f5b227 55%, #dc8c09 100%);
     border-color: #a86205;
     color: #071324;
     box-shadow: inset 0 2px 4px rgba(105, 52, 0, 0.42),
@@ -359,18 +359,18 @@ tetris_html = r"""
     line-height: 1.55;
   }
 
-  /* Rich Aero Gradient Button (Default State Only; Hover & Pressed Use Previous Gold Version) */
+  /* Slightly Lighter Rich Aero Button (Default State Only; Solid Gold Hover & Click) */
   .vista-btn {
     position: relative;
-    background: linear-gradient(180deg, #87caff 0%, #50a7f5 42%, #2980dc 82%, #58aff9 100%);
-    border: 1px solid #2266b3;
+    background: linear-gradient(180deg, #9bd6ff 0%, #69b8fc 44%, #3d93eb 84%, #72beff 100%);
+    border: 1px solid #2b73c4;
     border-radius: 6px;
     box-shadow:
       0 5px 0 #1d5b99,
       0 11px 20px rgba(7, 36, 78, 0.24),
       0 18px 30px rgba(38, 118, 198, 0.16),
-      inset 0 2px 1px rgba(255, 255, 255, 0.85),
-      inset 0 -3px 6px rgba(15, 64, 128, 0.28);
+      inset 0 2px 1px rgba(255, 255, 255, 0.92),
+      inset 0 -3px 6px rgba(24, 84, 152, 0.24);
     color: #06182e;
     font-family: 'Segoe UI', Tahoma, sans-serif;
     font-size: 10.5px;
@@ -396,9 +396,9 @@ tetris_html = r"""
     top: 1px;
     left: 2px;
     right: 2px;
-    height: 60%;
+    height: 58%;
     border-radius: 5px;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.22) 60%, rgba(255, 255, 255, 0) 100%);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.24) 60%, rgba(255, 255, 255, 0) 100%);
     pointer-events: none;
   }
 
@@ -440,7 +440,7 @@ tetris_html = r"""
   }
 
   .vista-btn:hover {
-    background: linear-gradient(to bottom, #fffdf0 0%, #fff2ad 45%, #ffcf24 48%, #f59c00 86%, #ffe078 100%);
+    background: linear-gradient(180deg, #fff9c9 0%, #ffe875 42%, #ffd230 56%, #f59b00 100%);
     border-color: #c77b00;
     color: #071324;
     transform: translateY(-1px);
@@ -448,13 +448,16 @@ tetris_html = r"""
       0 6px 0 #1d5b99,
       0 13px 22px rgba(7, 36, 78, 0.26),
       0 20px 32px rgba(38, 118, 198, 0.18),
-      inset 0 2px 2px rgba(255, 255, 255, 1),
-      inset 0 0 14px rgba(255, 224, 72, 0.92),
-      inset 0 -3px 6px rgba(196, 112, 0, 0.36);
+      inset 0 2px 2px rgba(255, 252, 210, 1),
+      inset 0 -3px 6px rgba(184, 98, 0, 0.42);
+  }
+
+  .vista-btn:hover::before {
+    background: linear-gradient(180deg, rgba(255, 253, 218, 0.68) 0%, rgba(255, 236, 130, 0.18) 65%, rgba(255, 220, 80, 0) 100%);
   }
 
   .vista-btn:active {
-    background: linear-gradient(to bottom, #ffe485 0%, #f5bc31 46%, #e0940d 50%, #f5b42e 100%);
+    background: linear-gradient(180deg, #ffdf73 0%, #f5b227 52%, #dc8c09 100%);
     border-color: #9e5b03;
     color: #071324;
     transform: translateY(2px);
@@ -462,9 +465,12 @@ tetris_html = r"""
       0 3px 0 #1d5b99,
       0 9px 18px rgba(7, 36, 78, 0.24),
       0 15px 26px rgba(38, 118, 198, 0.16),
-      inset 0 3px 7px rgba(130, 68, 0, 0.44),
-      inset 0 0 12px rgba(255, 214, 58, 0.85),
-      inset 0 -2px 4px rgba(255, 245, 185, 0.72);
+      inset 0 3px 7px rgba(130, 68, 0, 0.48),
+      inset 0 -2px 4px rgba(255, 240, 165, 0.72);
+  }
+
+  .vista-btn:active::before {
+    background: linear-gradient(180deg, rgba(255, 244, 185, 0.42) 0%, rgba(245, 180, 40, 0.08) 70%, rgba(220, 140, 9, 0) 100%);
   }
 
   .dialog-btn:active,
@@ -474,8 +480,8 @@ tetris_html = r"""
       0 5px 0 #1d5b99,
       0 11px 20px rgba(7, 36, 78, 0.26),
       0 18px 30px rgba(38, 118, 198, 0.18),
-      inset 0 3px 6px rgba(130, 68, 0, 0.42),
-      inset 0 0 12px rgba(255, 214, 58, 0.85);
+      inset 0 3px 6px rgba(130, 68, 0, 0.46),
+      inset 0 -2px 4px rgba(255, 240, 165, 0.68);
   }
 
   /* Mobile Touch Controls Bar — Sleek Playful Glass Orbs */
@@ -683,7 +689,7 @@ tetris_html = r"""
   }
 
   .auth-tab-btn.active-tab {
-    background: linear-gradient(to bottom, #fffdf0 0%, #fff0a3 46%, #ffcf24 50%, #f59b00 100%);
+    background: linear-gradient(180deg, #ffdf73 0%, #f5b227 52%, #dc8c09 100%);
     border-color: #c97d00;
   }
 
@@ -774,8 +780,8 @@ tetris_html = r"""
     .window-body { flex-direction: column; align-items: center; padding: 12px; gap: 14px; }
     .side-panel { width: 100%; flex-direction: row; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
     .vista-groupbox { flex: 1 1 45%; margin-bottom: 0; padding: 6px 8px; }
-    .side-actions { flex-direction: row; flex-wrap: nowrap; width: 100%; gap: 6px; }
-    .vista-btn { flex: 1 1 0; min-width: 0; margin-bottom: 0; font-size: 9.5px; padding: 6px 5px; letter-spacing: -0.3px; }
+    .side-actions { flex-direction: row; flex-wrap: nowrap; width: 100%; gap: 5px; }
+    .vista-btn { flex: 1 1 0; min-width: 0; margin-bottom: 0; font-size: 8.5px; padding: 6px 4px; letter-spacing: -0.35px; }
     .controls-hint { display: none; }
     .mobile-touch-pad { display: flex; }
     canvas { width: 170px; height: 289px; }
