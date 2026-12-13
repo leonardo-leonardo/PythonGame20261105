@@ -355,7 +355,11 @@ tetris_html = r"""
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    filter: drop-shadow(0 2px 3px rgba(6, 48, 24, 0.28));
+    border-radius: 6px;
+    background: radial-gradient(circle at 35% 22%, rgba(255, 255, 255, 0.65) 0%, rgba(164, 236, 180, 0.22) 55%, rgba(20, 128, 52, 0.14) 100%);
+    box-shadow:
+      0 3px 7px rgba(7, 48, 22, 0.22),
+      inset 0 1px 0 rgba(255, 255, 255, 0.85);
   }
 
   .win7-verified-shield.hidden {
@@ -540,22 +544,22 @@ tetris_html = r"""
     line-height: 1.55;
   }
 
-  /* Low-Jump Aero Glass Button with Soft Shadow, Slightly Larger Text & Crisp Corners */
+  /* Polished Professional Windows Vista Aero Button */
   .vista-btn {
     position: relative;
-    background: linear-gradient(180deg, #b2e2ff 0%, #7ec6ff 44%, #4ca1f5 84%, #85caff 100%);
-    border: 1px solid #2b73c4;
-    border-radius: 4px;
+    background: linear-gradient(180deg, #c6e8ff 0%, #86cbfc 46%, #459cf0 86%, #74bffa 100%);
+    border: 1px solid #246bb8;
+    border-radius: 3px;
     box-shadow:
-      0 7px 15px rgba(8, 38, 82, 0.24),
-      0 2px 5px rgba(15, 72, 138, 0.16),
-      inset 0 1.5px 0 rgba(255, 255, 255, 0.92);
+      0 4px 10px rgba(8, 38, 82, 0.2),
+      0 1px 2px rgba(15, 72, 138, 0.14),
+      inset 0 1px 0 rgba(255, 255, 255, 0.88);
     color: #06182e;
     font-family: 'Segoe UI', Tahoma, sans-serif;
-    font-size: 12.5px;
-    font-weight: 700;
-    letter-spacing: -0.05px;
-    padding: 8px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1px;
+    padding: 7px 11px;
     cursor: pointer;
     width: 100%;
     text-align: center;
@@ -574,37 +578,37 @@ tetris_html = r"""
     content: "";
     position: absolute;
     top: 1px;
-    left: 2px;
-    right: 2px;
-    height: 55%;
-    border-radius: 3.5px;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.16) 65%, rgba(255, 255, 255, 0) 100%);
+    left: 1px;
+    right: 1px;
+    height: 46%;
+    border-radius: 2px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0.08) 100%);
     pointer-events: none;
   }
 
   .window.maximized .vista-btn {
-    font-size: 14px;
-    padding: 9px 14px;
+    font-size: 13.5px;
+    padding: 8px 14px;
   }
 
   @keyframes loginAeroBluePulse {
     0% {
       box-shadow:
-        0 7px 16px rgba(8, 38, 82, 0.24),
-        0 0 10px rgba(56, 182, 255, 0.65),
-        inset 0 1.5px 0 rgba(255, 255, 255, 0.95);
+        0 4px 11px rgba(8, 38, 82, 0.22),
+        0 0 8px rgba(56, 182, 255, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
     }
     50% {
       box-shadow:
-        0 9px 20px rgba(8, 38, 82, 0.28),
-        0 0 18px rgba(92, 198, 255, 0.9),
-        inset 0 1.5px 0 rgba(255, 255, 255, 1);
+        0 6px 14px rgba(8, 38, 82, 0.26),
+        0 0 14px rgba(92, 198, 255, 0.78),
+        inset 0 1px 0 rgba(255, 255, 255, 0.96);
     }
     100% {
       box-shadow:
-        0 7px 16px rgba(8, 38, 82, 0.24),
-        0 0 10px rgba(56, 182, 255, 0.65),
-        inset 0 1.5px 0 rgba(255, 255, 255, 0.95);
+        0 4px 11px rgba(8, 38, 82, 0.22),
+        0 0 8px rgba(56, 182, 255, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
     }
   }
 
@@ -613,7 +617,7 @@ tetris_html = r"""
     animation: loginAeroBluePulse 2.1s infinite ease-in-out;
   }
 
-  /* Gentle Hover & Active Tab Gold Style (Minimal Jump) */
+  /* Gentle Hover & Active Tab Gold Style */
   .vista-btn:hover,
   .vista-btn.active-gold {
     background: linear-gradient(to bottom, #fffdf0 0%, #fff2ad 45%, #ffcf24 48%, #f59c00 86%, #ffe078 100%);
@@ -621,9 +625,9 @@ tetris_html = r"""
     color: #071324;
     transform: translateY(-0.5px);
     box-shadow:
-      0 9px 18px rgba(8, 38, 82, 0.27),
-      0 3px 7px rgba(199, 123, 0, 0.18),
-      inset 0 1.5px 0 rgba(255, 255, 255, 0.96);
+      0 6px 14px rgba(8, 38, 82, 0.24),
+      0 2px 5px rgba(199, 123, 0, 0.16),
+      inset 0 1px 0 rgba(255, 255, 255, 0.94);
   }
 
   /* Pressed State: Keep Gold Color Slightly Darker with Subtle Press Shift */
@@ -635,8 +639,8 @@ tetris_html = r"""
     color: #071324;
     transform: translateY(1px);
     box-shadow:
-      0 4px 10px rgba(8, 38, 82, 0.24),
-      inset 0 2px 5px rgba(135, 68, 0, 0.4);
+      0 3px 8px rgba(8, 38, 82, 0.22),
+      inset 0 2px 5px rgba(135, 68, 0, 0.38);
   }
 
   /* Classic Windows Vista Yellow Tooltip */
@@ -714,15 +718,16 @@ tetris_html = r"""
     overflow: hidden;
   }
 
+  /* Subtle, Controlled Glass Reflection */
   .aero-circle-btn::before {
     content: "";
     position: absolute;
-    top: 2px;
-    left: 14%;
-    width: 72%;
-    height: 44%;
+    top: 3px;
+    left: 20%;
+    width: 60%;
+    height: 31%;
     border-radius: 50%;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.15) 100%);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.46) 0%, rgba(255, 255, 255, 0.04) 100%);
     pointer-events: none;
   }
 
@@ -842,7 +847,7 @@ tetris_html = r"""
   .auth-tab-btn {
     flex: 1;
     padding: 6px 8px !important;
-    font-size: 12px !important;
+    font-size: 11.5px !important;
   }
 
   .auth-field-group {
@@ -883,7 +888,7 @@ tetris_html = r"""
     flex: 0 0 auto;
     margin-bottom: 0 !important;
     padding: 6px 13px !important;
-    font-size: 12px !important;
+    font-size: 11.5px !important;
   }
 
   .leaderboard-box {
@@ -922,9 +927,13 @@ tetris_html = r"""
 
   .dialog-btn {
     width: auto;
-    min-width: 120px;
+    min-width: 112px;
     margin-bottom: 0;
-    font-size: 13px;
+    font-size: 12px;
+  }
+
+  .dialog-btn.hidden {
+    display: none;
   }
 
   @media (max-width: 768px), (pointer: coarse) {
@@ -938,9 +947,9 @@ tetris_html = r"""
     .stat-value { font-size: 15px; }
     .best-sub { font-size: 7.8px; }
     .side-actions { flex-direction: column; width: 100%; gap: 5px; margin-top: 0; }
-    .vista-btn { width: 100%; margin-bottom: 0; font-size: 10px; padding: 5.5px 4px; letter-spacing: -0.2px; }
-    #syncBoardBtn { font-size: 9.5px; padding: 5.5px 3px; letter-spacing: -0.3px; }
-    .dialog-btn { font-size: 11px; }
+    .vista-btn { width: 100%; margin-bottom: 0; font-size: 10px; padding: 5.5px 4px; letter-spacing: -0.1px; }
+    #syncBoardBtn { font-size: 9.5px; padding: 5.5px 3px; letter-spacing: -0.2px; }
+    .dialog-btn { font-size: 10.5px; min-width: 92px; }
     .win7-right-pane { flex: 1 1 0; min-width: 0; padding: 6px 7px; gap: 5px; }
     .win7-pane-header { font-size: 9.5px; padding-bottom: 3px; }
     .win7-account-card { padding: 5px 6px; gap: 4px; }
@@ -1014,22 +1023,22 @@ tetris_html = r"""
           <div class="win7-account-main">
             <div class="win7-account-top">
               <span class="win7-shield-icon" id="win7GuestShield" title="Not signed in — progress is not saved to an account">
-                <svg viewBox="0 0 24 28" width="100%" height="100%" aria-hidden="true">
+                <svg viewBox="0 0 26 30" width="100%" height="100%" aria-hidden="true">
                   <defs>
                     <linearGradient id="w7ShieldGold" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stop-color="#ffe766"/>
-                      <stop offset="55%" stop-color="#f7a800"/>
-                      <stop offset="100%" stop-color="#d46b00"/>
+                      <stop offset="0%" stop-color="#fff08a" stop-opacity="0.94"/>
+                      <stop offset="55%" stop-color="#f7ad08" stop-opacity="0.88"/>
+                      <stop offset="100%" stop-color="#cf6c00" stop-opacity="0.9"/>
                     </linearGradient>
                     <linearGradient id="w7ShieldRim" x1="0%" y1="0%" x2="0%" y2="100%">
-                      <stop offset="0%" stop-color="#eef4fa"/>
-                      <stop offset="100%" stop-color="#899bad"/>
+                      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+                      <stop offset="100%" stop-color="#8da1b5" stop-opacity="0.88"/>
                     </linearGradient>
                   </defs>
-                  <path d="M12 1.5C8.5 1.5 6 3 2 3.5C2 14.5 5.5 22.5 12 26.5C18.5 22.5 22 14.5 22 3.5C18 3 15.5 1.5 12 1.5Z" fill="url(#w7ShieldRim)" stroke="#5b6d7e" stroke-width="1.2"/>
-                  <path d="M12 3.2C9.1 3.2 7 4.5 3.7 5C3.7 14.2 6.7 20.9 12 24.4C17.3 20.9 20.3 14.2 20.3 5C17 4.5 14.9 3.2 12 3.2Z" fill="url(#w7ShieldGold)" stroke="#9e5300" stroke-width="0.8"/>
-                  <rect x="10.4" y="6.5" width="3.2" height="9.2" rx="1.2" fill="#222831"/>
-                  <circle cx="12" cy="18.8" r="1.9" fill="#222831"/>
+                  <path d="M13 2C9.4 2 6.8 3.3 2.8 3.8C2.5 3.8 2.3 4.1 2.3 4.4C2.3 15.6 6.1 23.6 13 27.8C19.9 23.6 23.7 15.6 23.7 4.4C23.7 4.1 23.5 3.8 23.2 3.8C19.2 3.3 16.6 2 13 2Z" rx="2" fill="url(#w7ShieldRim)" stroke="#5b6d7e" stroke-width="1.2" stroke-linejoin="round"/>
+                  <path d="M13 3.7C9.8 3.7 7.6 4.9 4.1 5.4C4.2 15.1 7.4 21.8 13 25.5C18.6 21.8 21.8 15.1 21.9 5.4C18.4 4.9 16.2 3.7 13 3.7Z" fill="url(#w7ShieldGold)" stroke="#9e5300" stroke-width="0.85" stroke-linejoin="round"/>
+                  <rect x="11.3" y="7.2" width="3.4" height="9.2" rx="1.4" fill="#222831"/>
+                  <circle cx="13" cy="19.6" r="1.9" fill="#222831"/>
                 </svg>
               </span>
               <span class="win7-account-badge" id="win7AccountBadge">Guest Session</span>
@@ -1040,23 +1049,23 @@ tetris_html = r"""
             <svg viewBox="0 0 28 32" width="100%" height="100%" aria-hidden="true">
               <defs>
                 <linearGradient id="w7ShieldGreen" x1="15%" y1="5%" x2="85%" y2="95%">
-                  <stop offset="0%" stop-color="#6ee07b"/>
-                  <stop offset="45%" stop-color="#22a838"/>
-                  <stop offset="100%" stop-color="#0d6920"/>
+                  <stop offset="0%" stop-color="#87f092" stop-opacity="0.9"/>
+                  <stop offset="48%" stop-color="#25b33e" stop-opacity="0.84"/>
+                  <stop offset="100%" stop-color="#0d6e22" stop-opacity="0.88"/>
                 </linearGradient>
                 <linearGradient id="w7ShieldSilver" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stop-color="#f7fafd"/>
-                  <stop offset="55%" stop-color="#b6c5d4"/>
-                  <stop offset="100%" stop-color="#6d7e91"/>
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96"/>
+                  <stop offset="55%" stop-color="#c3d2e0" stop-opacity="0.86"/>
+                  <stop offset="100%" stop-color="#6e8094" stop-opacity="0.9"/>
                 </linearGradient>
                 <linearGradient id="w7GreenGloss" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stop-color="rgba(255,255,255,0.72)"/>
-                  <stop offset="100%" stop-color="rgba(255,255,255,0.05)"/>
+                  <stop offset="0%" stop-color="rgba(255,255,255,0.62)"/>
+                  <stop offset="100%" stop-color="rgba(255,255,255,0.04)"/>
                 </linearGradient>
               </defs>
-              <path d="M14 1.5C9.8 1.5 6.8 3.2 2.2 3.8C2.2 16.5 6.4 25.6 14 30.2C21.6 25.6 25.8 16.5 25.8 3.8C21.2 3.2 18.2 1.5 14 1.5Z" fill="url(#w7ShieldSilver)" stroke="#4c5c6c" stroke-width="1.2"/>
-              <path d="M14 3.4C10.5 3.4 8 4.9 4.1 5.4C4.1 16 7.7 23.6 14 27.6C20.3 23.6 23.9 16 23.9 5.4C20 4.9 17.5 3.4 14 3.4Z" fill="url(#w7ShieldGreen)" stroke="#0d5e1c" stroke-width="0.9"/>
-              <path d="M14 4.1C10.9 4.1 8.6 5.5 5 5.9C5 10.2 5.8 14.2 7.3 17.4C11.2 15.2 16.8 15.2 20.7 17.4C22.2 14.2 23 10.2 23 5.9C19.4 5.5 17.1 4.1 14 4.1Z" fill="url(#w7GreenGloss)"/>
+              <path d="M14 2C10.2 2 7.4 3.5 3.1 4C2.7 4 2.4 4.3 2.4 4.7C2.4 16.8 6.6 25.6 14 30C21.4 25.6 25.6 16.8 25.6 4.7C25.6 4.3 25.3 4 24.9 4C20.6 3.5 17.8 2 14 2Z" fill="url(#w7ShieldSilver)" stroke="#4e6073" stroke-width="1.2" stroke-linejoin="round"/>
+              <path d="M14 3.8C10.8 3.8 8.4 5.1 4.5 5.6C4.6 15.9 8.1 23.3 14 27.2C19.9 23.3 23.4 15.9 23.5 5.6C19.6 5.1 17.2 3.8 14 3.8Z" fill="url(#w7ShieldGreen)" stroke="#0d5e1c" stroke-width="0.9" stroke-linejoin="round"/>
+              <path d="M14 4.4C11.1 4.4 8.9 5.6 5.3 6.1C5.4 10.1 6.1 13.7 7.5 16.6C11.3 14.6 16.7 14.6 20.5 16.6C21.9 13.7 22.6 10.1 22.7 6.1C19.1 5.6 16.9 4.4 14 4.4Z" fill="url(#w7GreenGloss)"/>
               <polyline points="8.8,15.8 12.4,19.6 19.6,11.2" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </span>
@@ -1080,6 +1089,7 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
         </div>
         <div class="dialog-footer" id="dialogFooter">
           <button type="button" class="vista-btn dialog-btn" id="popupBtn">Continue</button>
+          <button type="button" class="vista-btn dialog-btn hidden" id="popupCancelBtn">Cancel</button>
         </div>
       </div>
     </div>
@@ -1783,6 +1793,7 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
   const startBtn = document.getElementById("startBtn");
   const syncBoardBtn = document.getElementById("syncBoardBtn");
   const helpBtn = document.getElementById("helpBtn");
+  const popupCancelBtn = document.getElementById("popupCancelBtn");
 
   function updateScore() {
     document.getElementById("score").innerText = String(player.score);
@@ -1790,17 +1801,37 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
     dropInterval = Math.max(180, 900 - (player.level - 1) * 60);
   }
 
-  function showPopup(title, msg, btnText, extraHtml) {
+  function showPopup(title, msg, btnText, extraHtml, cancelText) {
     document.getElementById("dialogTitle").innerText = title;
     document.getElementById("popupMessage").innerText = msg;
     document.getElementById("extraModalArea").innerHTML = extraHtml || "";
     document.getElementById("popupBtn").innerText = btnText || "Continue";
+    if (cancelText) {
+      popupCancelBtn.innerText = cancelText;
+      popupCancelBtn.classList.remove("hidden");
+    } else {
+      popupCancelBtn.classList.add("hidden");
+    }
     document.getElementById("popupModal").classList.add("active");
   }
 
   function hidePopup() {
     document.getElementById("extraModalArea").innerHTML = "";
+    popupCancelBtn.classList.add("hidden");
     document.getElementById("popupModal").classList.remove("active");
+  }
+
+  function resetBoardState() {
+    for (let i = 0; i < arena.length; i++) arena[i].fill(0);
+    pieceBag = [];
+    player.matrix = null;
+    player.pos = { x: 0, y: 0 };
+    player.score = 0;
+    player.level = 1;
+    player.squashX = 1;
+    player.squashY = 1;
+    updateScore();
+    draw();
   }
 
   function playerReset() {
@@ -1820,7 +1851,9 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
         sessionSync.loggedIn
           ? "Score: " + finalScore + " | Level: " + finalLevel + "\nProgress saved for " + sessionSync.playerName + ". Play again?"
           : "Score: " + finalScore + " | Level: " + finalLevel + "\nNice run! Want to play again?",
-        "Play Again"
+        "Play Again",
+        "",
+        "Cancel"
       );
     }
   }
@@ -2131,6 +2164,17 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
     );
   });
 
+  popupCancelBtn.addEventListener("click", function () {
+    const title = document.getElementById("dialogTitle").innerText;
+    hidePopup();
+    isRunning = false;
+    startBtn.innerText = "😊 START";
+    if (title.indexOf("Game Over") !== -1) {
+      resetBoardState();
+    }
+    canvas.focus();
+  });
+
   document.getElementById("popupBtn").addEventListener("click", function () {
     canvas.focus();
     const title = document.getElementById("dialogTitle").innerText;
@@ -2141,11 +2185,7 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
     }
 
     if (title.indexOf("Game Over") !== -1 || title.indexOf("Exit Tetris") !== -1) {
-      for (let i = 0; i < arena.length; i++) arena[i].fill(0);
-      pieceBag = [];
-      player.score = 0;
-      player.level = 1;
-      updateScore();
+      resetBoardState();
     }
 
     isRunning = true;
