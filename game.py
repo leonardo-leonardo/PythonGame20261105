@@ -439,8 +439,9 @@ tetris_html = r"""
     animation: loginAeroBluePulse 2.1s infinite ease-in-out;
   }
 
-  /* Restored Previous Gold Hover Style */
-  .vista-btn:hover {
+  /* Unified Gold Button Style (Hover, Active Tab & Click) */
+  .vista-btn:hover,
+  .vista-btn.active-gold {
     background: linear-gradient(to bottom, #fffdf0 0%, #fff2ad 45%, #ffcf24 48%, #f59c00 86%, #ffe078 100%);
     border-color: #c77b00;
     color: #071324;
@@ -454,7 +455,8 @@ tetris_html = r"""
       inset 0 -3px 6px rgba(196, 112, 0, 0.36);
   }
 
-  .vista-btn:hover::before {
+  .vista-btn:hover::before,
+  .vista-btn.active-gold::before {
     background: linear-gradient(180deg, rgba(255, 255, 240, 0.78) 0%, rgba(255, 242, 173, 0.24) 60%, rgba(255, 224, 120, 0) 100%);
   }
 
@@ -691,11 +693,6 @@ tetris_html = r"""
     font-size: 10.5px !important;
   }
 
-  .auth-tab-btn.active-tab {
-    background: linear-gradient(180deg, #ffdf73 0%, #f5b227 52%, #dc8c09 100%);
-    border-color: #c97d00;
-  }
-
   .auth-field-group {
     display: flex;
     flex-direction: column;
@@ -778,13 +775,14 @@ tetris_html = r"""
   }
 
   @media (max-width: 768px), (pointer: coarse) {
-    .window { width: 365px; }
+    .window { width: 376px; }
     .window.maximized { width: 95vw; }
     .window-body { flex-direction: column; align-items: center; padding: 12px; gap: 14px; }
     .side-panel { width: 100%; flex-direction: row; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
     .vista-groupbox { flex: 1 1 45%; margin-bottom: 0; padding: 6px 8px; }
-    .side-actions { flex-direction: row; flex-wrap: nowrap; width: 100%; gap: 5px; }
-    .vista-btn { flex: 1 1 0; min-width: 0; margin-bottom: 0; font-size: 8.5px; padding: 6px 4px; letter-spacing: -0.35px; }
+    .side-actions { flex-direction: row; flex-wrap: nowrap; width: 100%; gap: 4px; }
+    .vista-btn { flex: 0.88 1 0; min-width: 0; margin-bottom: 0; font-size: 8px; padding: 6px 3px; letter-spacing: -0.4px; }
+    #syncBoardBtn { flex: 1.52 1 0; font-size: 8px; padding: 6px 4px; letter-spacing: -0.35px; }
     .controls-hint { display: none; }
     .mobile-touch-pad { display: flex; }
     canvas { width: 170px; height: 289px; }
@@ -1739,13 +1737,13 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
     function applyMode(nextMode) {
       mode = nextMode;
       if (mode === "register") {
-        regBtn.classList.add("active-tab");
-        logBtn.classList.remove("active-tab");
+        regBtn.classList.add("active-gold");
+        logBtn.classList.remove("active-gold");
         submitBtn.innerText = "Register";
         statusEl.innerText = "New player: pick a Player Name and a password (4+ chars).";
       } else {
-        logBtn.classList.add("active-tab");
-        regBtn.classList.remove("active-tab");
+        logBtn.classList.add("active-gold");
+        regBtn.classList.remove("active-gold");
         submitBtn.innerText = "Login";
         statusEl.innerText = "Welcome back: enter your Player Name and password.";
       }
