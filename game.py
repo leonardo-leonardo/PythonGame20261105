@@ -409,7 +409,6 @@ tetris_html = r"""
     overflow: hidden;
   }
 
-  /* Crisp top-edge glossy reflection strip inside the button */
   .vista-btn::before {
     content: "";
     position: absolute;
@@ -427,7 +426,6 @@ tetris_html = r"""
     padding: 8px 13px;
   }
 
-  /* Glows ONLY inside the button face/rim — shadow stays crisp dark blue/amber-ground without outer aura */
   .vista-btn:hover {
     background: linear-gradient(to bottom, #ffffff 0%, #fff4b8 44%, #ffd026 48%, #f79e02 86%, #ffe17d 100%);
     border-color: #c77b00;
@@ -702,6 +700,12 @@ tetris_html = r"""
     box-shadow: inset 0 1px 3px rgba(10, 40, 80, 0.18);
   }
 
+  .aero-input:focus {
+    outline: 2px solid #2b82e0;
+    outline-offset: 0;
+    border-color: #1b65b8;
+  }
+
   .sync-action-btn {
     width: auto !important;
     flex: 0 0 auto;
@@ -924,7 +928,7 @@ tetris_html = r"""
         reminderEl.innerText = "✅ Progress saving to " + sessionSync.playerName + " (" + sessionSync.syncCode + ")";
       } else {
         reminderEl.classList.remove("saved");
-        reminderEl.innerText = "💡 Remember to register in SYNC / TOP 10 to save your progress!";
+        reminderEl.innerText = "💡 Tip: Register in SYNC / TOP 10 to save your progress!";
       }
     }
   }
@@ -1548,6 +1552,12 @@ tetris_html = r"""
   });
 
   document.addEventListener("keydown", function (event) {
+    const activeTag = document.activeElement && document.activeElement.tagName
+      ? document.activeElement.tagName.toLowerCase()
+      : "";
+    if (activeTag === "input" || activeTag === "textarea" || activeTag === "select") {
+      return;
+    }
     const gameKeys = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", " ", "a", "d", "w", "s", "A", "D", "W", "S"];
     if (gameKeys.indexOf(event.key) !== -1) {
       event.preventDefault();
@@ -1613,12 +1623,12 @@ tetris_html = r"""
         '<button type="button" class="vista-btn auth-tab-btn" id="tabRegisterBtn">✨ Register</button>' +
         '<button type="button" class="vista-btn auth-tab-btn" id="tabLoginBtn">🔑 Login</button>' +
       '</div>' +
-      '<div class="auth-field-group">' +
+      '<div class="auth-field-group" autocomplete="off" data-form-type="other">' +
         '<div id="registerNameRow" class="auth-row">' +
-          '<input id="playerNameInput" class="aero-input" type="text" value="' + sessionSync.playerName + '" placeholder="Player Name (required to register)">' +
+          '<input id="playerNameInput" name="vista_handle_field" class="aero-input" type="text" value="' + sessionSync.playerName + '" placeholder="Player Name (required to register)" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-form-type="other">' +
         '</div>' +
         '<div class="auth-row">' +
-          '<input id="syncCodeInput" class="aero-input" type="text" value="' + sessionSync.syncCode + '" placeholder="Sync Code (e.g. AERO-01)">' +
+          '<input id="syncCodeInput" name="vista_token_field" class="aero-input" type="text" value="' + sessionSync.syncCode + '" placeholder="Sync Code (e.g. AERO-01)" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-form-type="other">' +
           '<button type="button" class="vista-btn sync-action-btn" id="authSubmitBtn">Register</button>' +
         '</div>' +
       '</div>' +
@@ -1630,8 +1640,26 @@ tetris_html = r"""
     const regBtn = document.getElementById("tabRegisterBtn");
     const logBtn = document.getElementById("tabLoginBtn");
     const nameRow = document.getElementById("registerNameRow");
+    const nameInput = document.getElementById("playerNameInput");
+    const codeInput = document.getElementById("syncCodeInput");
     const submitBtn = document.getElementById("authSubmitBtn");
     const statusEl = document.getElementById("syncStatusText");
+
+    [nameInput, codeInput].forEach(function (inp) {
+      if (!inp) return;
+      inp.addEventListener("mousedown", function (e) {
+        e.stopPropagation();
+      });
+      inp.addEventListener("keydown", function (e) {
+        e.stopPropagation();
+        if (e.key === "Escape") {
+          inp.blur();
+        } else if (e.key === "Enter") {
+          e.preventDefault();
+          submitBtn.click();
+        }
+      });
+    });
 
     function applyMode(nextMode) {
       mode = nextMode;
@@ -1668,9 +1696,8 @@ tetris_html = r"""
     }
 
     submitBtn.addEventListener("click", async function () {
-      const codeVal = document.getElementById("syncCodeInput").value;
-      const nameEl = document.getElementById("playerNameInput");
-      const nameVal = nameEl ? nameEl.value : sessionSync.playerName;
+      const codeVal = codeInput ? codeInput.value : "";
+      const nameVal = nameInput ? nameInput.value : sessionSync.playerName;
       statusEl.innerText = mode === "register" ? "Registering player..." : "Logging in...";
 
       const res = mode === "register"
