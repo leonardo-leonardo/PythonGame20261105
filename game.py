@@ -13,9 +13,18 @@ st.markdown(
         background-image: none !important;
         margin: 0 !important;
         padding: 0 !important;
+        overflow: hidden !important;
+    }
+    html, body, [data-testid="stAppViewContainer"] {
+        height: 100dvh !important;
+        max-height: 100dvh !important;
+        width: 100vw !important;
     }
     iframe {
         background: #000000 !important;
+        height: 100dvh !important;
+        max-height: 100dvh !important;
+        overflow: hidden !important;
     }
     </style>
     """,
@@ -43,15 +52,79 @@ tetris_html = r"""
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: flex-start;
-    min-height: 100dvh;
-    width: 100%;
+    justify-content: center;
+    height: 100dvh;
+    max-height: 100dvh;
+    width: 100vw;
     margin: 0;
-    padding: 12px 8px 20px 8px;
-    overflow-x: hidden;
+    padding: 8px;
+    overflow: hidden;
     outline: none;
     -webkit-font-smoothing: antialiased;
     touch-action: manipulation;
+  }
+
+  /* Windows Aero Scrollbar Styling */
+  .win7-glass-list,
+  .leaderboard-box {
+    scrollbar-width: thin;
+    scrollbar-color: #4f9be8 rgba(214, 234, 253, 0.72);
+  }
+
+  .win7-glass-list::-webkit-scrollbar,
+  .leaderboard-box::-webkit-scrollbar {
+    width: 13px;
+    height: 13px;
+  }
+
+  .win7-glass-list::-webkit-scrollbar-track,
+  .leaderboard-box::-webkit-scrollbar-track {
+    background: linear-gradient(90deg, rgba(196, 223, 250, 0.75) 0%, rgba(232, 244, 255, 0.9) 50%, rgba(188, 218, 248, 0.75) 100%);
+    border-left: 1px solid rgba(90, 148, 206, 0.55);
+    border-radius: 4px;
+    box-shadow: inset 1px 0 3px rgba(12, 48, 92, 0.16);
+  }
+
+  .win7-glass-list::-webkit-scrollbar-thumb,
+  .leaderboard-box::-webkit-scrollbar-thumb {
+    background: linear-gradient(90deg, #b8e1ff 0%, #6cb8f7 38%, #348de6 74%, #5aa8f5 100%);
+    border: 1px solid #246bb8;
+    border-radius: 4px;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.92),
+      inset 1px 0 0 rgba(255, 255, 255, 0.55),
+      0 1px 2px rgba(8, 38, 82, 0.22);
+  }
+
+  .win7-glass-list::-webkit-scrollbar-thumb:hover,
+  .leaderboard-box::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(90deg, #fffdf0 0%, #ffe078 36%, #f59c00 78%, #ffcf24 100%);
+    border-color: #c77b00;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.96),
+      0 1px 3px rgba(145, 78, 0, 0.28);
+  }
+
+  .win7-glass-list::-webkit-scrollbar-thumb:active,
+  .leaderboard-box::-webkit-scrollbar-thumb:active {
+    background: linear-gradient(90deg, #ffe678 0%, #f5b800 48%, #d98200 100%);
+    border-color: #b56b00;
+  }
+
+  .win7-glass-list::-webkit-scrollbar-button,
+  .leaderboard-box::-webkit-scrollbar-button {
+    width: 13px;
+    height: 13px;
+    background: linear-gradient(180deg, #f5fbff 0%, #c6e2fc 52%, #8ec2f2 100%);
+    border: 1px solid #4585c4;
+    border-radius: 2px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  }
+
+  .win7-glass-list::-webkit-scrollbar-button:hover,
+  .leaderboard-box::-webkit-scrollbar-button:hover {
+    background: linear-gradient(180deg, #fffdf0 0%, #ffcf24 55%, #f59c00 100%);
+    border-color: #c77b00;
   }
 
   /* Windows Vista Aero Glass Window Frame (Desktop Default: Wide Horizontal UI) */
@@ -2445,4 +2518,4 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
 </html>
 """
 
-st.components.v1.html(tetris_html, height=820, scrolling=True)
+st.components.v1.html(tetris_html, height=780, scrolling=False)
