@@ -196,10 +196,10 @@ tetris_html = """
   }
 
   canvas {
-    background-color: #030813;
+    background-color: #051121;
     border: 2px solid #326ea6;
     border-radius: 2px;
-    box-shadow: inset 0 0 15px rgba(0,0,0,0.95), 0 3px 10px rgba(10,35,70,0.25);
+    box-shadow: inset 0 0 15px rgba(0,0,0,0.9), 0 3px 10px rgba(10,35,70,0.25);
     transition: width 0.26s cubic-bezier(0.22, 1, 0.36, 1), height 0.26s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
@@ -296,22 +296,27 @@ tetris_html = """
     }
   }
 
-  @keyframes floating3dRise {
+  /* Float & Up-to-Down Drop Animation */
+  @keyframes floatUpToDown {
     0% {
       opacity: 0;
-      transform: translate(-50%, 6px) translateZ(18px) rotateX(-12deg) scale(0.75);
+      transform: translate(-50%, -18px) translateZ(22px) scale(0.82);
     }
-    20% {
+    22% {
       opacity: 1;
-      transform: translate(-50%, -4px) translateZ(28px) rotateX(0deg) scale(1.1);
+      transform: translate(-50%, -10px) translateZ(28px) scale(1.08);
     }
-    80% {
+    48% {
       opacity: 1;
-      transform: translate(-50%, -22px) translateZ(24px) scale(1);
+      transform: translate(-50%, -14px) translateZ(26px) scale(1.03);
+    }
+    82% {
+      opacity: 1;
+      transform: translate(-50%, 10px) translateZ(20px) scale(0.98);
     }
     100% {
       opacity: 0;
-      transform: translate(-50%, -30px) translateZ(14px) scale(0.9);
+      transform: translate(-50%, 22px) translateZ(12px) scale(0.9);
     }
   }
 
@@ -326,9 +331,9 @@ tetris_html = """
   .floating-points {
     position: absolute;
     left: 50%;
-    top: 3px;
+    top: 8px;
     transform: translateX(-50%);
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 800;
     color: #9e5600;
     background: linear-gradient(to bottom, #fffde6 0%, #ffcf24 100%);
@@ -339,7 +344,7 @@ tetris_html = """
     pointer-events: none;
     white-space: nowrap;
     z-index: 25;
-    animation: floating3dRise 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation: floatUpToDown 0.92s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
 
   .vista-groupbox legend {
@@ -378,7 +383,7 @@ tetris_html = """
     line-height: 1.5;
   }
 
-  /* Clean Button Style Matching Reference 1 (No Fake Extra Layers) */
+  /* Clean Button Style Matching Reference 1 */
   .vista-btn {
     background: linear-gradient(to bottom, #f5faff 0%, #d2e7fc 44%, #a8cef4 84%, #8bbceb 100%);
     border: 1px solid #4283c2;
@@ -734,15 +739,16 @@ const player = {
     level: 1,
 };
 
-const colors = [
+// Late-2000s Vista / Frutiger Aero Cube Palette (Glossy, Warm & Balanced)
+const pieceStyles = [
     null,
-    '#ff4d4f', // Red
-    '#1890ff', // Blue
-    '#fa8c16', // Orange
-    '#722ed1', // Purple
-    '#52c41a', // Green
-    '#fadb14', // Yellow
-    '#13c2c2', // Cyan
+    { top: '#47b8f0', bottom: '#1775c4', rim: 'rgba(220, 248, 255, 0.85)' }, // 1: Vista Aqua Blue (I)
+    { top: '#4d7fe8', bottom: '#23469e', rim: 'rgba(215, 232, 255, 0.85)' }, // 2: Classic Cobalt (J)
+    { top: '#f7a531', bottom: '#cf6808', rim: 'rgba(255, 242, 205, 0.85)' }, // 3: Tangerine Amber (L)
+    { top: '#9c6ade', bottom: '#5b339e', rim: 'rgba(240, 225, 255, 0.85)' }, // 4: Royal Plum (O)
+    { top: '#68c94b', bottom: '#2d8a22', rim: 'rgba(225, 255, 210, 0.85)' }, // 5: Frutiger Lime-Emerald (S)
+    { top: '#ffd43b', bottom: '#d98a00', rim: 'rgba(255, 252, 210, 0.9)'  }, // 6: Warm Sun Gold (T)
+    { top: '#eb5a52', bottom: '#b02424', rim: 'rgba(255, 225, 220, 0.85)' }, // 7: Crimson Berry (Z)
 ];
 
 function createMatrix(w, h) {
@@ -820,18 +826,32 @@ function drawMatrix(matrix, offset) {
     matrix.forEach((row, y) => {
         row.forEach((value, x) => {
             if (value !== 0) {
-                context.fillStyle = colors[value];
-                context.fillRect(x + offset.x, y + offset.y, 1, 1);
-                context.lineWidth = 0.04;
-                context.strokeStyle = 'rgba(255,255,255,0.85)';
-                context.strokeRect(x + offset.x, y + offset.y, 1, 1);
+                const style = pieceStyles[value];
+                const px = x + offset.x;
+                const py = y + offset.y;
+
+                const grad = context.createLinearGradient(px, py, px, py + 1);
+                grad.addColorStop(0, style.top);
+                grad.addColorStop(1, style.bottom);
+                context.fillStyle = grad;
+                context.fillRect(px, py, 1, 1);
+
+                context.fillStyle = 'rgba(255, 255, 255, 0.22)';
+                context.fillRect(px + 0.06, py + 0.06, 0.88, 0.36);
+
+                context.lineWidth = 0.05;
+                context.strokeStyle = style.rim;
+                context.strokeRect(px + 0.025, py + 0.025, 0.95, 0.95);
             }
         });
     });
 }
 
 function draw() {
-    context.fillStyle = '#030813';
+    const bgGrad = context.createLinearGradient(0, 0, 0, 17);
+    bgGrad.addColorStop(0, '#040e1c');
+    bgGrad.addColorStop(1, '#081b33');
+    context.fillStyle = bgGrad;
     context.fillRect(0, 0, canvas.width, canvas.height);
     drawMatrix(arena, {x: 0, y: 0});
     drawMatrix(player.matrix, player.pos);
@@ -956,7 +976,7 @@ function triggerScoreAnim(boxId, valueId, labelText) {
         badge.className = 'floating-points';
         badge.innerText = labelText;
         box.appendChild(badge);
-        setTimeout(() => badge.remove(), 860);
+        setTimeout(() => badge.remove(), 940);
     }
 }
 
