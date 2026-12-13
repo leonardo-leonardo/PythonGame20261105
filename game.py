@@ -220,31 +220,34 @@ tetris_html = """
     width: 220px;
   }
 
-  /* Windows XP Classic/Luna 3D Beveled Scoreboard Cards (No Fake Extra Layers, No Hover Shift) */
+  /* Early-2010s Floating Button Style in Vista Blue (No Fake Extra Layers, No Hover Shift) */
   .vista-groupbox {
-    background: linear-gradient(to bottom, #f7f5ec 0%, #ece9d8 52%, #e2dec9 100%);
-    border-top: 2px solid #ffffff;
-    border-left: 2px solid #ffffff;
-    border-right: 2px solid #716f64;
-    border-bottom: 2px solid #716f64;
-    outline: 1px solid #403f38;
-    border-radius: 2px;
+    background: linear-gradient(to bottom, #eef7ff 0%, #cbe5fc 48%, #95c6f5 49%, #b8dbfc 100%);
+    border: 1px solid #3576b8;
+    border-radius: 4px;
     padding: 8px 11px;
-    box-shadow: inset 1px 1px 0 #d4d0c8, inset -1px -1px 0 #9d9a8e;
+    box-shadow:
+      0 6px 12px rgba(12, 46, 88, 0.28),
+      0 2px 4px rgba(12, 46, 88, 0.18),
+      inset 0 1px 0 rgba(255, 255, 255, 0.95),
+      inset 0 -1px 2px rgba(32, 95, 165, 0.25);
     margin-bottom: 10px;
     position: relative;
     overflow: visible;
   }
 
-  /* Fun Pop Animation when Points or Level are Added */
-  @keyframes xpCardPop {
+  /* Pop Animation when Points or Level are Added */
+  @keyframes aeroBluePop {
     0% {
       transform: scale(1);
     }
     30% {
       transform: scale(1.05);
-      border-top-color: #fff2a6;
-      border-bottom-color: #b86800;
+      border-color: #d48800;
+      box-shadow:
+        0 8px 16px rgba(12, 46, 88, 0.34),
+        0 0 10px rgba(255, 200, 30, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.98);
     }
     65% {
       transform: scale(0.98);
@@ -254,10 +257,10 @@ tetris_html = """
     }
   }
 
-  @keyframes xpValueJump {
+  @keyframes aeroValueJump {
     0% {
       transform: scale(1);
-      color: #003399;
+      color: #092c54;
     }
     35% {
       transform: scale(1.28);
@@ -268,7 +271,7 @@ tetris_html = """
     }
     100% {
       transform: scale(1);
-      color: #003399;
+      color: #092c54;
     }
   }
 
@@ -297,11 +300,11 @@ tetris_html = """
   }
 
   .vista-groupbox.score-pop {
-    animation: xpCardPop 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+    animation: aeroBluePop 0.48s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .stat-value.num-pop {
-    animation: xpValueJump 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    animation: aeroValueJump 0.45s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .floating-points {
@@ -311,14 +314,11 @@ tetris_html = """
     transform: translateX(-50%);
     font-size: 11px;
     font-weight: 700;
-    color: #003399;
-    background: #ece9d8;
-    border-top: 2px solid #ffffff;
-    border-left: 2px solid #ffffff;
-    border-right: 2px solid #716f64;
-    border-bottom: 2px solid #716f64;
-    outline: 1px solid #403f38;
-    border-radius: 2px;
+    color: #092c54;
+    background: linear-gradient(to bottom, #f4faff 0%, #aad3fa 100%);
+    border: 1px solid #3576b8;
+    border-radius: 3px;
+    box-shadow: 0 3px 7px rgba(12, 46, 88, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.95);
     padding: 1px 6px;
     pointer-events: none;
     white-space: nowrap;
@@ -329,21 +329,21 @@ tetris_html = """
   .vista-groupbox legend {
     font-size: 10px;
     font-weight: 700;
-    color: #2c2b26;
+    color: #16487d;
     padding: 0;
     margin-bottom: 2px;
     letter-spacing: 0.6px;
-    text-shadow: 1px 1px 0 #ffffff;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
   }
 
   .stat-value {
     font-size: 21px;
     font-weight: 700;
-    color: #003399;
+    color: #092c54;
     text-align: center;
     margin: 0;
     display: block;
-    text-shadow: 1px 1px 0 #ffffff;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.95);
   }
 
   .controls-hint {
