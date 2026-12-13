@@ -64,7 +64,7 @@ tetris_html = r"""
     box-shadow: 0 25px 60px rgba(0, 5, 15, 0.85), 
                 inset 0 1px 0 rgba(255, 255, 255, 0.95),
                 0 0 0 1px rgba(30, 90, 160, 0.65);
-    width: 520px;
+    width: 730px;
     max-width: 98vw;
     position: relative;
     overflow: hidden;
@@ -96,8 +96,8 @@ tetris_html = r"""
   }
 
   .window.maximized {
-    width: 94vw;
-    max-width: 960px;
+    width: 96vw;
+    max-width: 1120px;
     box-shadow: 0 32px 75px rgba(0, 5, 15, 0.92), 
                 inset 0 1px 0 rgba(255, 255, 255, 0.95),
                 0 0 0 1px rgba(30, 90, 160, 0.75);
@@ -179,18 +179,18 @@ tetris_html = r"""
   .window-body {
     padding: 16px;
     display: flex;
-    gap: 18px;
+    gap: 16px;
     background: linear-gradient(135deg, rgba(238, 246, 254, 0.82) 0%, rgba(205, 228, 250, 0.72) 100%);
-    align-items: flex-start;
+    align-items: stretch;
     justify-content: center;
     transition: padding 0.24s cubic-bezier(0.22, 1, 0.36, 1), gap 0.24s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .window.maximized .window-body {
-    padding: 22px 32px;
-    gap: 36px;
+    padding: 22px 28px;
+    gap: 26px;
     justify-content: center;
-    align-items: center;
+    align-items: stretch;
   }
 
   /* Perfectly Vertical Floating 3D Early-2010s Playfield Board */
@@ -213,28 +213,141 @@ tetris_html = r"""
   }
 
   .window.maximized canvas {
-    width: 320px;
-    height: 544px;
+    width: 300px;
+    height: 510px;
   }
 
   .side-panel {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    width: 214px;
+    width: 196px;
     flex-shrink: 0;
     transition: width 0.24s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .window.maximized .side-panel {
-    width: 290px;
+    width: 240px;
   }
 
   .side-actions {
     display: flex;
     flex-direction: column;
-    gap: 13px;
+    gap: 12px;
     margin-top: 2px;
+  }
+
+  /* Windows 7 Aero Glass Right Side Pane (Account Status & Leaderboard) */
+  .win7-right-pane {
+    flex: 1 1 0;
+    min-width: 196px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: linear-gradient(165deg, rgba(255, 255, 255, 0.68) 0%, rgba(214, 234, 255, 0.48) 48%, rgba(176, 212, 248, 0.56) 100%);
+    backdrop-filter: blur(18px) saturate(145%);
+    -webkit-backdrop-filter: blur(18px) saturate(145%);
+    border: 1px solid rgba(255, 255, 255, 0.88);
+    border-radius: 7px;
+    padding: 10px 11px;
+    box-shadow:
+      0 8px 20px rgba(9, 38, 76, 0.18),
+      0 0 0 1px rgba(46, 108, 174, 0.36),
+      inset 0 1px 0 rgba(255, 255, 255, 0.96),
+      inset 0 -1px 4px rgba(120, 178, 235, 0.35);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .win7-right-pane::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 42%;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.08) 75%, rgba(255, 255, 255, 0) 100%);
+    pointer-events: none;
+  }
+
+  .win7-pane-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #0b294d;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.78);
+    box-shadow: 0 1px 0 rgba(48, 112, 180, 0.22);
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+    position: relative;
+    z-index: 1;
+  }
+
+  .win7-account-card {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.76) 0%, rgba(218, 238, 255, 0.58) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 5px;
+    padding: 8px 9px;
+    box-shadow:
+      0 2px 6px rgba(10, 42, 82, 0.12),
+      0 0 0 1px rgba(52, 116, 182, 0.28),
+      inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    position: relative;
+    z-index: 1;
+  }
+
+  .win7-account-badge {
+    font-size: 11px;
+    font-weight: 700;
+    color: #08274a;
+    margin-bottom: 3px;
+    word-break: break-word;
+  }
+
+  .win7-account-detail {
+    font-size: 10px;
+    color: #1b4878;
+    line-height: 1.35;
+  }
+
+  .win7-board-section {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  .win7-board-title {
+    font-size: 10px;
+    font-weight: 700;
+    color: #124070;
+    letter-spacing: 0.4px;
+    margin-bottom: 5px;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+  }
+
+  .win7-glass-list {
+    flex: 1 1 auto;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.68) 0%, rgba(212, 234, 255, 0.48) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.88);
+    border-radius: 5px;
+    padding: 5px 7px;
+    box-shadow:
+      inset 0 1px 3px rgba(12, 46, 88, 0.14),
+      0 0 0 1px rgba(52, 116, 182, 0.25);
+    overflow-y: auto;
+    max-height: 236px;
+    font-size: 10px;
+  }
+
+  .window.maximized .win7-glass-list {
+    max-height: 330px;
+    font-size: 11px;
   }
 
   /* Early-2010s Floating Card Style in Smooth Vista Blue */
@@ -374,10 +487,10 @@ tetris_html = r"""
       inset 0 -3px 6px rgba(24, 84, 152, 0.22);
     color: #06182e;
     font-family: 'Segoe UI', Tahoma, sans-serif;
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 700;
     letter-spacing: -0.1px;
-    padding: 8px 10px;
+    padding: 8px 9px;
     cursor: pointer;
     width: 100%;
     text-align: center;
@@ -404,8 +517,8 @@ tetris_html = r"""
   }
 
   .window.maximized .vista-btn {
-    font-size: 13.5px;
-    padding: 9px 14px;
+    font-size: 13px;
+    padding: 9px 13px;
   }
 
   @keyframes loginAeroBluePulse {
@@ -517,7 +630,7 @@ tetris_html = r"""
     transform: translateY(0);
   }
 
-  /* Mobile Touch Controls Bar — Pure Aero Blue Glass Orbs (No Greenish Tint or Weird Reflection) */
+  /* Mobile Touch Controls Bar — Pure Aero Blue Glass Orbs */
   .mobile-touch-pad {
     display: none;
     width: 100%;
@@ -792,12 +905,14 @@ tetris_html = r"""
   @media (max-width: 768px), (pointer: coarse) {
     .window { width: 382px; }
     .window.maximized { width: 95vw; }
-    .window-body { flex-direction: column; align-items: center; padding: 12px; gap: 14px; }
+    .window-body { flex-direction: column; align-items: center; padding: 12px; gap: 12px; }
     .side-panel { width: 100%; flex-direction: row; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
     .vista-groupbox { flex: 1 1 45%; margin-bottom: 0; padding: 6px 8px; }
     .side-actions { flex-direction: row; flex-wrap: nowrap; width: 100%; gap: 5px; }
     .vista-btn { flex: 0.85 1 0; min-width: 0; margin-bottom: 0; font-size: 9.5px; padding: 6px 4px; letter-spacing: -0.35px; }
     #syncBoardBtn { flex: 1.55 1 0; font-size: 9.5px; padding: 6px 5px; letter-spacing: -0.3px; }
+    .win7-right-pane { width: 100%; min-width: 0; flex: none; padding: 8px 10px; }
+    .win7-glass-list { max-height: 112px; }
     .controls-hint { display: none; }
     .mobile-touch-pad { display: flex; }
     canvas { width: 170px; height: 289px; }
@@ -849,6 +964,22 @@ tetris_html = r"""
         Space : Hard Drop
       </div>
     </div>
+
+    <!-- Windows 7 Aero Glass Right Pane: Account Status & Leaderboard -->
+    <aside class="win7-right-pane" id="win7GlassPane" aria-label="Account Status and Top 10 Leaderboard">
+      <div class="win7-pane-header">
+        <span>🪟 Account &amp; Top 10</span>
+        <span style="font-size:9.5px;color:#1b4f82;">Aero 7</span>
+      </div>
+      <div class="win7-account-card">
+        <div class="win7-account-badge" id="win7AccountBadge">Guest Session</div>
+        <div class="win7-account-detail" id="win7AccountDetail">Not signed in · Use LOGIN / TOP 10 to register or sign in.</div>
+      </div>
+      <div class="win7-board-section">
+        <div class="win7-board-title">TOP 10 LEADERBOARD</div>
+        <div class="win7-glass-list" id="win7LeaderboardList">Loading Top 10...</div>
+      </div>
+    </aside>
 
     <!-- Vista Dialog Popup Modal -->
     <div class="modal-overlay active" id="popupModal">
@@ -963,11 +1094,24 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
     return "Account: Not signed in (Guest)\nClick LOGIN / TOP 10 to register or sign in";
   }
 
+  function renderLeaderboardRowsInto(containerEl, rows) {
+    if (!containerEl) return;
+    if (!rows || rows.length === 0) {
+      containerEl.innerHTML = "<div style='text-align:center;color:#3d6691;padding:8px;'>No cloud scores yet. Finish a game to post!</div>";
+      return;
+    }
+    containerEl.innerHTML = rows.map(function (r, idx) {
+      return '<div class="lb-row"><span>#' + (idx + 1) + ' <b>' + r.player_name + '</b></span><span><b>' + r.score + '</b> pts · L' + r.level + '</span></div>';
+    }).join("");
+  }
+
   function updateSyncUI() {
     const bestScoreEl = document.getElementById("bestScoreSub");
     const bestLevelEl = document.getElementById("bestLevelSub");
     const loginBtn = document.getElementById("syncBoardBtn");
     const tooltipEl = document.getElementById("accountStatusTooltip");
+    const badgeEl = document.getElementById("win7AccountBadge");
+    const detailEl = document.getElementById("win7AccountDetail");
 
     const nameTag = sessionSync.loggedIn && sessionSync.playerName
       ? sessionSync.playerName + " (" + sessionSync.bestScore + ")"
@@ -975,6 +1119,16 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
     if (bestScoreEl) bestScoreEl.innerText = "BEST: " + nameTag;
     if (bestLevelEl) bestLevelEl.innerText = "BEST LVL: " + sessionSync.bestLevel;
     if (tooltipEl) tooltipEl.innerText = getAccountStatusText();
+
+    if (badgeEl && detailEl) {
+      if (sessionSync.loggedIn && sessionSync.playerName) {
+        badgeEl.innerText = "Signed in: " + sessionSync.playerName;
+        detailEl.innerText = "Best: " + sessionSync.bestScore + " pts · Level " + sessionSync.bestLevel;
+      } else {
+        badgeEl.innerText = "Guest Session";
+        detailEl.innerText = "Not signed in · Use LOGIN / TOP 10 to register or sign in.";
+      }
+    }
 
     if (loginBtn) {
       if (sessionSync.loggedIn) loginBtn.classList.remove("login-remind-glow");
@@ -984,79 +1138,41 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
 
   (function initVistaYellowTooltip() {
     const tooltipEl = document.getElementById("accountStatusTooltip");
-    const windowBodyEl = document.getElementById("windowBody");
-    const sidePanelEl = document.getElementById("sidePanel");
-    const targets = [
-      document.getElementById("syncBoardBtn"),
-      document.getElementById("bestScoreSub"),
-      windowBodyEl,
-      sidePanelEl
-    ];
-    if (!tooltipEl) return;
+    const loginBtn = document.getElementById("syncBoardBtn");
+    if (!tooltipEl || !loginBtn) return;
 
-    function isOverInteractiveControl(target) {
-      if (!target || !target.closest) return false;
-      return Boolean(target.closest("button, input, canvas, .vista-groupbox, .modal-overlay"));
-    }
-
-    function isInSideRightEmptySpace(e, el) {
-      if (el !== windowBodyEl && el !== sidePanelEl) return false;
-      if (isOverInteractiveControl(e.target)) return false;
-      const panelRect = sidePanelEl ? sidePanelEl.getBoundingClientRect() : null;
-      const bodyRect = windowBodyEl ? windowBodyEl.getBoundingClientRect() : null;
-      if (!panelRect || !bodyRect) return false;
-      return e.clientX >= panelRect.left - 4 && e.clientX <= bodyRect.right;
-    }
-
-    function positionTooltip(clientX, clientY, targetEl) {
+    function positionTooltip(clientX, clientY) {
       const margin = 8;
       const vw = window.innerWidth;
       const vh = window.innerHeight;
-      let x = clientX + 12;
-      let y = clientY + 14;
-
-      if ((!clientX && !clientY) && targetEl) {
-        const r = targetEl.getBoundingClientRect();
-        x = r.left;
-        y = r.bottom + 6;
-      }
+      const r = loginBtn.getBoundingClientRect();
 
       tooltipEl.innerText = getAccountStatusText();
       const rect = tooltipEl.getBoundingClientRect();
       const w = rect.width || 190;
       const h = rect.height || 38;
 
+      let x = clientX ? clientX + 12 : r.left;
+      let y = clientY ? clientY + 14 : r.bottom + 6;
+
       if (x + w + margin > vw) x = Math.max(margin, vw - w - margin);
-      if (y + h + margin > vh) y = Math.max(margin, (clientY || targetEl.getBoundingClientRect().top) - h - 10);
+      if (y + h + margin > vh) y = Math.max(margin, r.top - h - 6);
 
       tooltipEl.style.left = Math.round(x) + "px";
       tooltipEl.style.top = Math.round(y) + "px";
     }
 
-    targets.forEach(function (el) {
-      if (!el) return;
-      el.addEventListener("mouseenter", function (e) {
-        if ((el === windowBodyEl || el === sidePanelEl) && !isInSideRightEmptySpace(e, el)) return;
-        positionTooltip(e.clientX, e.clientY, el);
-        tooltipEl.classList.add("visible");
-      });
-      el.addEventListener("mousemove", function (e) {
-        if (el === windowBodyEl || el === sidePanelEl) {
-          if (!isInSideRightEmptySpace(e, el)) {
-            tooltipEl.classList.remove("visible");
-            return;
-          }
-          positionTooltip(e.clientX, e.clientY, el);
-          tooltipEl.classList.add("visible");
-          return;
-        }
-        if (tooltipEl.classList.contains("visible")) {
-          positionTooltip(e.clientX, e.clientY, el);
-        }
-      });
-      el.addEventListener("mouseleave", function () {
-        tooltipEl.classList.remove("visible");
-      });
+    loginBtn.addEventListener("mouseenter", function (e) {
+      positionTooltip(e.clientX, e.clientY);
+      tooltipEl.classList.add("visible");
+    });
+    loginBtn.addEventListener("mousemove", function (e) {
+      if (tooltipEl.classList.contains("visible")) {
+        positionTooltip(e.clientX, e.clientY);
+      }
+    });
+    loginBtn.addEventListener("mouseleave", function () {
+      tooltipEl.classList.remove("visible");
     });
   })();
 
@@ -1067,6 +1183,12 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
     if (!res.ok) throw new Error("HTTP " + res.status);
     const rows = await res.json();
     return rows && rows.length > 0 ? rows[0] : null;
+  }
+
+  async function refreshRightPaneLeaderboard() {
+    const rows = await fetchLeaderboardFromSupabase(10);
+    renderLeaderboardRowsInto(document.getElementById("win7LeaderboardList"), rows);
+    return rows;
   }
 
   async function registerPlayerAccount(rawName, rawPassword) {
@@ -1249,6 +1371,9 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
           device: deviceLabel
         })
       });
+      if (res.ok) {
+        refreshRightPaneLeaderboard();
+      }
       return res.ok;
     } catch (_) {
       return false;
@@ -1860,15 +1985,8 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
     logBtn.addEventListener("click", function () { applyMode("login"); });
 
     function renderRows(rows) {
-      const box = document.getElementById("lbListBox");
-      if (!box) return;
-      if (!rows || rows.length === 0) {
-        box.innerHTML = "<div style='text-align:center;color:#4a6d91;padding:8px;'>No cloud scores yet. Finish a game to post!</div>";
-        return;
-      }
-      box.innerHTML = rows.map(function (r, idx) {
-        return '<div class="lb-row"><span>#' + (idx + 1) + ' <b>' + r.player_name + '</b></span><span><b>' + r.score + '</b> pts · L' + r.level + '</span></div>';
-      }).join("");
+      renderLeaderboardRowsInto(document.getElementById("lbListBox"), rows);
+      renderLeaderboardRowsInto(document.getElementById("win7LeaderboardList"), rows);
     }
 
     submitBtn.addEventListener("click", async function () {
@@ -1926,6 +2044,7 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
   });
 
   updateSyncUI();
+  refreshRightPaneLeaderboard();
   draw();
 })();
 </script>
