@@ -492,9 +492,9 @@ tetris_html = r"""
     border: 1px solid #2b73c4;
     border-radius: 4px;
     box-shadow:
-      0 7px 15px rgba(8, 38, 82, 0.24),
-      0 2px 5px rgba(15, 72, 138, 0.16),
-      inset 0 1.5px 0 rgba(255, 255, 255, 0.92);
+      0 7px 15px rgba(8, 38, 82, 0.22),
+      0 2px 5px rgba(15, 72, 138, 0.14),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.85);
     color: #06182e;
     font-family: 'Segoe UI', Tahoma, sans-serif;
     font-size: 12.5px;
@@ -522,7 +522,7 @@ tetris_html = r"""
     right: 2px;
     height: 55%;
     border-radius: 3.5px;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.16) 65%, rgba(255, 255, 255, 0) 100%);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.58) 0%, rgba(255, 255, 255, 0.12) 65%, rgba(255, 255, 255, 0) 100%);
     pointer-events: none;
   }
 
@@ -534,21 +534,21 @@ tetris_html = r"""
   @keyframes loginAeroBluePulse {
     0% {
       box-shadow:
-        0 7px 16px rgba(8, 38, 82, 0.24),
-        0 0 10px rgba(56, 182, 255, 0.65),
-        inset 0 1.5px 0 rgba(255, 255, 255, 0.95);
+        0 7px 15px rgba(8, 38, 82, 0.22),
+        0 0 6px rgba(56, 182, 255, 0.42),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.88);
     }
     50% {
       box-shadow:
-        0 9px 20px rgba(8, 38, 82, 0.28),
-        0 0 18px rgba(92, 198, 255, 0.9),
-        inset 0 1.5px 0 rgba(255, 255, 255, 1);
+        0 8px 18px rgba(8, 38, 82, 0.25),
+        0 0 11px rgba(92, 198, 255, 0.6),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.92);
     }
     100% {
       box-shadow:
-        0 7px 16px rgba(8, 38, 82, 0.24),
-        0 0 10px rgba(56, 182, 255, 0.65),
-        inset 0 1.5px 0 rgba(255, 255, 255, 0.95);
+        0 7px 15px rgba(8, 38, 82, 0.22),
+        0 0 6px rgba(56, 182, 255, 0.42),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.88);
     }
   }
 
@@ -565,22 +565,22 @@ tetris_html = r"""
     color: #071324;
     transform: translateY(-0.5px);
     box-shadow:
-      0 9px 18px rgba(8, 38, 82, 0.27),
-      0 3px 7px rgba(199, 123, 0, 0.18),
-      inset 0 1.5px 0 rgba(255, 255, 255, 0.96);
+      0 9px 18px rgba(8, 38, 82, 0.25),
+      0 3px 7px rgba(199, 123, 0, 0.15),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.9);
   }
 
-  /* Pressed State: Rich Amber-Gold + Smooth Press Animation + Low Visual Jump */
+  /* Pressed State: Keep Original Aero Blue + Smooth Press Animation + Low Visual Jump */
   .vista-btn:active,
   .dialog-btn:active,
   .sync-action-btn:active {
-    background: linear-gradient(180deg, #ffbd2e 0%, #eb8c00 47%, #b85300 86%, #df8200 100%);
-    border-color: #8c4100;
-    color: #071324;
+    background: linear-gradient(180deg, #8fd1ff 0%, #58affc 46%, #2c86e0 86%, #69b8ff 100%);
+    border-color: #2162a8;
+    color: #06182e;
     animation: vistaPressPulse 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     box-shadow:
-      0 3px 8px rgba(8, 38, 82, 0.22),
-      inset 0 2px 5px rgba(82, 34, 0, 0.45);
+      0 3px 8px rgba(8, 38, 82, 0.2),
+      inset 0 2px 5px rgba(10, 52, 108, 0.36);
   }
 
   /* Classic Windows Vista Yellow Tooltip */
@@ -617,7 +617,7 @@ tetris_html = r"""
     padding: 11px 14px 14px 14px;
     background: linear-gradient(180deg, rgba(238, 248, 255, 0.95) 0%, rgba(204, 229, 252, 0.9) 55%, rgba(182, 214, 247, 0.95) 100%);
     border-top: 1px solid rgba(112, 162, 214, 0.85);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
     justify-content: space-around;
     align-items: center;
     gap: 12px;
@@ -645,11 +645,11 @@ tetris_html = r"""
     width: 50px;
     height: 50px;
     border-radius: 50%;
-    background: radial-gradient(circle at 42% 24%, #b5e9ff 0%, #2499f5 46%, #0a54ba 86%, #053273 100%);
+    background: radial-gradient(circle at 42% 24%, #a8e2ff 0%, #2499f5 46%, #0a54ba 86%, #053273 100%);
     border: 1.5px solid #1562bd;
-    box-shadow: 0 5px 10px rgba(7, 42, 92, 0.3),
-                inset 0 2px 3px rgba(255, 255, 255, 0.92), 
-                inset 0 -2px 4px rgba(4, 26, 70, 0.55);
+    box-shadow: 0 5px 10px rgba(7, 42, 92, 0.28),
+                inset 0 2px 3px rgba(255, 255, 255, 0.78), 
+                inset 0 -2px 4px rgba(4, 26, 70, 0.52);
     color: white;
     display: flex;
     align-items: center;
@@ -664,16 +664,16 @@ tetris_html = r"""
     overflow: hidden;
   }
 
-  /* Curved spherical dome highlight — no square edges */
+  /* Subtle curved spherical dome highlight with reduced light glow */
   .aero-circle-btn::before {
     content: "";
     position: absolute;
     top: 2px;
-    left: 8%;
-    width: 84%;
-    height: 52%;
+    left: 10%;
+    width: 80%;
+    height: 48%;
     border-radius: 50% 50% 42% 42%;
-    background: radial-gradient(ellipse at 50% 25%, rgba(255, 255, 255, 0.86) 0%, rgba(255, 255, 255, 0.28) 62%, rgba(255, 255, 255, 0) 100%);
+    background: radial-gradient(ellipse at 50% 25%, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.18) 65%, rgba(255, 255, 255, 0) 100%);
     pointer-events: none;
   }
 
@@ -682,12 +682,12 @@ tetris_html = r"""
     z-index: 2;
     width: 22px;
     height: 22px;
-    filter: drop-shadow(0 1px 1px rgba(4, 24, 58, 0.7));
+    filter: drop-shadow(0 1px 1px rgba(4, 24, 58, 0.65));
     transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .aero-circle-btn:hover {
-    background: radial-gradient(circle at 42% 24%, #d6f5ff 0%, #38b0ff 46%, #0d67db 86%, #073f8f 100%);
+    background: radial-gradient(circle at 42% 24%, #c4ebff 0%, #36a9ff 46%, #0d67db 86%, #073f8f 100%);
     border-color: #1977de;
     animation: playfulProHover 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
@@ -696,12 +696,13 @@ tetris_html = r"""
     transform: scale(1.04);
   }
 
+  /* Pressed Orb: Keep Original Aero Blue + Smooth Press Animation */
   .aero-circle-btn:active {
     animation: orbPressAnim 0.18s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    background: radial-gradient(circle at 45% 28%, #ffcf5c 0%, #eb8c00 54%, #a84800 100%);
-    border-color: #873d00;
-    box-shadow: 0 2px 6px rgba(5, 30, 72, 0.34),
-                inset 0 3px 7px rgba(72, 26, 0, 0.65);
+    background: radial-gradient(circle at 45% 28%, #82ccff 0%, #1678d4 52%, #063982 100%);
+    border-color: #0a4285;
+    box-shadow: 0 2px 6px rgba(5, 30, 72, 0.32),
+                inset 0 3px 7px rgba(2, 14, 38, 0.68);
   }
 
   .aero-circle-btn:active svg {
@@ -1028,9 +1029,6 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
 
 <script>
 (function () {
-  /* =========================================================================
-     SUPABASE NAME + PASSWORD LOGIN / REGISTER & SHARED LEADERBOARD
-     ========================================================================= */
   const SUPABASE_URL = "https://msdfhdwxrpzwnkzfnpdf.supabase.co";
   const SUPABASE_KEY = "sb_publishable_lReL9_i1l2MAxMzJx1uG5Q_qaLa_Vo6";
 
@@ -1040,7 +1038,6 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
     "Authorization": "Bearer " + SUPABASE_KEY
   };
 
-  // Session-only state in memory (zero localStorage)
   const sessionSync = {
     loggedIn: false,
     playerName: "",
@@ -1381,9 +1378,6 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
     }
   }
 
-  /* =========================================================================
-     TETRIS GAME ENGINE
-     ========================================================================= */
   const canvas = document.getElementById("tetris");
   const context = canvas.getContext("2d");
 
