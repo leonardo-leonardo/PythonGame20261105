@@ -180,32 +180,37 @@ tetris_html = """
   }
 
   .window-body {
-    padding: 14px;
+    padding: 15px 16px;
     display: flex;
-    gap: 14px;
-    background: linear-gradient(135deg, rgba(238, 246, 254, 0.8) 0%, rgba(205, 228, 250, 0.7) 100%);
+    gap: 18px;
+    background: linear-gradient(135deg, rgba(238, 246, 254, 0.82) 0%, rgba(205, 228, 250, 0.72) 100%);
     align-items: flex-start;
+    perspective: 760px;
     transition: padding 0.24s cubic-bezier(0.22, 1, 0.36, 1), gap 0.24s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .window.maximized .window-body {
     padding: 18px 24px;
-    gap: 24px;
+    gap: 28px;
     justify-content: center;
     align-items: center;
   }
 
-  /* Late-2000s Recessed Playfield Board */
+  /* Floating 3D Early-2010s Playfield Board */
   canvas {
-    background-color: #061529;
-    border: 2px solid #2b67a1;
-    border-radius: 3px;
+    background-color: #051326;
+    border: 2px solid #2b6fb3;
+    border-radius: 5px;
+    transform: rotateX(4deg) rotateY(3deg) translateZ(14px);
     box-shadow:
-      inset 0 2px 8px rgba(0, 0, 0, 0.75),
-      inset 0 0 0 1px rgba(120, 195, 255, 0.22),
-      0 2px 6px rgba(10, 35, 70, 0.25),
-      0 0 0 1px rgba(255, 255, 255, 0.7);
-    transition: width 0.26s cubic-bezier(0.22, 1, 0.36, 1), height 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      0 14px 24px rgba(6, 26, 56, 0.44),
+      0 5px 10px rgba(6, 26, 56, 0.28),
+      0 0 0 1px rgba(255, 255, 255, 0.88),
+      inset 0 1px 0 rgba(190, 230, 255, 0.45),
+      inset 0 0 18px rgba(0, 0, 0, 0.78);
+    transition: width 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+                height 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.2s ease;
   }
 
   .window.maximized canvas {
@@ -225,18 +230,18 @@ tetris_html = """
     width: 220px;
   }
 
-  /* Early-2010s Floating Button Style in Vista Blue (Relaxed Spacing, No Fake Layers, No Hover Shift) */
+  /* Early-2010s Floating Button Style in Vista Blue (Clean Gap, No Hover Shift) */
   .vista-groupbox {
     background: linear-gradient(to bottom, #eef7ff 0%, #cbe5fc 48%, #95c6f5 49%, #b8dbfc 100%);
     border: 1px solid #3576b8;
     border-radius: 4px;
     padding: 9px 12px;
     box-shadow:
-      0 6px 12px rgba(12, 46, 88, 0.28),
+      0 7px 14px rgba(12, 46, 88, 0.28),
       0 2px 4px rgba(12, 46, 88, 0.18),
       inset 0 1px 0 rgba(255, 255, 255, 0.95),
       inset 0 -1px 2px rgba(32, 95, 165, 0.25);
-    margin-bottom: 14px;
+    margin-bottom: 16px;
     position: relative;
     overflow: visible;
   }
@@ -357,7 +362,7 @@ tetris_html = """
     color: #1e395b;
     border-top: 1px solid rgba(138, 180, 223, 0.6);
     padding-top: 8px;
-    margin-top: 6px;
+    margin-top: 8px;
     font-weight: 400;
   }
 
@@ -366,12 +371,13 @@ tetris_html = """
     line-height: 1.5;
   }
 
-  /* Clean Button Style Matching Reference 1 */
+  /* Clean Button Style Matching Reference 1 with Relaxed Gap */
   .vista-btn {
     background: linear-gradient(to bottom, #f5faff 0%, #d2e7fc 44%, #a8cef4 84%, #8bbceb 100%);
     border: 1px solid #4283c2;
-    border-radius: 3px;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 
+    border-radius: 4px;
+    box-shadow: 0 4px 8px rgba(12, 46, 88, 0.16),
+                inset 0 1px 0 rgba(255, 255, 255, 0.92), 
                 inset 0 -1px 1px rgba(20, 80, 145, 0.18);
     color: #071324;
     font-family: 'Segoe UI', Tahoma, sans-serif;
@@ -382,7 +388,7 @@ tetris_html = """
     width: 100%;
     text-align: center;
     transition: box-shadow 0.1s ease, background 0.1s ease, border-color 0.1s ease;
-    margin-bottom: 9px;
+    margin-bottom: 12px;
     user-select: none;
   }
 
@@ -584,19 +590,22 @@ tetris_html = """
     .window-body {
       flex-direction: column;
       align-items: center;
-      padding: 10px;
-      gap: 10px;
+      padding: 12px;
+      gap: 14px;
     }
     .side-panel {
       width: 100%;
       flex-direction: row;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
     }
     .vista-groupbox {
       flex: 1;
       margin-bottom: 0;
       padding: 6px 8px;
+    }
+    .vista-btn {
+      margin-bottom: 0;
     }
     .controls-hint {
       display: none;
@@ -720,19 +729,28 @@ const player = {
     matrix: null,
     score: 0,
     level: 1,
+    squashX: 1,
+    squashY: 1,
 };
 
-// Late-2000s Vista / Frutiger Aero Cube Palette with 3D Bevel Depth
+let hoveredCell = { x: -1, y: -1 };
+
+// Early-2010s Aero Glossy Cube Palette (Vibrant, Glassy & Tactile)
 const pieceStyles = [
     null,
-    { top: '#47b8f0', bottom: '#1775c4', darkBevel: 'rgba(6, 36, 78, 0.55)', lightBevel: 'rgba(225, 250, 255, 0.88)' }, // 1: Vista Aqua Blue (I)
-    { top: '#4d7fe8', bottom: '#23469e', darkBevel: 'rgba(10, 22, 62, 0.58)', lightBevel: 'rgba(220, 236, 255, 0.88)' }, // 2: Classic Cobalt (J)
-    { top: '#f7a531', bottom: '#cf6808', darkBevel: 'rgba(78, 32, 0, 0.55)', lightBevel: 'rgba(255, 244, 210, 0.88)' }, // 3: Tangerine Amber (L)
-    { top: '#9c6ade', bottom: '#5b339e', darkBevel: 'rgba(34, 14, 68, 0.58)', lightBevel: 'rgba(242, 228, 255, 0.88)' }, // 4: Royal Plum (O)
-    { top: '#68c94b', bottom: '#2d8a22', darkBevel: 'rgba(12, 48, 8, 0.55)', lightBevel: 'rgba(228, 255, 214, 0.88)' }, // 5: Frutiger Lime-Emerald (S)
-    { top: '#ffd43b', bottom: '#d98a00', darkBevel: 'rgba(82, 46, 0, 0.52)', lightBevel: 'rgba(255, 253, 215, 0.92)' }, // 6: Warm Sun Gold (T)
-    { top: '#eb5a52', bottom: '#b02424', darkBevel: 'rgba(65, 8, 8, 0.58)', lightBevel: 'rgba(255, 228, 224, 0.88)' }, // 7: Crimson Berry (Z)
+    { top: '#5ad2ff', mid: '#1da1f2', bottom: '#0a5cb8', rim: 'rgba(235, 252, 255, 0.92)' }, // 1: Aero Sky Cyan (I)
+    { top: '#689bff', mid: '#2b66e6', bottom: '#14389c', rim: 'rgba(230, 242, 255, 0.92)' }, // 2: Aero Sapphire Blue (J)
+    { top: '#ffb84d', mid: '#f58216', bottom: '#b84c00', rim: 'rgba(255, 248, 225, 0.92)' }, // 3: Aero Tangerine (L)
+    { top: '#c48cff', mid: '#8b4ce6', bottom: '#4d2099', rim: 'rgba(246, 236, 255, 0.92)' }, // 4: Aero Orchid Violet (O)
+    { top: '#85e063', mid: '#44b82c', bottom: '#1f7a12', rim: 'rgba(235, 255, 225, 0.92)' }, // 5: Aero Spring Lime (S)
+    { top: '#ffe45e', mid: '#f2b718', bottom: '#b87600', rim: 'rgba(255, 254, 225, 0.95)' }, // 6: Aero Sunny Gold (T)
+    { top: '#ff7870', mid: '#e03838', bottom: '#9c1616', rim: 'rgba(255, 235, 232, 0.92)' }, // 7: Aero Coral Red (Z)
 ];
+
+function triggerBlockSquash(sx, sy) {
+    player.squashX = sx;
+    player.squashY = sy;
+}
 
 function createMatrix(w, h) {
     const matrix = [];
@@ -805,51 +823,78 @@ function nextPieceType() {
     return pieceBag.pop();
 }
 
-function drawMatrix(matrix, offset) {
+function drawSingleAeroBlock(px, py, value, isActivePlayer = false) {
+    const style = pieceStyles[value];
+    const isHovered = (Math.floor(px) === hoveredCell.x && Math.floor(py) === hoveredCell.y);
+
+    context.save();
+    let drawX = px;
+    let drawY = py;
+    let size = 1;
+
+    if (isActivePlayer && (player.squashX !== 1 || player.squashY !== 1)) {
+        const cx = px + 0.5;
+        const cy = py + 0.5;
+        context.translate(cx, cy);
+        context.scale(player.squashX, player.squashY);
+        drawX = -0.5;
+        drawY = -0.5;
+    }
+
+    // Early-2010s glossy body gradient
+    const grad = context.createLinearGradient(drawX, drawY, drawX, drawY + size);
+    grad.addColorStop(0, style.top);
+    grad.addColorStop(0.55, style.mid);
+    grad.addColorStop(1, style.bottom);
+    context.fillStyle = grad;
+    context.fillRect(drawX + 0.03, drawY + 0.03, size - 0.06, size - 0.06);
+
+    // Top curved Aero glass reflection band
+    const gloss = context.createLinearGradient(drawX, drawY, drawX, drawY + 0.48);
+    gloss.addColorStop(0, 'rgba(255, 255, 255, 0.58)');
+    gloss.addColorStop(1, 'rgba(255, 255, 255, 0.08)');
+    context.fillStyle = gloss;
+    context.fillRect(drawX + 0.08, drawY + 0.07, size - 0.16, 0.36);
+
+    // Bottom inner glow for playful early-2010s depth
+    context.fillStyle = 'rgba(255, 255, 255, 0.16)';
+    context.fillRect(drawX + 0.12, drawY + 0.78, size - 0.24, 0.11);
+
+    // Interactive hover highlight
+    if (isHovered) {
+        context.fillStyle = 'rgba(255, 255, 255, 0.24)';
+        context.fillRect(drawX + 0.03, drawY + 0.03, size - 0.06, size - 0.06);
+    }
+
+    // Crisp glossy border
+    context.lineWidth = 0.05;
+    context.strokeStyle = isHovered ? '#ffffff' : style.rim;
+    context.strokeRect(drawX + 0.045, drawY + 0.045, size - 0.09, size - 0.09);
+
+    context.restore();
+}
+
+function drawMatrix(matrix, offset, isActivePlayer = false) {
     matrix.forEach((row, y) => {
         row.forEach((value, x) => {
             if (value !== 0) {
-                const style = pieceStyles[value];
-                const px = x + offset.x;
-                const py = y + offset.y;
-
-                const grad = context.createLinearGradient(px, py, px + 1, py + 1);
-                grad.addColorStop(0, style.top);
-                grad.addColorStop(1, style.bottom);
-                context.fillStyle = grad;
-                context.fillRect(px, py, 1, 1);
-
-                context.fillStyle = style.lightBevel;
-                context.fillRect(px + 0.04, py + 0.04, 0.92, 0.11);
-                context.fillRect(px + 0.04, py + 0.04, 0.11, 0.92);
-
-                context.fillStyle = style.darkBevel;
-                context.fillRect(px + 0.12, py + 0.85, 0.84, 0.11);
-                context.fillRect(px + 0.85, py + 0.12, 0.11, 0.84);
-
-                context.fillStyle = 'rgba(255, 255, 255, 0.24)';
-                context.fillRect(px + 0.14, py + 0.14, 0.72, 0.28);
-
-                context.lineWidth = 0.05;
-                context.strokeStyle = style.lightBevel;
-                context.strokeRect(px + 0.025, py + 0.025, 0.95, 0.95);
+                drawSingleAeroBlock(x + offset.x, y + offset.y, value, isActivePlayer);
             }
         });
     });
 }
 
 function drawBoard() {
-    // Late-2000s deep slate-azure recessed playfield gradient
     const bgGrad = context.createLinearGradient(0, 0, 0, 17);
-    bgGrad.addColorStop(0, '#051224');
-    bgGrad.addColorStop(0.5, '#081b34');
-    bgGrad.addColorStop(1, '#051020');
+    bgGrad.addColorStop(0, '#051326');
+    bgGrad.addColorStop(0.5, '#081d38');
+    bgGrad.addColorStop(1, '#041021');
     context.fillStyle = bgGrad;
     context.fillRect(0, 0, 10, 17);
 
-    // Subtle late-2000s grid cells
+    // Subtle board grid cells
     context.lineWidth = 0.025;
-    context.strokeStyle = 'rgba(110, 185, 255, 0.09)';
+    context.strokeStyle = 'rgba(120, 195, 255, 0.09)';
     for (let x = 1; x < 10; x++) {
         context.beginPath();
         context.moveTo(x, 0);
@@ -863,18 +908,30 @@ function drawBoard() {
         context.stroke();
     }
 
+    // Subtle cursor hover cell on the board
+    if (hoveredCell.x >= 0 && hoveredCell.x < 10 && hoveredCell.y >= 0 && hoveredCell.y < 17) {
+        context.fillStyle = 'rgba(130, 210, 255, 0.08)';
+        context.fillRect(hoveredCell.x, hoveredCell.y, 1, 1);
+    }
+
     // Subtle upper glass sheen along top of board
     const sheen = context.createLinearGradient(0, 0, 0, 2.2);
-    sheen.addColorStop(0, 'rgba(145, 210, 255, 0.11)');
-    sheen.addColorStop(1, 'rgba(145, 210, 255, 0)');
+    sheen.addColorStop(0, 'rgba(155, 220, 255, 0.12)');
+    sheen.addColorStop(1, 'rgba(155, 220, 255, 0)');
     context.fillStyle = sheen;
     context.fillRect(0, 0, 10, 2.2);
 }
 
 function draw() {
+    // Relax spring squash back toward (1, 1)
+    player.squashX += (1 - player.squashX) * 0.28;
+    player.squashY += (1 - player.squashY) * 0.28;
+    if (Math.abs(1 - player.squashX) < 0.01) player.squashX = 1;
+    if (Math.abs(1 - player.squashY) < 0.01) player.squashY = 1;
+
     drawBoard();
-    drawMatrix(arena, {x: 0, y: 0});
-    drawMatrix(player.matrix, player.pos);
+    drawMatrix(arena, {x: 0, y: 0}, false);
+    drawMatrix(player.matrix, player.pos, true);
 }
 
 function merge(arena, player) {
@@ -916,6 +973,8 @@ function playerMove(dir) {
     player.pos.x += dir;
     if (collide(arena, player)) {
         player.pos.x -= dir;
+    } else {
+        triggerBlockSquash(1.12, 0.9);
     }
 }
 
@@ -923,6 +982,8 @@ function playerReset() {
     player.matrix = createPiece(nextPieceType());
     player.pos.y = 0;
     player.pos.x = (arena[0].length / 2 | 0) - (player.matrix[0].length / 2 | 0);
+    player.squashX = 1.08;
+    player.squashY = 0.92;
     if (collide(arena, player)) {
         isRunning = false;
         showPopup("🌟 Game Over", `Fantastic effort! You scored ${player.score} points and reached Level ${player.level}. Want to play again?`, "Play Again");
@@ -953,6 +1014,7 @@ function playerRotate(dir) {
             return;
         }
     }
+    triggerBlockSquash(0.9, 1.14);
 }
 
 function hardDrop() {
@@ -960,6 +1022,7 @@ function hardDrop() {
         player.pos.y++;
     }
     player.pos.y--;
+    triggerBlockSquash(0.84, 1.18);
     merge(arena, player);
     playerReset();
     arenaSweep();
@@ -1052,6 +1115,35 @@ function updateScore() {
     document.getElementById('level').innerText = player.level;
     dropInterval = Math.max(180, 900 - (player.level - 1) * 60);
 }
+
+/* Playful Board Hover & Click Interaction */
+canvas.addEventListener('mousemove', (e) => {
+    const rect = canvas.getBoundingClientRect();
+    const gx = Math.floor(((e.clientX - rect.left) / rect.width) * 10);
+    const gy = Math.floor(((e.clientY - rect.top) / rect.height) * 17);
+    hoveredCell = { x: gx, y: gy };
+    if (!isRunning) draw();
+});
+
+canvas.addEventListener('mouseleave', () => {
+    hoveredCell = { x: -1, y: -1 };
+    if (!isRunning) draw();
+});
+
+canvas.addEventListener('click', (e) => {
+    canvas.focus();
+    if (!isRunning) return;
+    const rect = canvas.getBoundingClientRect();
+    const relX = (e.clientX - rect.left) / rect.width;
+    if (relX < 0.35) {
+        playerMove(-1);
+    } else if (relX > 0.65) {
+        playerMove(1);
+    } else {
+        playerRotate(1);
+    }
+    draw();
+});
 
 /* Window Titlebar Controls */
 const mainWindow = document.getElementById('mainWindow');
