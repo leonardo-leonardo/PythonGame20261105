@@ -186,6 +186,7 @@ tetris_html = r"""
     background: linear-gradient(135deg, rgba(238, 246, 254, 0.82) 0%, rgba(205, 228, 250, 0.72) 100%);
     align-items: stretch;
     justify-content: center;
+    position: relative;
     transition: padding 0.24s cubic-bezier(0.22, 1, 0.36, 1), gap 0.24s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
@@ -194,6 +195,44 @@ tetris_html = r"""
     gap: 24px;
     justify-content: center;
     align-items: stretch;
+  }
+
+  /* Non-blocking Aero Toast Notification (Preserves Focus & Gameplay) */
+  .aero-toast-stack {
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 45;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    pointer-events: none;
+    max-width: 92%;
+  }
+
+  @keyframes aeroToastSlideIn {
+    0% { opacity: 0; transform: translateY(-10px) scale(0.96); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .aero-toast {
+    background: linear-gradient(180deg, rgba(255, 253, 232, 0.96) 0%, rgba(255, 228, 128, 0.94) 52%, rgba(246, 184, 34, 0.95) 100%);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid #c77b00;
+    border-radius: 4px;
+    padding: 5px 10px;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #0b233d;
+    box-shadow:
+      0 6px 14px rgba(8, 32, 68, 0.32),
+      0 0 0 1px rgba(255, 255, 255, 0.85),
+      inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    white-space: nowrap;
+    animation: aeroToastSlideIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .right-columns {
@@ -940,6 +979,7 @@ tetris_html = r"""
     .window { width: 374px; }
     .window.maximized { width: 96vw; }
     .window-body { flex-direction: column; align-items: center; padding: 8px 9px; gap: 8px; }
+    .aero-toast { font-size: 9px; padding: 4px 8px; white-space: normal; text-align: center; }
     .right-columns { width: 100%; flex-direction: row; align-items: stretch; gap: 7px; }
     .side-panel { width: 126px; flex-shrink: 0; justify-content: flex-start; gap: 6px; }
     .vista-groupbox { margin-bottom: 5px; padding: 5px 6px; }
@@ -984,6 +1024,8 @@ tetris_html = r"""
   </div>
 
   <div class="window-body" id="windowBody">
+    <div class="aero-toast-stack" id="aeroToastStack" aria-live="polite"></div>
+
     <canvas id="tetris" width="240" height="408" tabindex="1"></canvas>
     <div class="right-columns">
       <div class="side-panel" id="sidePanel">
@@ -1155,6 +1197,78 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
   };
 
   const localAccountVault = {};
+  let cachedLeaderboardRows = [];
+  let runBaselineBestScore = 0;
+  let celebratedHighScoreThisRun = false;
+  let passedPlayerKeysThisRun = {};
+
+  function showNonBlockingToast(text) {
+    const stack = document.getElementById("aeroToastStack");
+    if (!stack) return;
+    const toast = document.createElement("div");
+    toast.className = "aero-toast";
+    toast.innerText = text;
+    stack.appendChild(toast);
+    if (stack.children.length > 3) {
+      stack.removeChild(stack.firstChild);
+    }
+    setTimeout(function () {
+      if (toast.parentNode) toast.parentNode.removeChild(toast);
+    }, 2600);
+  }
+
+  function resetRunMilestoneTracking() {
+    runBaselineBestScore = sessionSync.bestScore || 0;
+    celebratedHighScoreThisRun = false;
+    passedPlayerKeysThisRun = {};
+  }
+
+  function checkLiveMilestones(currentScore, currentLevel) {
+    const scoreVal = Number(currentScore) || 0;
+    const levelVal = Number(currentLevel) || 1;
+    if (scoreVal <= 0) return;
+
+    // 1. Non-blocking toast when passing someone on the Top 10 leaderboard
+    if (cachedLeaderboardRows && cachedLeaderboardRows.length > 0) {
+      const currentNameLower = (sessionSync.playerName || "").trim().toLowerCase();
+      for (let i = 0; i < cachedLeaderboardRows.length; i++) {
+        const entry = cachedLeaderboardRows[i];
+        const entryName = String(entry.player_name || "Player");
+        const entryScore = Number(entry.score) || 0;
+        const entryKey = (entry.id != null ? String(entry.id) : entryName.toLowerCase() + "_" + entryScore);
+        const isSelf = sessionSync.loggedIn && currentNameLower && entryName.trim().toLowerCase() === currentNameLower;
+
+        if (!isSelf && scoreVal > entryScore && !passedPlayerKeysThisRun[entryKey]) {
+          passedPlayerKeysThisRun[entryKey] = true;
+          showNonBlockingToast("🏆 Passed " + entryName + " (" + entryScore + " pts) on Top 10!");
+        }
+      }
+    }
+
+    // 2. Rewarding "New High Score" popup when passing your own previous best
+    if (!celebratedHighScoreThisRun && runBaselineBestScore > 0 && scoreVal > runBaselineBestScore) {
+      celebratedHighScoreThisRun = true;
+      sessionSync.bestScore = Math.max(sessionSync.bestScore, scoreVal);
+      sessionSync.bestLevel = Math.max(sessionSync.bestLevel, levelVal);
+      updateSyncUI();
+      if (sessionSync.loggedIn) {
+        upsertProfileToSupabase(scoreVal, levelVal);
+      }
+
+      const wasRunning = isRunning;
+      if (isRunning) {
+        isRunning = false;
+        startBtn.innerText = "😊 START";
+      }
+      showPopup(
+        "🏆 New High Score!",
+        "You beat your previous best of " + runBaselineBestScore + " pts!\nNew Best: " + scoreVal + " pts · Level " + levelVal + "\n\nKeep going or cancel to pause here?",
+        wasRunning ? "Continue Playing" : "OK",
+        "",
+        wasRunning ? "Cancel" : ""
+      );
+    }
+  }
 
   function isSupabaseConfigured() {
     return Boolean(SUPABASE_KEY && SUPABASE_KEY.indexOf("PASTE_YOUR_PUBLISHABLE_KEY_HERE") === -1);
@@ -1316,6 +1430,7 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
       sessionSync.accountKey = key;
       sessionSync.bestScore = Math.max(sessionSync.bestScore, player.score || 0);
       sessionSync.bestLevel = Math.max(sessionSync.bestLevel, player.level || 1);
+      runBaselineBestScore = sessionSync.bestScore;
       updateSyncUI();
       return { ok: true, message: "Welcome, " + name + "! Your session progress is ready." };
     }
@@ -1371,6 +1486,7 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
       sessionSync.accountKey = key;
       sessionSync.bestScore = Math.max(player.score || 0, 0);
       sessionSync.bestLevel = Math.max(player.level || 1, 1);
+      runBaselineBestScore = sessionSync.bestScore;
       updateSyncUI();
       return { ok: true, message: "Registered! Welcome, " + name + "." };
     } catch (err) {
@@ -1397,6 +1513,7 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
         sessionSync.accountKey = row.sync_code || key;
         sessionSync.bestScore = Number(row.best_score) || 0;
         sessionSync.bestLevel = Number(row.best_level) || 1;
+        runBaselineBestScore = sessionSync.bestScore;
         updateSyncUI();
         return {
           ok: true,
@@ -1414,6 +1531,7 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
         sessionSync.accountKey = key;
         sessionSync.bestScore = Number(localUser.best_score) || 0;
         sessionSync.bestLevel = Number(localUser.best_level) || 1;
+        runBaselineBestScore = sessionSync.bestScore;
         updateSyncUI();
         return {
           ok: true,
@@ -1491,10 +1609,12 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
     try {
       const url = SUPABASE_URL + "/rest/v1/leaderboard?select=id,player_name,score,level,device&order=score.desc,level.desc,created_at.desc&limit=" + lim;
       const res = await fetch(url, { headers: sbHeaders });
-      if (!res.ok) return [];
-      return await res.json();
+      if (!res.ok) return cachedLeaderboardRows || [];
+      const rows = await res.json();
+      cachedLeaderboardRows = Array.isArray(rows) ? rows : [];
+      return cachedLeaderboardRows;
     } catch (_) {
-      return [];
+      return cachedLeaderboardRows || [];
     }
   }
 
@@ -1783,6 +1903,7 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
       if (sessionSync.loggedIn && (player.score > sessionSync.bestScore || player.level > sessionSync.bestLevel)) {
         upsertProfileToSupabase(player.score, player.level);
       }
+      checkLiveMilestones(player.score, player.level);
     }
   }
 
@@ -2167,10 +2288,13 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
   popupCancelBtn.addEventListener("click", function () {
     const title = document.getElementById("dialogTitle").innerText;
     hidePopup();
-    isRunning = false;
-    startBtn.innerText = "😊 START";
     if (title.indexOf("Game Over") !== -1) {
+      isRunning = false;
+      startBtn.innerText = "😊 START";
       resetBoardState();
+    } else if (title.indexOf("New High Score") !== -1) {
+      isRunning = false;
+      startBtn.innerText = "😊 START";
     }
     canvas.focus();
   });
@@ -2186,6 +2310,9 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
 
     if (title.indexOf("Game Over") !== -1 || title.indexOf("Exit Tetris") !== -1) {
       resetBoardState();
+      resetRunMilestoneTracking();
+    } else if (!player.matrix && title.indexOf("New High Score") === -1) {
+      resetRunMilestoneTracking();
     }
 
     isRunning = true;
