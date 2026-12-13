@@ -413,7 +413,7 @@ tetris_html = r"""
                 inset 0 1px 0 rgba(255, 245, 195, 0.8);
   }
 
-  /* Mobile Touch Controls Bar — Playful Orbs with Gentle Press Depth & Spacing */
+  /* Mobile Touch Controls Bar — Sleek Playful Glass Orbs */
   .mobile-touch-pad {
     display: none;
     width: 100%;
@@ -426,15 +426,15 @@ tetris_html = r"""
     gap: 14px;
   }
 
-  @keyframes toyOrbHover {
-    0% { transform: translateY(-2px) scale(1.05) rotate(0deg); }
-    45% { transform: translateY(-4px) scale(1.08) rotate(-3.5deg); }
-    100% { transform: translateY(-2px) scale(1.06) rotate(2.5deg); }
+  @keyframes playfulProHover {
+    0% { transform: translateY(-1px) scale(1.02) rotate(0deg); }
+    50% { transform: translateY(-3px) scale(1.05) rotate(-2deg); }
+    100% { transform: translateY(-2px) scale(1.04) rotate(1.5deg); }
   }
 
-  @keyframes toyOrbGentlePop {
-    0% { transform: translateY(2px) scale(1.06, 0.92); }
-    50% { transform: translateY(-2px) scale(0.97, 1.04); }
+  @keyframes playfulProTap {
+    0% { transform: translateY(2px) scale(1.04, 0.94); }
+    55% { transform: translateY(-1px) scale(0.98, 1.02); }
     100% { transform: translateY(0) scale(1, 1); }
   }
 
@@ -443,12 +443,12 @@ tetris_html = r"""
     width: 52px;
     height: 52px;
     border-radius: 50%;
-    background: radial-gradient(circle at 50% 88%, rgba(130, 248, 235, 0.78) 0%, transparent 56%),
-                radial-gradient(circle at 42% 24%, #b5ecff 0%, #249cf7 45%, #0a56bd 86%, #053375 100%);
-    border: 1.5px solid #1666c2;
+    background: radial-gradient(circle at 50% 88%, rgba(120, 242, 230, 0.72) 0%, transparent 56%),
+                radial-gradient(circle at 42% 24%, #aee8ff 0%, #2298f5 46%, #0a54ba 86%, #053273 100%);
+    border: 1.5px solid #1562bd;
     box-shadow: 0 5px 10px rgba(7, 42, 92, 0.34),
-                inset 0 2px 4px rgba(255, 255, 255, 0.96), 
-                inset 0 -4px 6px rgba(4, 26, 70, 0.68);
+                inset 0 2px 4px rgba(255, 255, 255, 0.95), 
+                inset 0 -3px 6px rgba(4, 26, 70, 0.65);
     color: white;
     display: flex;
     align-items: center;
@@ -456,7 +456,7 @@ tetris_html = r"""
     cursor: pointer;
     user-select: none;
     -webkit-tap-highlight-color: transparent;
-    transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
                 box-shadow 0.14s ease,
                 background 0.14s ease,
                 border-color 0.14s ease;
@@ -467,13 +467,13 @@ tetris_html = r"""
     content: "";
     position: absolute;
     top: 2px;
-    left: 12%;
-    width: 76%;
-    height: 46%;
+    left: 13%;
+    width: 74%;
+    height: 45%;
     border-radius: 55% 55% 45% 45% / 70% 70% 30% 30%;
-    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.2) 100%);
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.18) 100%);
     pointer-events: none;
-    transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.14s ease;
+    transition: transform 0.16s ease, opacity 0.14s ease;
   }
 
   .aero-circle-btn::after {
@@ -481,61 +481,61 @@ tetris_html = r"""
     position: absolute;
     bottom: 6px;
     left: 11px;
-    width: 9px;
-    height: 5px;
+    width: 8px;
+    height: 4px;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.55);
-    transform: rotate(-28deg);
+    background: rgba(255, 255, 255, 0.5);
+    transform: rotate(-25deg);
     pointer-events: none;
   }
 
   .aero-circle-btn svg {
     position: relative;
     z-index: 2;
-    width: 24px;
-    height: 24px;
-    filter: drop-shadow(0 1px 1px rgba(4, 24, 58, 0.75));
-    transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    width: 23px;
+    height: 23px;
+    filter: drop-shadow(0 1px 1px rgba(4, 24, 58, 0.72));
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
 
   .aero-circle-btn:hover {
-    background: radial-gradient(circle at 50% 88%, rgba(165, 255, 235, 0.92) 0%, transparent 58%),
-                radial-gradient(circle at 42% 24%, #d8f6ff 0%, #3bb4ff 45%, #0e6be0 86%, #074194 100%);
-    border-color: #1a7ce6;
-    animation: toyOrbHover 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-    box-shadow: 0 8px 16px rgba(14, 92, 196, 0.45),
-                0 0 12px rgba(110, 215, 255, 0.72),
-                inset 0 2px 5px rgba(255, 255, 255, 1), 
-                inset 0 -3px 5px rgba(7, 42, 105, 0.58);
+    background: radial-gradient(circle at 50% 88%, rgba(155, 252, 232, 0.86) 0%, transparent 58%),
+                radial-gradient(circle at 42% 24%, #d2f4ff 0%, #36afff 46%, #0d67db 86%, #073f8f 100%);
+    border-color: #1977de;
+    animation: playfulProHover 0.36s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    box-shadow: 0 7px 14px rgba(14, 92, 196, 0.42),
+                0 0 10px rgba(110, 215, 255, 0.62),
+                inset 0 2px 4px rgba(255, 255, 255, 0.98), 
+                inset 0 -3px 5px rgba(7, 42, 105, 0.56);
   }
 
   .aero-circle-btn:hover svg {
-    transform: scale(1.14) rotate(-5deg);
+    transform: scale(1.1) rotate(-3deg);
   }
 
-  /* Subtle, tactile depth when pressed */
+  /* Controlled depth when pressed */
   .aero-circle-btn:active {
     animation: none;
-    transform: translateY(2px) scale(1.06, 0.92);
-    background: radial-gradient(circle at 50% 88%, rgba(120, 245, 225, 0.85) 0%, transparent 56%),
+    transform: translateY(2px) scale(1.04, 0.94);
+    background: radial-gradient(circle at 50% 88%, rgba(120, 245, 225, 0.8) 0%, transparent 56%),
                 radial-gradient(circle at 45% 30%, #8cd2ff 0%, #1d8be8 48%, #0848a3 100%);
     border-color: #0e52a3;
-    box-shadow: 0 2px 6px rgba(7, 42, 92, 0.36),
-                inset 0 2px 5px rgba(4, 20, 52, 0.62),
-                inset 0 -3px 4px rgba(155, 235, 255, 0.55);
+    box-shadow: 0 2px 6px rgba(7, 42, 92, 0.35),
+                inset 0 2px 5px rgba(4, 20, 52, 0.58),
+                inset 0 -3px 4px rgba(155, 235, 255, 0.52);
   }
 
   .aero-circle-btn:active::before {
-    transform: scaleX(1.04) scaleY(0.9);
+    transform: scaleX(1.03) scaleY(0.92);
     opacity: 0.85;
   }
 
   .aero-circle-btn:active svg {
-    transform: scale(0.95) translateY(1px);
+    transform: scale(0.96) translateY(1px);
   }
 
   .aero-circle-btn.orb-bounce {
-    animation: toyOrbGentlePop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    animation: playfulProTap 0.26s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
 
   .dpad-group, .action-group {
@@ -755,9 +755,9 @@ tetris_html = r"""
           <div class="best-sub" id="bestLevelSub">BEST LVL: 1</div>
         </div>
         <div class="side-actions">
-          <button class="vista-btn" id="startBtn">😊 START</button>
-          <button class="vista-btn" id="syncBoardBtn">🌐 SYNC / TOP 10</button>
-          <button class="vista-btn" id="helpBtn">❓ HELP</button>
+          <button type="button" class="vista-btn" id="startBtn">😊 START</button>
+          <button type="button" class="vista-btn" id="syncBoardBtn">🌐 SYNC / TOP 10</button>
+          <button type="button" class="vista-btn" id="helpBtn">❓ HELP</button>
         </div>
       </div>
       <div class="controls-hint">
@@ -779,7 +779,7 @@ tetris_html = r"""
           <div id="extraModalArea"></div>
         </div>
         <div class="dialog-footer" id="dialogFooter">
-          <button class="vista-btn dialog-btn pulse-btn" id="popupBtn">Continue</button>
+          <button type="button" class="vista-btn dialog-btn pulse-btn" id="popupBtn">Continue</button>
         </div>
       </div>
     </div>
@@ -788,324 +788,322 @@ tetris_html = r"""
   <!-- Mobile Touch Controls Bar -->
   <div class="mobile-touch-pad" id="mobileTouchPad">
     <div class="dpad-group">
-      <div class="aero-circle-btn" id="btnLeft" title="Move Left">
+      <button type="button" class="aero-circle-btn" id="btnLeft" title="Move Left">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
           <line x1="19" y1="12" x2="6" y2="12"></line>
           <polyline points="12 6 6 12 12 18"></polyline>
         </svg>
-      </div>
-      <div class="aero-circle-btn" id="btnRight" title="Move Right">
+      </button>
+      <button type="button" class="aero-circle-btn" id="btnRight" title="Move Right">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
           <line x1="5" y1="12" x2="18" y2="12"></line>
           <polyline points="12 6 18 12 12 18"></polyline>
         </svg>
-      </div>
+      </button>
     </div>
     <div class="action-group">
-      <div class="aero-circle-btn" id="btnRotate" title="Rotate">
+      <button type="button" class="aero-circle-btn" id="btnRotate" title="Rotate">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round">
           <path d="M21 12a9 9 0 1 1-3-6.7L21 8"></path>
           <polyline points="21 3 21 8 16 8"></polyline>
         </svg>
-      </div>
-      <div class="aero-circle-btn" id="btnDown" title="Soft Drop">
+      </button>
+      <button type="button" class="aero-circle-btn" id="btnDown" title="Soft Drop">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
           <line x1="12" y1="5" x2="12" y2="18"></line>
           <polyline points="6 12 12 18 18 12"></polyline>
         </svg>
-      </div>
-      <div class="aero-circle-btn" id="btnDrop" title="Hard Drop">
+      </button>
+      <button type="button" class="aero-circle-btn" id="btnDrop" title="Hard Drop">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
           <line x1="12" y1="4" x2="12" y2="15"></line>
           <polyline points="7 10 12 15 17 10"></polyline>
           <line x1="6" y1="19" x2="18" y2="19"></line>
         </svg>
-      </div>
+      </button>
     </div>
   </div>
 </div>
 
 <script>
-/* =========================================================================
-   SUPABASE LOGIN / REGISTER SYNC & SHARED LEADERBOARD (NO localStorage)
-   ========================================================================= */
-const SUPABASE_URL = "https://msdfhdwxrpzwnkzfnpdf.supabase.co";
-const SUPABASE_KEY = "sb_publishable_lReL9_i1l2MAxMzJx1uG5Q_qaLa_Vo6";
+(function () {
+  /* =========================================================================
+     SUPABASE LOGIN / REGISTER SYNC & SHARED LEADERBOARD (NO localStorage)
+     ========================================================================= */
+  const SUPABASE_URL = "https://msdfhdwxrpzwnkzfnpdf.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_lReL9_i1l2MAxMzJx1uG5Q_qaLa_Vo6";
 
-const sbHeaders = {
-  "Content-Type": "application/json",
-  "apikey": SUPABASE_KEY,
-  "Authorization": `Bearer ${SUPABASE_KEY}`
-};
+  const sbHeaders = {
+    "Content-Type": "application/json",
+    "apikey": SUPABASE_KEY,
+    "Authorization": "Bearer " + SUPABASE_KEY
+  };
 
-// Session-only state in memory (zero localStorage)
-const sessionSync = {
-  loggedIn: false,
-  syncCode: "",
-  playerName: "",
-  bestScore: 0,
-  bestLevel: 1
-};
+  // Session-only state in memory (zero localStorage)
+  const sessionSync = {
+    loggedIn: false,
+    syncCode: "",
+    playerName: "",
+    bestScore: 0,
+    bestLevel: 1
+  };
 
-function isSupabaseConfigured() {
-  return SUPABASE_KEY && !SUPABASE_KEY.includes("PASTE_YOUR_PUBLISHABLE_KEY_HERE");
-}
-
-function cleanSyncCode(raw) {
-  return String(raw || "")
-    .trim()
-    .toUpperCase()
-    .replace(/[^A-Z0-9_-]/g, "")
-    .slice(0, 24);
-}
-
-function cleanPlayerName(raw) {
-  return String(raw || "").trim().slice(0, 16);
-}
-
-function updateSyncUI() {
-  const nameTag = sessionSync.loggedIn && sessionSync.playerName
-    ? `${sessionSync.playerName} (${sessionSync.bestScore})`
-    : `${sessionSync.bestScore}`;
-  document.getElementById("bestScoreSub").innerText = `BEST: ${nameTag}`;
-  document.getElementById("bestLevelSub").innerText = `BEST LVL: ${sessionSync.bestLevel}`;
-}
-
-async function fetchProfileRow(code) {
-  if (!isSupabaseConfigured() || !code) return null;
-  const url = `${SUPABASE_URL}/rest/v1/player_profiles?sync_code=eq.${encodeURIComponent(code)}&select=*`;
-  const res = await fetch(url, { headers: sbHeaders });
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  const rows = await res.json();
-  return rows && rows.length > 0 ? rows[0] : null;
-}
-
-async function registerPlayerAccount(rawCode, rawName) {
-  const code = cleanSyncCode(rawCode);
-  const name = cleanPlayerName(rawName);
-  if (!code) return { ok: false, message: "Please enter a Sync Code first." };
-  if (!name) return { ok: false, message: "First-time setup: please enter your Player Name to register." };
-
-  if (!isSupabaseConfigured()) {
-    sessionSync.loggedIn = true;
-    sessionSync.syncCode = code;
-    sessionSync.playerName = name;
-    sessionSync.bestScore = Math.max(sessionSync.bestScore, player.score);
-    sessionSync.bestLevel = Math.max(sessionSync.bestLevel, player.level);
-    updateSyncUI();
-    return { ok: true, message: `Registered local session for ${name} [${code}].` };
+  function isSupabaseConfigured() {
+    return Boolean(SUPABASE_KEY && SUPABASE_KEY.indexOf("PASTE_YOUR_PUBLISHABLE_KEY_HERE") === -1);
   }
 
-  try {
-    const existing = await fetchProfileRow(code);
-    if (existing) {
-      return {
-        ok: false,
-        message: `Sync Code "${code}" is already registered to "${existing.player_name}". Switch to Login instead!`
-      };
-    }
-
-    const res = await fetch(`${SUPABASE_URL}/rest/v1/player_profiles`, {
-      method: "POST",
-      headers: {
-        ...sbHeaders,
-        "Prefer": "return=representation"
-      },
-      body: JSON.stringify({
-        sync_code: code,
-        player_name: name,
-        best_score: player.score || 0,
-        best_level: player.level || 1,
-        updated_at: new Date().toISOString()
-      })
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-
-    sessionSync.loggedIn = true;
-    sessionSync.syncCode = code;
-    sessionSync.playerName = name;
-    sessionSync.bestScore = Math.max(player.score || 0, 0);
-    sessionSync.bestLevel = Math.max(player.level || 1, 1);
-    updateSyncUI();
-    return { ok: true, message: `Registered! Welcome, ${name} (${code}).` };
-  } catch (err) {
-    return { ok: false, message: `Register failed: ${err.message}` };
-  }
-}
-
-async function loginPlayerAccount(rawCode) {
-  const code = cleanSyncCode(rawCode);
-  if (!code) return { ok: false, message: "Enter your registered Sync Code to log in." };
-
-  if (!isSupabaseConfigured()) {
-    return { ok: false, message: "Supabase key not configured." };
+  function cleanSyncCode(raw) {
+    return String(raw || "")
+      .trim()
+      .toUpperCase()
+      .replace(/[^A-Z0-9_-]/g, "")
+      .slice(0, 24);
   }
 
-  try {
-    const row = await fetchProfileRow(code);
-    if (!row) {
-      return {
-        ok: false,
-        notFound: true,
-        message: `No account found for "${code}". Enter a Player Name and click Register to create one!`
-      };
-    }
-
-    sessionSync.loggedIn = true;
-    sessionSync.syncCode = row.sync_code;
-    sessionSync.playerName = row.player_name;
-    sessionSync.bestScore = Number(row.best_score) || 0;
-    sessionSync.bestLevel = Number(row.best_level) || 1;
-    updateSyncUI();
-    return {
-      ok: true,
-      message: `Logged in as ${sessionSync.playerName} (${sessionSync.syncCode}) · Best: ${sessionSync.bestScore} pts`
-    };
-  } catch (err) {
-    return { ok: false, message: `Login failed: ${err.message}` };
+  function cleanPlayerName(raw) {
+    return String(raw || "").trim().slice(0, 16);
   }
-}
 
-async function upsertProfileToSupabase(score, level) {
-  if (!sessionSync.loggedIn || !sessionSync.syncCode || !sessionSync.playerName) return false;
-  sessionSync.bestScore = Math.max(sessionSync.bestScore, Number(score) || 0);
-  sessionSync.bestLevel = Math.max(sessionSync.bestLevel, Number(level) || 1);
-  updateSyncUI();
-
-  if (!isSupabaseConfigured()) return false;
-  try {
-    const res = await fetch(`${SUPABASE_URL}/rest/v1/player_profiles?on_conflict=sync_code`, {
-      method: "POST",
-      headers: {
-        ...sbHeaders,
-        "Prefer": "resolution=merge-duplicates,return=minimal"
-      },
-      body: JSON.stringify({
-        sync_code: sessionSync.syncCode,
-        player_name: sessionSync.playerName,
-        best_score: sessionSync.bestScore,
-        best_level: sessionSync.bestLevel,
-        updated_at: new Date().toISOString()
-      })
-    });
-    return res.ok;
-  } catch (_) {
-    return false;
+  function updateSyncUI() {
+    const bestScoreEl = document.getElementById("bestScoreSub");
+    const bestLevelEl = document.getElementById("bestLevelSub");
+    const nameTag = sessionSync.loggedIn && sessionSync.playerName
+      ? sessionSync.playerName + " (" + sessionSync.bestScore + ")"
+      : String(sessionSync.bestScore);
+    if (bestScoreEl) bestScoreEl.innerText = "BEST: " + nameTag;
+    if (bestLevelEl) bestLevelEl.innerText = "BEST LVL: " + sessionSync.bestLevel;
   }
-}
 
-async function submitScoreToSupabase(score, level) {
-  const finalScore = Math.max(0, Number(score) || 0);
-  const finalLevel = Math.max(1, Number(level) || 1);
-  if (!sessionSync.loggedIn || !sessionSync.syncCode || !sessionSync.playerName) return false;
-
-  await upsertProfileToSupabase(finalScore, finalLevel);
-  if (!isSupabaseConfigured() || finalScore === 0) return false;
-
-  const deviceLabel = window.innerWidth <= 768 ? "Mobile" : "Desktop";
-  try {
-    const res = await fetch(`${SUPABASE_URL}/rest/v1/leaderboard`, {
-      method: "POST",
-      headers: { ...sbHeaders, "Prefer": "return=minimal" },
-      body: JSON.stringify({
-        player_name: sessionSync.playerName,
-        sync_code: sessionSync.syncCode,
-        score: finalScore,
-        level: finalLevel,
-        device: deviceLabel
-      })
-    });
-    return res.ok;
-  } catch (_) {
-    return false;
-  }
-}
-
-async function fetchLeaderboardFromSupabase(limit = 10) {
-  if (!isSupabaseConfigured()) return [];
-  try {
-    const url = `${SUPABASE_URL}/rest/v1/leaderboard?select=id,player_name,sync_code,score,level,device&order=score.desc,level.desc,created_at.desc&limit=${limit}`;
+  async function fetchProfileRow(code) {
+    if (!isSupabaseConfigured() || !code) return null;
+    const url = SUPABASE_URL + "/rest/v1/player_profiles?sync_code=eq." + encodeURIComponent(code) + "&select=*";
     const res = await fetch(url, { headers: sbHeaders });
-    if (!res.ok) return [];
-    return await res.json();
-  } catch (_) {
-    return [];
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const rows = await res.json();
+    return rows && rows.length > 0 ? rows[0] : null;
   }
-}
 
-/* =========================================================================
-   TETRIS GAME ENGINE (EARLY-2010S AERO + VERTICAL FLOATING 3D BOARD)
-   ========================================================================= */
-const canvas = document.getElementById('tetris');
-const context = canvas.getContext('2d');
-context.scale(24, 24);
+  async function registerPlayerAccount(rawCode, rawName) {
+    const code = cleanSyncCode(rawCode);
+    const name = cleanPlayerName(rawName);
+    if (!code) return { ok: false, message: "First-time setup: please enter a Sync Code." };
+    if (!name) return { ok: false, message: "First-time setup: please enter your Player Name to register." };
 
-const arena = createMatrix(10, 17);
+    if (!isSupabaseConfigured()) {
+      sessionSync.loggedIn = true;
+      sessionSync.syncCode = code;
+      sessionSync.playerName = name;
+      sessionSync.bestScore = Math.max(sessionSync.bestScore, player.score);
+      sessionSync.bestLevel = Math.max(sessionSync.bestLevel, player.level);
+      updateSyncUI();
+      return { ok: true, message: "Registered session for " + name + " [" + code + "]." };
+    }
 
-const player = {
-    pos: {x: 0, y: 0},
+    try {
+      const existing = await fetchProfileRow(code);
+      if (existing) {
+        return {
+          ok: false,
+          message: "Sync Code \"" + code + "\" is already registered to \"" + existing.player_name + "\". Switch to Login!"
+        };
+      }
+
+      const res = await fetch(SUPABASE_URL + "/rest/v1/player_profiles", {
+        method: "POST",
+        headers: Object.assign({}, sbHeaders, { "Prefer": "return=representation" }),
+        body: JSON.stringify({
+          sync_code: code,
+          player_name: name,
+          best_score: player.score || 0,
+          best_level: player.level || 1,
+          updated_at: new Date().toISOString()
+        })
+      });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+
+      sessionSync.loggedIn = true;
+      sessionSync.syncCode = code;
+      sessionSync.playerName = name;
+      sessionSync.bestScore = Math.max(player.score || 0, 0);
+      sessionSync.bestLevel = Math.max(player.level || 1, 1);
+      updateSyncUI();
+      return { ok: true, message: "Registered! Welcome, " + name + " (" + code + ")." };
+    } catch (err) {
+      return { ok: false, message: "Register failed: " + err.message };
+    }
+  }
+
+  async function loginPlayerAccount(rawCode) {
+    const code = cleanSyncCode(rawCode);
+    if (!code) return { ok: false, message: "Enter your registered Sync Code to log in." };
+    if (!isSupabaseConfigured()) return { ok: false, message: "Supabase key not configured." };
+
+    try {
+      const row = await fetchProfileRow(code);
+      if (!row) {
+        return {
+          ok: false,
+          message: "No account found for \"" + code + "\". Enter your Player Name and click Register!"
+        };
+      }
+
+      sessionSync.loggedIn = true;
+      sessionSync.syncCode = row.sync_code;
+      sessionSync.playerName = row.player_name;
+      sessionSync.bestScore = Number(row.best_score) || 0;
+      sessionSync.bestLevel = Number(row.best_level) || 1;
+      updateSyncUI();
+      return {
+        ok: true,
+        message: "Logged in as " + sessionSync.playerName + " (" + sessionSync.syncCode + ") · Best: " + sessionSync.bestScore + " pts"
+      };
+    } catch (err) {
+      return { ok: false, message: "Login failed: " + err.message };
+    }
+  }
+
+  async function upsertProfileToSupabase(score, level) {
+    if (!sessionSync.loggedIn || !sessionSync.syncCode || !sessionSync.playerName) return false;
+    sessionSync.bestScore = Math.max(sessionSync.bestScore, Number(score) || 0);
+    sessionSync.bestLevel = Math.max(sessionSync.bestLevel, Number(level) || 1);
+    updateSyncUI();
+
+    if (!isSupabaseConfigured()) return false;
+    try {
+      const res = await fetch(SUPABASE_URL + "/rest/v1/player_profiles?on_conflict=sync_code", {
+        method: "POST",
+        headers: Object.assign({}, sbHeaders, { "Prefer": "resolution=merge-duplicates,return=minimal" }),
+        body: JSON.stringify({
+          sync_code: sessionSync.syncCode,
+          player_name: sessionSync.playerName,
+          best_score: sessionSync.bestScore,
+          best_level: sessionSync.bestLevel,
+          updated_at: new Date().toISOString()
+        })
+      });
+      return res.ok;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  async function submitScoreToSupabase(score, level) {
+    const finalScore = Math.max(0, Number(score) || 0);
+    const finalLevel = Math.max(1, Number(level) || 1);
+    if (!sessionSync.loggedIn || !sessionSync.syncCode || !sessionSync.playerName) return false;
+
+    await upsertProfileToSupabase(finalScore, finalLevel);
+    if (!isSupabaseConfigured() || finalScore === 0) return false;
+
+    const deviceLabel = window.innerWidth <= 768 ? "Mobile" : "Desktop";
+    try {
+      const res = await fetch(SUPABASE_URL + "/rest/v1/leaderboard", {
+        method: "POST",
+        headers: Object.assign({}, sbHeaders, { "Prefer": "return=minimal" }),
+        body: JSON.stringify({
+          player_name: sessionSync.playerName,
+          sync_code: sessionSync.syncCode,
+          score: finalScore,
+          level: finalLevel,
+          device: deviceLabel
+        })
+      });
+      return res.ok;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  async function fetchLeaderboardFromSupabase(limit) {
+    const lim = limit || 10;
+    if (!isSupabaseConfigured()) return [];
+    try {
+      const url = SUPABASE_URL + "/rest/v1/leaderboard?select=id,player_name,sync_code,score,level,device&order=score.desc,level.desc,created_at.desc&limit=" + lim;
+      const res = await fetch(url, { headers: sbHeaders });
+      if (!res.ok) return [];
+      return await res.json();
+    } catch (_) {
+      return [];
+    }
+  }
+
+  /* =========================================================================
+     TETRIS GAME ENGINE
+     ========================================================================= */
+  const canvas = document.getElementById("tetris");
+  const context = canvas.getContext("2d");
+  context.scale(24, 24);
+
+  function createMatrix(w, h) {
+    const matrix = [];
+    let rows = h;
+    while (rows--) {
+      matrix.push(new Array(w).fill(0));
+    }
+    return matrix;
+  }
+
+  const arena = createMatrix(10, 17);
+
+  const player = {
+    pos: { x: 0, y: 0 },
     matrix: null,
     score: 0,
     level: 1,
     squashX: 1,
-    squashY: 1,
-};
+    squashY: 1
+  };
 
-let hoveredCell = { x: -1, y: -1 };
+  let hoveredCell = { x: -1, y: -1 };
 
-const pieceStyles = [
+  const pieceStyles = [
     null,
-    { top: '#5ad2ff', mid: '#1da1f2', bottom: '#0a5cb8', rim: 'rgba(235, 252, 255, 0.92)' },
-    { top: '#689bff', mid: '#2b66e6', bottom: '#14389c', rim: 'rgba(230, 242, 255, 0.92)' },
-    { top: '#ffb84d', mid: '#f58216', bottom: '#b84c00', rim: 'rgba(255, 248, 225, 0.92)' },
-    { top: '#c48cff', mid: '#8b4ce6', bottom: '#4d2099', rim: 'rgba(246, 236, 255, 0.92)' },
-    { top: '#85e063', mid: '#44b82c', bottom: '#1f7a12', rim: 'rgba(235, 255, 225, 0.92)' },
-    { top: '#ffe45e', mid: '#f2b718', bottom: '#b87600', rim: 'rgba(255, 254, 225, 0.95)' },
-    { top: '#ff7870', mid: '#e03838', bottom: '#9c1616', rim: 'rgba(255, 235, 232, 0.92)' },
-];
+    { top: "#5ad2ff", mid: "#1da1f2", bottom: "#0a5cb8", rim: "rgba(235, 252, 255, 0.92)" },
+    { top: "#689bff", mid: "#2b66e6", bottom: "#14389c", rim: "rgba(230, 242, 255, 0.92)" },
+    { top: "#ffb84d", mid: "#f58216", bottom: "#b84c00", rim: "rgba(255, 248, 225, 0.92)" },
+    { top: "#c48cff", mid: "#8b4ce6", bottom: "#4d2099", rim: "rgba(246, 236, 255, 0.92)" },
+    { top: "#85e063", mid: "#44b82c", bottom: "#1f7a12", rim: "rgba(235, 255, 225, 0.92)" },
+    { top: "#ffe45e", mid: "#f2b718", bottom: "#b87600", rim: "rgba(255, 254, 225, 0.95)" },
+    { top: "#ff7870", mid: "#e03838", bottom: "#9c1616", rim: "rgba(255, 235, 232, 0.92)" }
+  ];
 
-function triggerBlockSquash(sx, sy) {
+  function triggerBlockSquash(sx, sy) {
     player.squashX = sx;
     player.squashY = sy;
-}
+  }
 
-function createMatrix(w, h) {
-    const matrix = [];
-    while (h--) {
-        matrix.push(new Array(w).fill(0));
-    }
-    return matrix;
-}
+  function createPiece(type) {
+    if (type === "T") return [[0, 6, 0], [6, 6, 6], [0, 0, 0]];
+    if (type === "O") return [[4, 4], [4, 4]];
+    if (type === "L") return [[0, 0, 3], [3, 3, 3], [0, 0, 0]];
+    if (type === "J") return [[2, 0, 0], [2, 2, 2], [0, 0, 0]];
+    if (type === "I") return [[0, 1, 0, 0], [0, 1, 0, 0], [0, 1, 0, 0], [0, 1, 0, 0]];
+    if (type === "S") return [[0, 5, 5], [5, 5, 0], [0, 0, 0]];
+    return [[7, 7, 0], [0, 7, 7], [0, 0, 0]];
+  }
 
-function createPiece(type) {
-    if (type === 'T') return [[0, 6, 0], [6, 6, 6], [0, 0, 0]];
-    if (type === 'O') return [[4, 4], [4, 4]];
-    if (type === 'L') return [[0, 0, 3], [3, 3, 3], [0, 0, 0]];
-    if (type === 'J') return [[2, 0, 0], [2, 2, 2], [0, 0, 0]];
-    if (type === 'I') return [[0, 1, 0, 0], [0, 1, 0, 0], [0, 1, 0, 0], [0, 1, 0, 0]];
-    if (type === 'S') return [[0, 5, 5], [5, 5, 0], [0, 0, 0]];
-    if (type === 'Z') return [[7, 7, 0], [0, 7, 7], [0, 0, 0]];
-}
-
-let pieceBag = [];
-function shuffle(array) {
+  let pieceBag = [];
+  function shuffle(array) {
     for (let i = array.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [array[i], array[j]] = [array[j], array[i]];
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = array[i];
+      array[i] = array[j];
+      array[j] = tmp;
     }
     return array;
-}
+  }
 
-function nextPieceType() {
+  function nextPieceType() {
     if (pieceBag.length === 0) {
-        pieceBag = shuffle(['T', 'O', 'L', 'J', 'I', 'S', 'Z']);
+      pieceBag = shuffle(["T", "O", "L", "J", "I", "S", "Z"]);
     }
     return pieceBag.pop();
-}
+  }
 
-function drawSingleAeroBlock(px, py, value, isActivePlayer = false) {
+  function drawSingleAeroBlock(px, py, value, isActivePlayer) {
     const style = pieceStyles[value];
-    const isHovered = (Math.floor(px) === hoveredCell.x && Math.floor(py) === hoveredCell.y);
+    if (!style) return;
+    const isHovered = Math.floor(px) === hoveredCell.x && Math.floor(py) === hoveredCell.y;
 
     context.save();
     let drawX = px;
@@ -1113,12 +1111,10 @@ function drawSingleAeroBlock(px, py, value, isActivePlayer = false) {
     const size = 1;
 
     if (isActivePlayer && (player.squashX !== 1 || player.squashY !== 1)) {
-        const cx = px + 0.5;
-        const cy = py + 0.5;
-        context.translate(cx, cy);
-        context.scale(player.squashX, player.squashY);
-        drawX = -0.5;
-        drawY = -0.5;
+      context.translate(px + 0.5, py + 0.5);
+      context.scale(player.squashX, player.squashY);
+      drawX = -0.5;
+      drawY = -0.5;
     }
 
     const grad = context.createLinearGradient(drawX, drawY, drawX, drawY + size);
@@ -1129,178 +1125,272 @@ function drawSingleAeroBlock(px, py, value, isActivePlayer = false) {
     context.fillRect(drawX + 0.03, drawY + 0.03, size - 0.06, size - 0.06);
 
     const gloss = context.createLinearGradient(drawX, drawY, drawX, drawY + 0.48);
-    gloss.addColorStop(0, 'rgba(255, 255, 255, 0.58)');
-    gloss.addColorStop(1, 'rgba(255, 255, 255, 0.08)');
+    gloss.addColorStop(0, "rgba(255, 255, 255, 0.58)");
+    gloss.addColorStop(1, "rgba(255, 255, 255, 0.08)");
     context.fillStyle = gloss;
     context.fillRect(drawX + 0.08, drawY + 0.07, size - 0.16, 0.36);
 
-    context.fillStyle = 'rgba(255, 255, 255, 0.16)';
+    context.fillStyle = "rgba(255, 255, 255, 0.16)";
     context.fillRect(drawX + 0.12, drawY + 0.78, size - 0.24, 0.11);
 
     if (isHovered) {
-        context.fillStyle = 'rgba(255, 255, 255, 0.24)';
-        context.fillRect(drawX + 0.03, drawY + 0.03, size - 0.06, size - 0.06);
+      context.fillStyle = "rgba(255, 255, 255, 0.24)";
+      context.fillRect(drawX + 0.03, drawY + 0.03, size - 0.06, size - 0.06);
     }
 
     context.lineWidth = 0.05;
-    context.strokeStyle = isHovered ? '#ffffff' : style.rim;
+    context.strokeStyle = isHovered ? "#ffffff" : style.rim;
     context.strokeRect(drawX + 0.045, drawY + 0.045, size - 0.09, size - 0.09);
 
     context.restore();
-}
+  }
 
-function drawMatrix(matrix, offset, isActivePlayer = false) {
+  function drawMatrix(matrix, offset, isActivePlayer) {
     if (!matrix) return;
-    matrix.forEach((row, y) => {
-        row.forEach((value, x) => {
-            if (value !== 0) {
-                drawSingleAeroBlock(x + offset.x, y + offset.y, value, isActivePlayer);
-            }
-        });
-    });
-}
+    for (let y = 0; y < matrix.length; y++) {
+      for (let x = 0; x < matrix[y].length; x++) {
+        const value = matrix[y][x];
+        if (value !== 0) {
+          drawSingleAeroBlock(x + offset.x, y + offset.y, value, isActivePlayer);
+        }
+      }
+    }
+  }
 
-function drawBoard() {
+  function drawBoard() {
     const bgGrad = context.createLinearGradient(0, 0, 0, 17);
-    bgGrad.addColorStop(0, '#051326');
-    bgGrad.addColorStop(0.5, '#081d38');
-    bgGrad.addColorStop(1, '#041021');
+    bgGrad.addColorStop(0, "#051326");
+    bgGrad.addColorStop(0.5, "#081d38");
+    bgGrad.addColorStop(1, "#041021");
     context.fillStyle = bgGrad;
     context.fillRect(0, 0, 10, 17);
 
     context.lineWidth = 0.025;
-    context.strokeStyle = 'rgba(120, 195, 255, 0.09)';
+    context.strokeStyle = "rgba(120, 195, 255, 0.09)";
     for (let x = 1; x < 10; x++) {
-        context.beginPath();
-        context.moveTo(x, 0);
-        context.lineTo(x, 17);
-        context.stroke();
+      context.beginPath();
+      context.moveTo(x, 0);
+      context.lineTo(x, 17);
+      context.stroke();
     }
     for (let y = 1; y < 17; y++) {
-        context.beginPath();
-        context.moveTo(0, y);
-        context.lineTo(10, y);
-        context.stroke();
+      context.beginPath();
+      context.moveTo(0, y);
+      context.lineTo(10, y);
+      context.stroke();
     }
 
     if (hoveredCell.x >= 0 && hoveredCell.x < 10 && hoveredCell.y >= 0 && hoveredCell.y < 17) {
-        context.fillStyle = 'rgba(130, 210, 255, 0.08)';
-        context.fillRect(hoveredCell.x, hoveredCell.y, 1, 1);
+      context.fillStyle = "rgba(130, 210, 255, 0.08)";
+      context.fillRect(hoveredCell.x, hoveredCell.y, 1, 1);
     }
 
     const sheen = context.createLinearGradient(0, 0, 0, 2.2);
-    sheen.addColorStop(0, 'rgba(155, 220, 255, 0.12)');
-    sheen.addColorStop(1, 'rgba(155, 220, 255, 0)');
+    sheen.addColorStop(0, "rgba(155, 220, 255, 0.12)");
+    sheen.addColorStop(1, "rgba(155, 220, 255, 0)");
     context.fillStyle = sheen;
     context.fillRect(0, 0, 10, 2.2);
-}
+  }
 
-function draw() {
+  function draw() {
     player.squashX += (1 - player.squashX) * 0.28;
     player.squashY += (1 - player.squashY) * 0.28;
     if (Math.abs(1 - player.squashX) < 0.01) player.squashX = 1;
     if (Math.abs(1 - player.squashY) < 0.01) player.squashY = 1;
 
     drawBoard();
-    drawMatrix(arena, {x: 0, y: 0}, false);
+    drawMatrix(arena, { x: 0, y: 0 }, false);
     drawMatrix(player.matrix, player.pos, true);
-}
+  }
 
-function merge(arena, player) {
-    player.matrix.forEach((row, y) => {
-        row.forEach((value, x) => {
-            if (value !== 0) {
-                arena[y + player.pos.y][x + player.pos.x] = value;
-            }
-        });
-    });
-}
-
-function rotate(matrix, dir) {
-    for (let y = 0; y < matrix.length; ++y) {
-        for (let x = 0; x < y; ++x) {
-            [matrix[x][y], matrix[y][x]] = [matrix[y][x], matrix[x][y]];
+  function merge(board, p) {
+    for (let y = 0; y < p.matrix.length; y++) {
+      for (let x = 0; x < p.matrix[y].length; x++) {
+        if (p.matrix[y][x] !== 0) {
+          board[y + p.pos.y][x + p.pos.x] = p.matrix[y][x];
         }
+      }
     }
-    if (dir > 0) matrix.forEach(row => row.reverse());
-    else matrix.reverse();
-}
+  }
 
-function playerDrop() {
-    player.pos.y++;
-    if (collide(arena, player)) {
-        player.pos.y--;
-        merge(arena, player);
-        playerReset();
-        arenaSweep();
-        updateScore();
+  function rotate(matrix, dir) {
+    for (let y = 0; y < matrix.length; y++) {
+      for (let x = 0; x < y; x++) {
+        const tmp = matrix[x][y];
+        matrix[x][y] = matrix[y][x];
+        matrix[y][x] = tmp;
+      }
     }
-    dropCounter = 0;
-}
-
-function playerMove(dir) {
-    player.pos.x += dir;
-    if (collide(arena, player)) {
-        player.pos.x -= dir;
+    if (dir > 0) {
+      for (let i = 0; i < matrix.length; i++) matrix[i].reverse();
     } else {
-        triggerBlockSquash(1.12, 0.9);
+      matrix.reverse();
     }
-}
+  }
 
-function playerReset() {
+  function collide(board, p) {
+    const m = p.matrix;
+    const o = p.pos;
+    for (let y = 0; y < m.length; y++) {
+      for (let x = 0; x < m[y].length; x++) {
+        if (m[y][x] !== 0 && (!board[y + o.y] || board[y + o.y][x + o.x] !== 0)) {
+          return true;
+        }
+      }
+    }
+    return false;
+  }
+
+  function triggerScoreAnim(boxId, valueId, labelText) {
+    const box = document.getElementById(boxId);
+    const valEl = document.getElementById(valueId);
+    if (!box || !valEl) return;
+
+    box.classList.remove("score-pop");
+    valEl.classList.remove("num-pop");
+    void box.offsetWidth;
+    box.classList.add("score-pop");
+    valEl.classList.add("num-pop");
+
+    if (labelText) {
+      const badge = document.createElement("div");
+      badge.className = "floating-points";
+      badge.innerText = labelText;
+      box.appendChild(badge);
+      setTimeout(function () {
+        if (badge.parentNode) badge.parentNode.removeChild(badge);
+      }, 940);
+    }
+  }
+
+  function arenaSweep() {
+    let rowCount = 1;
+    let pointsGained = 0;
+    const prevLevel = player.level;
+
+    for (let y = arena.length - 1; y > 0; y--) {
+      let full = true;
+      for (let x = 0; x < arena[y].length; x++) {
+        if (arena[y][x] === 0) {
+          full = false;
+          break;
+        }
+      }
+      if (!full) continue;
+
+      const row = arena.splice(y, 1)[0].fill(0);
+      arena.unshift(row);
+      y++;
+
+      const pts = rowCount * 100 * player.level;
+      player.score += pts;
+      pointsGained += pts;
+      rowCount *= 2;
+      player.level = Math.floor(player.score / 500) + 1;
+    }
+
+    if (pointsGained > 0) {
+      triggerScoreAnim("scoreBox", "score", "+" + pointsGained);
+      if (player.level > prevLevel) {
+        setTimeout(function () {
+          triggerScoreAnim("levelBox", "level", "LEVEL UP!");
+        }, 140);
+      }
+      if (sessionSync.loggedIn && (player.score > sessionSync.bestScore || player.level > sessionSync.bestLevel)) {
+        upsertProfileToSupabase(player.score, player.level);
+      }
+    }
+  }
+
+  let dropCounter = 0;
+  let dropInterval = 900;
+  let lastTime = 0;
+  let isRunning = false;
+  const startBtn = document.getElementById("startBtn");
+  const syncBoardBtn = document.getElementById("syncBoardBtn");
+  const helpBtn = document.getElementById("helpBtn");
+
+  function updateScore() {
+    document.getElementById("score").innerText = String(player.score);
+    document.getElementById("level").innerText = String(player.level);
+    dropInterval = Math.max(180, 900 - (player.level - 1) * 60);
+  }
+
+  function showPopup(title, msg, btnText, extraHtml) {
+    document.getElementById("dialogTitle").innerText = title;
+    document.getElementById("popupMessage").innerText = msg;
+    document.getElementById("extraModalArea").innerHTML = extraHtml || "";
+    document.getElementById("popupBtn").innerText = btnText || "Continue";
+    document.getElementById("popupModal").classList.add("active");
+  }
+
+  function hidePopup() {
+    document.getElementById("extraModalArea").innerHTML = "";
+    document.getElementById("popupModal").classList.remove("active");
+  }
+
+  function playerReset() {
     player.matrix = createPiece(nextPieceType());
     player.pos.y = 0;
-    player.pos.x = (arena[0].length / 2 | 0) - (player.matrix[0].length / 2 | 0);
+    player.pos.x = ((arena[0].length / 2) | 0) - ((player.matrix[0].length / 2) | 0);
     player.squashX = 1.08;
     player.squashY = 0.92;
     if (collide(arena, player)) {
-        isRunning = false;
-        startBtn.innerText = "😊 START";
-        const finalScore = player.score;
-        const finalLevel = player.level;
-        submitScoreToSupabase(finalScore, finalLevel);
-        showPopup(
-            "🌟 Game Over",
-            sessionSync.loggedIn
-              ? `Score: ${finalScore} | Level: ${finalLevel}\nRecorded for ${sessionSync.playerName} (${sessionSync.syncCode}). Play again?`
-              : `Score: ${finalScore} | Level: ${finalLevel}\nLog in or register in SYNC / TOP 10 to save scores. Play again?`,
-            "Play Again"
-        );
+      isRunning = false;
+      startBtn.innerText = "😊 START";
+      const finalScore = player.score;
+      const finalLevel = player.level;
+      submitScoreToSupabase(finalScore, finalLevel);
+      showPopup(
+        "🌟 Game Over",
+        sessionSync.loggedIn
+          ? "Score: " + finalScore + " | Level: " + finalLevel + "\nRecorded for " + sessionSync.playerName + " (" + sessionSync.syncCode + "). Play again?"
+          : "Score: " + finalScore + " | Level: " + finalLevel + "\nLog in or register in SYNC / TOP 10 to save scores. Play again?",
+        "Play Again"
+      );
     }
-}
+  }
 
-function showPopup(title, msg, btnText = "Continue", extraHtml = "") {
-    document.getElementById('dialogTitle').innerText = title;
-    document.getElementById('popupMessage').innerText = msg;
-    document.getElementById('extraModalArea').innerHTML = extraHtml;
-    document.getElementById('popupBtn').innerText = btnText;
-    document.getElementById('popupModal').classList.add('active');
-}
+  function playerDrop() {
+    player.pos.y++;
+    if (collide(arena, player)) {
+      player.pos.y--;
+      merge(arena, player);
+      playerReset();
+      arenaSweep();
+      updateScore();
+    }
+    dropCounter = 0;
+  }
 
-function hidePopup() {
-    document.getElementById('extraModalArea').innerHTML = "";
-    document.getElementById('popupModal').classList.remove('active');
-}
+  function playerMove(dir) {
+    player.pos.x += dir;
+    if (collide(arena, player)) {
+      player.pos.x -= dir;
+    } else {
+      triggerBlockSquash(1.12, 0.9);
+    }
+  }
 
-function playerRotate(dir) {
+  function playerRotate(dir) {
     const pos = player.pos.x;
     let offset = 1;
     rotate(player.matrix, dir);
     while (collide(arena, player)) {
-        player.pos.x += offset;
-        offset = -(offset + (offset > 0 ? 1 : -1));
-        if (offset > player.matrix[0].length) {
-            rotate(player.matrix, -dir);
-            player.pos.x = pos;
-            return;
-        }
+      player.pos.x += offset;
+      offset = -(offset + (offset > 0 ? 1 : -1));
+      if (offset > player.matrix[0].length) {
+        rotate(player.matrix, -dir);
+        player.pos.x = pos;
+        return;
+      }
     }
     triggerBlockSquash(0.9, 1.14);
-}
+  }
 
-function hardDrop() {
+  function hardDrop() {
     while (!collide(arena, player)) {
-        player.pos.y++;
+      player.pos.y++;
     }
     player.pos.y--;
     triggerBlockSquash(0.84, 1.18);
@@ -1309,109 +1399,35 @@ function hardDrop() {
     arenaSweep();
     updateScore();
     dropCounter = 0;
-}
+  }
 
-function collide(arena, player) {
-    const m = player.matrix;
-    const o = player.pos;
-    for (let y = 0; y < m.length; ++y) {
-        for (let x = 0; x < m[y].length; ++x) {
-            if (m[y][x] !== 0 && (arena[y + o.y] && arena[y + o.y][x + o.x]) !== 0) {
-                return true;
-            }
-        }
-    }
-    return false;
-}
-
-function triggerScoreAnim(boxId, valueId, labelText) {
-    const box = document.getElementById(boxId);
-    const valEl = document.getElementById(valueId);
-    if (!box || !valEl) return;
-
-    box.classList.remove('score-pop');
-    valEl.classList.remove('num-pop');
-    void box.offsetWidth;
-    box.classList.add('score-pop');
-    valEl.classList.add('num-pop');
-
-    if (labelText) {
-        const badge = document.createElement('div');
-        badge.className = 'floating-points';
-        badge.innerText = labelText;
-        box.appendChild(badge);
-        setTimeout(() => badge.remove(), 940);
-    }
-}
-
-function arenaSweep() {
-    let rowCount = 1;
-    let pointsGained = 0;
-    const prevLevel = player.level;
-
-    outer: for (let y = arena.length - 1; y > 0; --y) {
-        for (let x = 0; x < arena[y].length; x++) {
-            if (arena[y][x] === 0) continue outer;
-        }
-        const row = arena.splice(y, 1)[0].fill(0);
-        arena.unshift(row);
-        ++y;
-
-        const pts = rowCount * 100 * player.level;
-        player.score += pts;
-        pointsGained += pts;
-        rowCount *= 2;
-        player.level = Math.floor(player.score / 500) + 1;
-    }
-
-    if (pointsGained > 0) {
-        triggerScoreAnim('scoreBox', 'score', `+${pointsGained}`);
-        if (player.level > prevLevel) {
-            setTimeout(() => triggerScoreAnim('levelBox', 'level', `LEVEL UP!`), 140);
-        }
-        if (sessionSync.loggedIn && (player.score > sessionSync.bestScore || player.level > sessionSync.bestLevel)) {
-            upsertProfileToSupabase(player.score, player.level);
-        }
-    }
-}
-
-let dropCounter = 0;
-let dropInterval = 900;
-let lastTime = 0;
-let isRunning = false;
-
-function update(time = 0) {
+  function update(time) {
     if (!isRunning) return;
-    const deltaTime = time - lastTime;
-    lastTime = time;
+    const now = typeof time === "number" ? time : performance.now();
+    const deltaTime = lastTime ? (now - lastTime) : 16;
+    lastTime = now;
     dropCounter += deltaTime;
     if (dropCounter > dropInterval) {
-        playerDrop();
+      playerDrop();
     }
     draw();
     requestAnimationFrame(update);
-}
+  }
 
-function updateScore() {
-    document.getElementById('score').innerText = player.score;
-    document.getElementById('level').innerText = player.level;
-    dropInterval = Math.max(180, 900 - (player.level - 1) * 60);
-}
-
-canvas.addEventListener('mousemove', (e) => {
+  canvas.addEventListener("mousemove", function (e) {
     const rect = canvas.getBoundingClientRect();
     const gx = Math.floor(((e.clientX - rect.left) / rect.width) * 10);
     const gy = Math.floor(((e.clientY - rect.top) / rect.height) * 17);
     hoveredCell = { x: gx, y: gy };
     if (!isRunning) draw();
-});
+  });
 
-canvas.addEventListener('mouseleave', () => {
+  canvas.addEventListener("mouseleave", function () {
     hoveredCell = { x: -1, y: -1 };
     if (!isRunning) draw();
-});
+  });
 
-canvas.addEventListener('click', (e) => {
+  canvas.addEventListener("click", function (e) {
     canvas.focus();
     if (!isRunning) return;
     const rect = canvas.getBoundingClientRect();
@@ -1420,187 +1436,183 @@ canvas.addEventListener('click', (e) => {
     else if (relX > 0.65) playerMove(1);
     else playerRotate(1);
     draw();
-});
+  });
 
-const mainWindow = document.getElementById('mainWindow');
-const minBtn = document.getElementById('minBtn');
-const maxBtn = document.getElementById('maxBtn');
-const closeBtn = document.getElementById('closeBtn');
+  const mainWindow = document.getElementById("mainWindow");
+  const minBtn = document.getElementById("minBtn");
+  const maxBtn = document.getElementById("maxBtn");
+  const closeBtn = document.getElementById("closeBtn");
 
-function triggerAnim(className, duration = 260) {
-    mainWindow.classList.remove('expanding', 'minimizing');
+  function triggerAnim(className, duration) {
+    mainWindow.classList.remove("expanding", "minimizing");
     void mainWindow.offsetWidth;
     mainWindow.classList.add(className);
-    setTimeout(() => mainWindow.classList.remove(className), duration);
-}
+    setTimeout(function () {
+      mainWindow.classList.remove(className);
+    }, duration || 260);
+  }
 
-minBtn.addEventListener('click', (e) => {
+  minBtn.addEventListener("click", function (e) {
     e.stopPropagation();
-    if (mainWindow.classList.contains('minimized')) {
-        mainWindow.classList.remove('minimized');
-        triggerAnim('expanding', 260);
-        return;
+    if (mainWindow.classList.contains("minimized")) {
+      mainWindow.classList.remove("minimized");
+      triggerAnim("expanding", 260);
+      return;
     }
     if (isRunning) {
-        isRunning = false;
-        startBtn.innerText = "😊 START";
+      isRunning = false;
+      startBtn.innerText = "😊 START";
     }
-    triggerAnim('minimizing', 240);
-    setTimeout(() => {
-        mainWindow.classList.add('minimized');
-        mainWindow.classList.remove('minimizing');
+    triggerAnim("minimizing", 240);
+    setTimeout(function () {
+      mainWindow.classList.add("minimized");
+      mainWindow.classList.remove("minimizing");
     }, 235);
-});
+  });
 
-maxBtn.addEventListener('click', (e) => {
+  maxBtn.addEventListener("click", function (e) {
     e.stopPropagation();
-    if (mainWindow.classList.contains('minimized')) {
-        mainWindow.classList.remove('minimized');
+    if (mainWindow.classList.contains("minimized")) {
+      mainWindow.classList.remove("minimized");
     }
-    const isNowMax = mainWindow.classList.toggle('maximized');
+    const isNowMax = mainWindow.classList.toggle("maximized");
     maxBtn.innerText = isNowMax ? "❐" : "🗖";
-    triggerAnim('expanding', 260);
-});
+    triggerAnim("expanding", 260);
+  });
 
-closeBtn.addEventListener('click', (e) => {
+  closeBtn.addEventListener("click", function (e) {
     e.stopPropagation();
     isRunning = false;
     startBtn.innerText = "😊 START";
-    mainWindow.classList.remove('minimized');
+    mainWindow.classList.remove("minimized");
     showPopup(
-        "🪟 Exit Tetris?",
-        "Closing Tetris will reset your current score and board. Start a fresh session?",
-        "Reset Board"
+      "🪟 Exit Tetris?",
+      "Closing Tetris will reset your current score and board. Start a fresh session?",
+      "Reset Board"
     );
-});
+  });
 
-window.addEventListener('click', () => {
-    window.focus();
-    canvas.focus();
-});
-
-document.addEventListener('keydown', event => {
-    const gameKeys = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', ' ', 'a', 'd', 'w', 's', 'A', 'D', 'W', 'S'];
-    if (gameKeys.includes(event.key)) {
-        event.preventDefault();
+  document.addEventListener("keydown", function (event) {
+    const gameKeys = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", " ", "a", "d", "w", "s", "A", "D", "W", "S"];
+    if (gameKeys.indexOf(event.key) !== -1) {
+      event.preventDefault();
     }
     if (!isRunning) return;
-    if (event.key === 'ArrowLeft' || event.key === 'a' || event.key === 'A') playerMove(-1);
-    else if (event.key === 'ArrowRight' || event.key === 'd' || event.key === 'D') playerMove(1);
-    else if (event.key === 'ArrowDown' || event.key === 's' || event.key === 'S') playerDrop();
-    else if (event.key === 'ArrowUp' || event.key === 'w' || event.key === 'W') playerRotate(1);
-    else if (event.key === ' ') hardDrop();
-});
+    if (event.key === "ArrowLeft" || event.key === "a" || event.key === "A") playerMove(-1);
+    else if (event.key === "ArrowRight" || event.key === "d" || event.key === "D") playerMove(1);
+    else if (event.key === "ArrowDown" || event.key === "s" || event.key === "S") playerDrop();
+    else if (event.key === "ArrowUp" || event.key === "w" || event.key === "W") playerRotate(1);
+    else if (event.key === " ") hardDrop();
+  });
 
-function bindPlayfulOrb(id, actionFn) {
+  function bindPlayfulOrb(id, actionFn) {
     const el = document.getElementById(id);
     if (!el) return;
-    const trigger = (e) => {
-        e.preventDefault();
-        el.classList.remove('orb-bounce');
-        void el.offsetWidth;
-        el.classList.add('orb-bounce');
-        setTimeout(() => el.classList.remove('orb-bounce'), 310);
-        if (isRunning) actionFn();
-    };
-    el.addEventListener('click', trigger);
-}
+    el.addEventListener("click", function (e) {
+      e.preventDefault();
+      el.classList.remove("orb-bounce");
+      void el.offsetWidth;
+      el.classList.add("orb-bounce");
+      setTimeout(function () {
+        el.classList.remove("orb-bounce");
+      }, 270);
+      if (isRunning) actionFn();
+    });
+  }
 
-bindPlayfulOrb('btnLeft', () => playerMove(-1));
-bindPlayfulOrb('btnRight', () => playerMove(1));
-bindPlayfulOrb('btnRotate', () => playerRotate(1));
-bindPlayfulOrb('btnDown', () => playerDrop());
-bindPlayfulOrb('btnDrop', () => hardDrop());
+  bindPlayfulOrb("btnLeft", function () { playerMove(-1); });
+  bindPlayfulOrb("btnRight", function () { playerMove(1); });
+  bindPlayfulOrb("btnRotate", function () { playerRotate(1); });
+  bindPlayfulOrb("btnDown", function () { playerDrop(); });
+  bindPlayfulOrb("btnDrop", function () { hardDrop(); });
 
-const startBtn = document.getElementById('startBtn');
-const syncBoardBtn = document.getElementById('syncBoardBtn');
-const helpBtn = document.getElementById('helpBtn');
-
-startBtn.addEventListener('click', () => {
+  startBtn.addEventListener("click", function () {
     canvas.focus();
     if (!isRunning) {
-        showPopup(
-            "🎮 Game Controls", 
-            "• Move: Arrow Keys / A & D\n• Rotate: Up Arrow / W\n• Soft Drop: Down Arrow / S\n• Hard Drop: Spacebar\n\nHave fun stacking!", 
-            "Start Game"
-        );
+      showPopup(
+        "🎮 Game Controls",
+        "• Move: Arrow Keys / A & D\n• Rotate: Up Arrow / W\n• Soft Drop: Down Arrow / S\n• Hard Drop: Spacebar\n\nHave fun stacking!",
+        "Start Game"
+      );
     } else {
-        isRunning = false;
-        startBtn.innerText = "😊 START";
-        showPopup("⏸️ Game Paused", "The game is currently paused. Take a breather!", "Resume");
+      isRunning = false;
+      startBtn.innerText = "😊 START";
+      showPopup("⏸️ Game Paused", "The game is currently paused. Take a breather!", "Resume");
     }
-});
+  });
 
-function openAccountAndLeaderboardModal(defaultMode = null) {
+  function openAccountAndLeaderboardModal() {
     isRunning = false;
     startBtn.innerText = "😊 START";
 
-    let mode = defaultMode || (sessionSync.loggedIn ? "login" : "register");
-
+    let mode = sessionSync.loggedIn ? "login" : "register";
     const leadPrompt = sessionSync.loggedIn
-      ? `Signed in as ${sessionSync.playerName} (${sessionSync.syncCode}).`
-      : "First time here? Enter your Player Name & Sync Code to Register, or switch to Login with an existing Sync Code:";
+      ? "Signed in as " + sessionSync.playerName + " (" + sessionSync.syncCode + ")."
+      : "First time here? Enter your Player Name & Sync Code to Register, or switch to Login:";
 
-    const extraHtml = `
-      <div class="auth-tabs">
-        <button type="button" class="vista-btn auth-tab-btn ${mode === "register" ? "active-tab" : ""}" id="tabRegisterBtn">✨ Register</button>
-        <button type="button" class="vista-btn auth-tab-btn ${mode === "login" ? "active-tab" : ""}" id="tabLoginBtn">🔑 Login</button>
-      </div>
-      <div class="auth-field-group">
-        <div id="registerNameRow" class="auth-row" style="${mode === "register" ? "" : "display:none;"}">
-          <input id="playerNameInput" class="aero-input" type="text" value="${sessionSync.playerName}" placeholder="Player Name (required to register)">
-        </div>
-        <div class="auth-row">
-          <input id="syncCodeInput" class="aero-input" type="text" value="${sessionSync.syncCode}" placeholder="Sync Code (e.g. AERO-01)">
-          <button type="button" class="vista-btn sync-action-btn" id="authSubmitBtn">${mode === "register" ? "Register" : "Login"}</button>
-        </div>
-      </div>
-      <div id="syncStatusText" style="font-size:9.5px;margin-top:6px;color:#16487d;">
-        ${mode === "register" ? "New player: enter your Player Name and Sync Code to register." : "Returning player: enter your Sync Code to log in."}
-      </div>
-      <div class="leaderboard-box" id="lbListBox">Loading Top 10...</div>
-    `;
+    const extraHtml =
+      '<div class="auth-tabs">' +
+        '<button type="button" class="vista-btn auth-tab-btn" id="tabRegisterBtn">✨ Register</button>' +
+        '<button type="button" class="vista-btn auth-tab-btn" id="tabLoginBtn">🔑 Login</button>' +
+      '</div>' +
+      '<div class="auth-field-group">' +
+        '<div id="registerNameRow" class="auth-row">' +
+          '<input id="playerNameInput" class="aero-input" type="text" value="' + sessionSync.playerName + '" placeholder="Player Name (required to register)">' +
+        '</div>' +
+        '<div class="auth-row">' +
+          '<input id="syncCodeInput" class="aero-input" type="text" value="' + sessionSync.syncCode + '" placeholder="Sync Code (e.g. AERO-01)">' +
+          '<button type="button" class="vista-btn sync-action-btn" id="authSubmitBtn">Register</button>' +
+        '</div>' +
+      '</div>' +
+      '<div id="syncStatusText" style="font-size:9.5px;margin-top:6px;color:#16487d;"></div>' +
+      '<div class="leaderboard-box" id="lbListBox">Loading Top 10...</div>';
 
     showPopup("🌐 Player Login / Register & Top 10", leadPrompt, "Close", extraHtml);
 
-    const applyMode = (nextMode) => {
+    const regBtn = document.getElementById("tabRegisterBtn");
+    const logBtn = document.getElementById("tabLoginBtn");
+    const nameRow = document.getElementById("registerNameRow");
+    const submitBtn = document.getElementById("authSubmitBtn");
+    const statusEl = document.getElementById("syncStatusText");
+
+    function applyMode(nextMode) {
       mode = nextMode;
-      const regBtn = document.getElementById("tabRegisterBtn");
-      const logBtn = document.getElementById("tabLoginBtn");
-      const nameRow = document.getElementById("registerNameRow");
-      const submitBtn = document.getElementById("authSubmitBtn");
-      const statusEl = document.getElementById("syncStatusText");
-      if (!regBtn || !logBtn || !nameRow || !submitBtn || !statusEl) return;
+      if (mode === "register") {
+        regBtn.classList.add("active-tab");
+        logBtn.classList.remove("active-tab");
+        nameRow.style.display = "flex";
+        submitBtn.innerText = "Register";
+        statusEl.innerText = "First-time setup: enter your Player Name and Sync Code to register.";
+      } else {
+        logBtn.classList.add("active-tab");
+        regBtn.classList.remove("active-tab");
+        nameRow.style.display = "none";
+        submitBtn.innerText = "Login";
+        statusEl.innerText = "Returning player: enter your registered Sync Code to log in.";
+      }
+    }
 
-      regBtn.classList.toggle("active-tab", mode === "register");
-      logBtn.classList.toggle("active-tab", mode === "login");
-      nameRow.style.display = mode === "register" ? "flex" : "none";
-      submitBtn.innerText = mode === "register" ? "Register" : "Login";
-      statusEl.innerText = mode === "register"
-        ? "Enter your Player Name and a Sync Code to create your profile."
-        : "Enter your registered Sync Code to load your profile & best stats.";
-    };
+    applyMode(mode);
 
-    document.getElementById("tabRegisterBtn").addEventListener("click", () => applyMode("register"));
-    document.getElementById("tabLoginBtn").addEventListener("click", () => applyMode("login"));
+    regBtn.addEventListener("click", function () { applyMode("register"); });
+    logBtn.addEventListener("click", function () { applyMode("login"); });
 
-    const renderRows = (rows) => {
+    function renderRows(rows) {
       const box = document.getElementById("lbListBox");
       if (!box) return;
       if (!rows || rows.length === 0) {
         box.innerHTML = "<div style='text-align:center;color:#4a6d91;padding:8px;'>No cloud scores yet. Finish a game to post!</div>";
         return;
       }
-      box.innerHTML = rows.map((r, idx) =>
-        `<div class="lb-row"><span>#${idx + 1} <b>${r.player_name}</b> <small>(${r.sync_code})</small></span><span><b>${r.score}</b> pts · L${r.level}</span></div>`
-      ).join("");
-    };
+      box.innerHTML = rows.map(function (r, idx) {
+        return '<div class="lb-row"><span>#' + (idx + 1) + ' <b>' + r.player_name + '</b> <small>(' + r.sync_code + ')</small></span><span><b>' + r.score + '</b> pts · L' + r.level + '</span></div>';
+      }).join("");
+    }
 
-    document.getElementById("authSubmitBtn").addEventListener("click", async () => {
+    submitBtn.addEventListener("click", async function () {
       const codeVal = document.getElementById("syncCodeInput").value;
       const nameEl = document.getElementById("playerNameInput");
       const nameVal = nameEl ? nameEl.value : sessionSync.playerName;
-      const statusEl = document.getElementById("syncStatusText");
       statusEl.innerText = mode === "register" ? "Registering player..." : "Logging in...";
 
       const res = mode === "register"
@@ -1611,50 +1623,50 @@ function openAccountAndLeaderboardModal(defaultMode = null) {
       renderRows(await fetchLeaderboardFromSupabase(10));
     });
 
-    renderRows(await fetchLeaderboardFromSupabase(10));
-}
+    fetchLeaderboardFromSupabase(10).then(renderRows);
+  }
 
-syncBoardBtn.addEventListener('click', () => openAccountAndLeaderboardModal());
+  syncBoardBtn.addEventListener("click", openAccountAndLeaderboardModal);
 
-helpBtn.addEventListener('click', () => {
+  helpBtn.addEventListener("click", function () {
     isRunning = false;
     startBtn.innerText = "😊 START";
     showPopup(
-        "📖 How to Play Tetris",
-        "1. Position and rotate falling blocks to form complete horizontal lines.\n2. Completed lines clear instantly and award points.\n3. Every 500 points increases level and speed!\n4. Register or Log In under SYNC / TOP 10 to save across devices.",
-        "Got it!"
+      "📖 How to Play Tetris",
+      "1. Position and rotate falling blocks to form complete horizontal lines.\n2. Completed lines clear instantly and award points.\n3. Every 500 points increases level and speed!\n4. Register or Log In under SYNC / TOP 10 to save across devices.",
+      "Got it!"
     );
-});
+  });
 
-document.getElementById('popupBtn').addEventListener('click', () => {
+  document.getElementById("popupBtn").addEventListener("click", function () {
     canvas.focus();
-    const title = document.getElementById('dialogTitle').innerText;
+    const title = document.getElementById("dialogTitle").innerText;
     hidePopup();
 
-    if (title.includes("How to Play") || title.includes("Player Login / Register")) {
-        return;
+    if (title.indexOf("How to Play") !== -1 || title.indexOf("Player Login / Register") !== -1) {
+      return;
     }
 
-    if (title.includes("Game Over") || title.includes("Exit Tetris")) {
-        arena.forEach(row => row.fill(0));
-        pieceBag = [];
-        player.score = 0;
-        player.level = 1;
-        updateScore();
+    if (title.indexOf("Game Over") !== -1 || title.indexOf("Exit Tetris") !== -1) {
+      for (let i = 0; i < arena.length; i++) arena[i].fill(0);
+      pieceBag = [];
+      player.score = 0;
+      player.level = 1;
+      updateScore();
     }
 
     isRunning = true;
-    if (!player.matrix || title.includes("Game Over") || title.includes("Exit Tetris")) {
-        playerReset();
+    if (!player.matrix || title.indexOf("Game Over") !== -1 || title.indexOf("Exit Tetris") !== -1) {
+      playerReset();
     }
     lastTime = performance.now();
-    update();
+    update(lastTime);
     startBtn.innerText = "🛑 PAUSE";
-});
+  });
 
-updateSyncUI();
-canvas.focus();
-draw();
+  updateSyncUI();
+  draw();
+})();
 </script>
 </body>
 </html>
