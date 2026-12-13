@@ -213,7 +213,7 @@ tetris_html = """
     flex-direction: column;
     justify-content: space-between;
     width: 170px;
-    perspective: 520px;
+    perspective: 540px;
     transition: width 0.24s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
@@ -221,77 +221,81 @@ tetris_html = """
     width: 220px;
   }
 
-  /* Real 3D Floating Scoreboard Cards with Crisp Corners */
+  /* Glossy 3D Scoreboard Cards with Upward Shadow (Zero Conflict Below) */
   .vista-groupbox {
-    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.96) 0%, rgba(228, 244, 255, 0.9) 49%, rgba(196, 225, 252, 0.94) 50%, rgba(216, 238, 255, 0.98) 100%);
-    border: 1px solid #3c7fb1;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.99) 0%, rgba(235, 248, 255, 0.94) 48%, rgba(190, 222, 252, 0.95) 49%, rgba(214, 237, 255, 0.99) 100%);
+    border: 1px solid #387bb0;
     border-radius: 3px;
     padding: 9px 12px;
     box-shadow:
-      0 1px 0 #295c8a,
-      0 2px 0 #224e75,
-      0 3px 0 #1b4061,
-      0 10px 18px rgba(5, 22, 48, 0.35),
-      inset 0 1px 0 rgba(255, 255, 255, 1);
+      0 -1px 0 #8cc2f2,
+      0 -2px 0 #5798d4,
+      0 -3px 0 #3774ad,
+      0 -9px 16px rgba(8, 34, 72, 0.24),
+      0 2px 4px rgba(10, 35, 70, 0.16),
+      inset 0 2px 0 rgba(255, 255, 255, 1),
+      inset 0 -2px 3px rgba(20, 75, 135, 0.2);
     margin-bottom: 10px;
     position: relative;
     transform-style: preserve-3d;
-    transform: rotateX(7deg) rotateY(-4deg) translateZ(12px);
+    transform: rotateX(8deg) rotateY(-4deg) translateZ(14px);
     transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
                 box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1);
     overflow: visible;
   }
 
   .vista-groupbox:hover {
-    transform: rotateX(2deg) rotateY(-1deg) translateY(-2px) translateZ(20px);
+    transform: rotateX(3deg) rotateY(-1deg) translateY(-2px) translateZ(22px);
     box-shadow:
-      0 1px 0 #295c8a,
-      0 2px 0 #224e75,
-      0 3px 0 #1b4061,
-      0 4px 0 #15334f,
-      0 14px 24px rgba(5, 22, 48, 0.42),
-      inset 0 1px 0 rgba(255, 255, 255, 1);
+      0 -1px 0 #9fd0fa,
+      0 -2px 0 #66a6e0,
+      0 -3px 0 #3f80bd,
+      0 -4px 0 #2b6296,
+      0 -12px 22px rgba(8, 34, 72, 0.3),
+      0 3px 6px rgba(10, 35, 70, 0.2),
+      inset 0 2px 0 rgba(255, 255, 255, 1),
+      inset 0 -2px 3px rgba(20, 75, 135, 0.2);
   }
 
-  /* Real 3D Flip/Pop Animation when Points or Level are Added */
+  /* Glossy 3D Pop Animation with Upward Shadow */
   @keyframes card3dPop {
     0% {
-      transform: rotateX(7deg) rotateY(-4deg) translateZ(12px) scale(1);
+      transform: rotateX(8deg) rotateY(-4deg) translateZ(14px) scale(1);
     }
     30% {
-      transform: rotateX(-12deg) rotateY(6deg) translateY(-5px) translateZ(32px) scale(1.06);
+      transform: rotateX(-13deg) rotateY(6deg) translateY(-5px) translateZ(34px) scale(1.07);
       border-color: #d48800;
       box-shadow:
-        0 1px 0 #a86205,
-        0 2px 0 #8a4f03,
-        0 3px 0 #6e3e02,
-        0 4px 0 #542f01,
-        0 16px 26px rgba(160, 95, 0, 0.45),
-        inset 0 1px 0 rgba(255, 255, 255, 1);
+        0 -1px 0 #ffe270,
+        0 -2px 0 #f5b82e,
+        0 -3px 0 #d48800,
+        0 -4px 0 #9e5f00,
+        0 -14px 24px rgba(185, 110, 0, 0.36),
+        inset 0 2px 0 rgba(255, 255, 255, 1);
     }
     65% {
-      transform: rotateX(10deg) rotateY(-5deg) translateY(1px) translateZ(16px) scale(0.99);
+      transform: rotateX(10deg) rotateY(-5deg) translateY(1px) translateZ(18px) scale(0.99);
     }
     100% {
-      transform: rotateX(7deg) rotateY(-4deg) translateZ(12px) scale(1);
+      transform: rotateX(8deg) rotateY(-4deg) translateZ(14px) scale(1);
     }
   }
 
   @keyframes value3dJump {
     0% {
-      transform: translateZ(8px) scale(1);
+      transform: translateZ(10px) scale(1);
       color: #0b2d4f;
     }
     35% {
-      transform: translateZ(22px) rotateX(-10deg) scale(1.3);
+      transform: translateZ(24px) rotateX(-10deg) scale(1.32);
       color: #c46e00;
-      text-shadow: 0 2px 0 rgba(255, 255, 255, 0.9), 0 5px 10px rgba(180, 110, 0, 0.45);
+      text-shadow: 0 2px 0 rgba(255, 255, 255, 0.95), 0 5px 10px rgba(180, 110, 0, 0.45);
     }
     70% {
-      transform: translateZ(10px) scale(0.96);
+      transform: translateZ(12px) scale(0.96);
     }
     100% {
-      transform: translateZ(8px) scale(1);
+      transform: translateZ(10px) scale(1);
       color: #0b2d4f;
     }
   }
@@ -354,7 +358,7 @@ tetris_html = """
     padding: 0;
     margin-bottom: 2px;
     letter-spacing: 0.6px;
-    transform: translateZ(6px);
+    transform: translateZ(7px);
     text-shadow: 0 1px 0 rgba(255, 255, 255, 0.95);
   }
 
@@ -365,7 +369,7 @@ tetris_html = """
     text-align: center;
     margin: 0;
     display: block;
-    transform: translateZ(8px);
+    transform: translateZ(10px);
     text-shadow: 0 1px 0 rgba(255, 255, 255, 0.95);
   }
 
@@ -739,16 +743,16 @@ const player = {
     level: 1,
 };
 
-// Late-2000s Vista / Frutiger Aero Cube Palette (Glossy, Warm & Balanced)
+// Late-2000s Vista / Frutiger Aero Cube Palette with 3D Bevel Depth
 const pieceStyles = [
     null,
-    { top: '#47b8f0', bottom: '#1775c4', rim: 'rgba(220, 248, 255, 0.85)' }, // 1: Vista Aqua Blue (I)
-    { top: '#4d7fe8', bottom: '#23469e', rim: 'rgba(215, 232, 255, 0.85)' }, // 2: Classic Cobalt (J)
-    { top: '#f7a531', bottom: '#cf6808', rim: 'rgba(255, 242, 205, 0.85)' }, // 3: Tangerine Amber (L)
-    { top: '#9c6ade', bottom: '#5b339e', rim: 'rgba(240, 225, 255, 0.85)' }, // 4: Royal Plum (O)
-    { top: '#68c94b', bottom: '#2d8a22', rim: 'rgba(225, 255, 210, 0.85)' }, // 5: Frutiger Lime-Emerald (S)
-    { top: '#ffd43b', bottom: '#d98a00', rim: 'rgba(255, 252, 210, 0.9)'  }, // 6: Warm Sun Gold (T)
-    { top: '#eb5a52', bottom: '#b02424', rim: 'rgba(255, 225, 220, 0.85)' }, // 7: Crimson Berry (Z)
+    { top: '#47b8f0', bottom: '#1775c4', darkBevel: 'rgba(6, 36, 78, 0.55)', lightBevel: 'rgba(225, 250, 255, 0.88)' }, // 1: Vista Aqua Blue (I)
+    { top: '#4d7fe8', bottom: '#23469e', darkBevel: 'rgba(10, 22, 62, 0.58)', lightBevel: 'rgba(220, 236, 255, 0.88)' }, // 2: Classic Cobalt (J)
+    { top: '#f7a531', bottom: '#cf6808', darkBevel: 'rgba(78, 32, 0, 0.55)', lightBevel: 'rgba(255, 244, 210, 0.88)' }, // 3: Tangerine Amber (L)
+    { top: '#9c6ade', bottom: '#5b339e', darkBevel: 'rgba(34, 14, 68, 0.58)', lightBevel: 'rgba(242, 228, 255, 0.88)' }, // 4: Royal Plum (O)
+    { top: '#68c94b', bottom: '#2d8a22', darkBevel: 'rgba(12, 48, 8, 0.55)', lightBevel: 'rgba(228, 255, 214, 0.88)' }, // 5: Frutiger Lime-Emerald (S)
+    { top: '#ffd43b', bottom: '#d98a00', darkBevel: 'rgba(82, 46, 0, 0.52)', lightBevel: 'rgba(255, 253, 215, 0.92)' }, // 6: Warm Sun Gold (T)
+    { top: '#eb5a52', bottom: '#b02424', darkBevel: 'rgba(65, 8, 8, 0.58)', lightBevel: 'rgba(255, 228, 224, 0.88)' }, // 7: Crimson Berry (Z)
 ];
 
 function createMatrix(w, h) {
@@ -830,17 +834,30 @@ function drawMatrix(matrix, offset) {
                 const px = x + offset.x;
                 const py = y + offset.y;
 
-                const grad = context.createLinearGradient(px, py, px, py + 1);
+                // Main vertical gradient cube body
+                const grad = context.createLinearGradient(px, py, px + 1, py + 1);
                 grad.addColorStop(0, style.top);
                 grad.addColorStop(1, style.bottom);
                 context.fillStyle = grad;
                 context.fillRect(px, py, 1, 1);
 
-                context.fillStyle = 'rgba(255, 255, 255, 0.22)';
-                context.fillRect(px + 0.06, py + 0.06, 0.88, 0.36);
+                // Top & left 3D raised bevel highlight
+                context.fillStyle = style.lightBevel;
+                context.fillRect(px + 0.04, py + 0.04, 0.92, 0.11);
+                context.fillRect(px + 0.04, py + 0.04, 0.11, 0.92);
 
+                // Bottom & right 3D shaded bevel edge
+                context.fillStyle = style.darkBevel;
+                context.fillRect(px + 0.12, py + 0.85, 0.84, 0.11);
+                context.fillRect(px + 0.85, py + 0.12, 0.11, 0.84);
+
+                // Glossy upper dome sheen
+                context.fillStyle = 'rgba(255, 255, 255, 0.24)';
+                context.fillRect(px + 0.14, py + 0.14, 0.72, 0.28);
+
+                // Crisp outer border
                 context.lineWidth = 0.05;
-                context.strokeStyle = style.rim;
+                context.strokeStyle = style.lightBevel;
                 context.strokeRect(px + 0.025, py + 0.025, 0.95, 0.95);
             }
         });
