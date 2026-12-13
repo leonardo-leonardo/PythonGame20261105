@@ -162,14 +162,14 @@ tetris_html = r"""
   }
 
   .vista-ctrl-btn:hover {
-    background: linear-gradient(180deg, #fff9c9 0%, #ffd230 52%, #f59b00 100%);
+    background: linear-gradient(to bottom, #fffdf0 0%, #fff2ad 45%, #ffcf24 48%, #f59c00 86%, #ffe078 100%);
     border-color: #d48800;
     color: #071324;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
   }
 
   .vista-ctrl-btn:active {
-    background: linear-gradient(180deg, #ffe073 0%, #f5b227 55%, #dc8c09 100%);
+    background: linear-gradient(180deg, #ffdf73 0%, #f5b227 52%, #dc8c09 100%);
     border-color: #a86205;
     color: #071324;
     box-shadow: inset 0 2px 4px rgba(105, 52, 0, 0.42),
@@ -359,7 +359,7 @@ tetris_html = r"""
     line-height: 1.55;
   }
 
-  /* Slightly Lighter Rich Aero Button (Default State Only; Solid Gold Hover & Click) */
+  /* Slightly Lighter Rich Aero Button (Default State Only) */
   .vista-btn {
     position: relative;
     background: linear-gradient(180deg, #9bd6ff 0%, #69b8fc 44%, #3d93eb 84%, #72beff 100%);
@@ -396,9 +396,9 @@ tetris_html = r"""
     top: 1px;
     left: 2px;
     right: 2px;
-    height: 58%;
+    height: 60%;
     border-radius: 5px;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.24) 60%, rgba(255, 255, 255, 0) 100%);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.22) 60%, rgba(255, 255, 255, 0) 100%);
     pointer-events: none;
   }
 
@@ -439,8 +439,9 @@ tetris_html = r"""
     animation: loginAeroBluePulse 2.1s infinite ease-in-out;
   }
 
+  /* Restored Previous Gold Hover Style */
   .vista-btn:hover {
-    background: linear-gradient(180deg, #fff9c9 0%, #ffe875 42%, #ffd230 56%, #f59b00 100%);
+    background: linear-gradient(to bottom, #fffdf0 0%, #fff2ad 45%, #ffcf24 48%, #f59c00 86%, #ffe078 100%);
     border-color: #c77b00;
     color: #071324;
     transform: translateY(-1px);
@@ -448,14 +449,16 @@ tetris_html = r"""
       0 6px 0 #1d5b99,
       0 13px 22px rgba(7, 36, 78, 0.26),
       0 20px 32px rgba(38, 118, 198, 0.18),
-      inset 0 2px 2px rgba(255, 252, 210, 1),
-      inset 0 -3px 6px rgba(184, 98, 0, 0.42);
+      inset 0 2px 2px rgba(255, 255, 255, 1),
+      inset 0 0 14px rgba(255, 224, 72, 0.92),
+      inset 0 -3px 6px rgba(196, 112, 0, 0.36);
   }
 
   .vista-btn:hover::before {
-    background: linear-gradient(180deg, rgba(255, 253, 218, 0.68) 0%, rgba(255, 236, 130, 0.18) 65%, rgba(255, 220, 80, 0) 100%);
+    background: linear-gradient(180deg, rgba(255, 255, 240, 0.78) 0%, rgba(255, 242, 173, 0.24) 60%, rgba(255, 224, 120, 0) 100%);
   }
 
+  /* Solid Non-Transparent Gold Pressed Style */
   .vista-btn:active {
     background: linear-gradient(180deg, #ffdf73 0%, #f5b227 52%, #dc8c09 100%);
     border-color: #9e5b03;
