@@ -64,7 +64,7 @@ tetris_html = r"""
     box-shadow: 0 25px 60px rgba(0, 5, 15, 0.85), 
                 inset 0 1px 0 rgba(255, 255, 255, 0.95),
                 0 0 0 1px rgba(30, 90, 160, 0.65);
-    width: 730px;
+    width: 718px;
     max-width: 98vw;
     position: relative;
     overflow: hidden;
@@ -178,9 +178,9 @@ tetris_html = r"""
   }
 
   .window-body {
-    padding: 16px;
+    padding: 14px 15px;
     display: flex;
-    gap: 16px;
+    gap: 14px;
     background: linear-gradient(135deg, rgba(238, 246, 254, 0.82) 0%, rgba(205, 228, 250, 0.72) 100%);
     align-items: stretch;
     justify-content: center;
@@ -188,8 +188,8 @@ tetris_html = r"""
   }
 
   .window.maximized .window-body {
-    padding: 22px 28px;
-    gap: 26px;
+    padding: 20px 26px;
+    gap: 24px;
     justify-content: center;
     align-items: stretch;
   }
@@ -197,7 +197,7 @@ tetris_html = r"""
   .right-columns {
     display: flex;
     flex: 1 1 0;
-    gap: 14px;
+    gap: 12px;
     min-width: 0;
     align-items: stretch;
   }
@@ -207,8 +207,8 @@ tetris_html = r"""
     background-color: #051326;
     border: 2px solid #2b6fb3;
     border-radius: 5px;
-    width: 240px;
-    height: 408px;
+    width: 264px;
+    height: 449px;
     flex-shrink: 0;
     box-shadow:
       0 14px 24px rgba(6, 26, 56, 0.42),
@@ -222,43 +222,43 @@ tetris_html = r"""
   }
 
   .window.maximized canvas {
-    width: 300px;
-    height: 510px;
+    width: 324px;
+    height: 551px;
   }
 
   .side-panel {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    width: 196px;
+    width: 174px;
     flex-shrink: 0;
     transition: width 0.24s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .window.maximized .side-panel {
-    width: 240px;
+    width: 216px;
   }
 
   .side-actions {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 10px;
     margin-top: 2px;
   }
 
   /* Windows 7 Aero Glass Right Side Pane (Account Status & Leaderboard) */
   .win7-right-pane {
     flex: 1 1 0;
-    min-width: 196px;
+    min-width: 168px;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 9px;
     background: linear-gradient(165deg, rgba(255, 255, 255, 0.68) 0%, rgba(214, 234, 255, 0.48) 48%, rgba(176, 212, 248, 0.56) 100%);
     backdrop-filter: blur(18px) saturate(145%);
     -webkit-backdrop-filter: blur(18px) saturate(145%);
     border: 1px solid rgba(255, 255, 255, 0.88);
     border-radius: 7px;
-    padding: 10px 11px;
+    padding: 8px 9px;
     box-shadow:
       0 8px 20px rgba(9, 38, 76, 0.18),
       0 0 0 1px rgba(46, 108, 174, 0.36),
@@ -359,18 +359,18 @@ tetris_html = r"""
     font-size: 11px;
   }
 
-  /* Early-2010s Floating Card Style in Smooth Vista Blue */
+  /* Early-2010s Floating Card Style in Smooth Vista Blue (Slightly Trimmed) */
   .vista-groupbox {
     background: linear-gradient(to bottom, #f2f9ff 0%, #cde6fc 55%, #a3cef8 100%);
     border: 1px solid #3576b8;
     border-radius: 6px;
-    padding: 8px 11px;
+    padding: 6px 9px;
     box-shadow:
-      0 7px 14px rgba(12, 46, 88, 0.28),
+      0 6px 12px rgba(12, 46, 88, 0.26),
       0 2px 4px rgba(12, 46, 88, 0.18),
       inset 0 1px 0 rgba(255, 255, 255, 0.95),
       inset 0 -1px 2px rgba(32, 95, 165, 0.25);
-    margin-bottom: 13px;
+    margin-bottom: 9px;
     position: relative;
     overflow: visible;
   }
@@ -431,31 +431,32 @@ tetris_html = r"""
   }
 
   .vista-groupbox legend {
-    font-size: 10px;
+    font-size: 9px;
     font-weight: 700;
     color: #16487d;
     padding: 0;
-    margin-bottom: 2px;
-    letter-spacing: 0.6px;
+    margin-bottom: 1px;
+    letter-spacing: 0.5px;
     text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
   }
 
   .stat-value {
-    font-size: 20px;
+    font-size: 17px;
     font-weight: 700;
     color: #092c54;
     text-align: center;
     margin: 0;
+    line-height: 1.15;
     display: block;
     text-shadow: 0 1px 0 rgba(255, 255, 255, 0.95);
   }
 
   .window.maximized .stat-value {
-    font-size: 24px;
+    font-size: 20px;
   }
 
   .best-sub {
-    font-size: 9.5px;
+    font-size: 8.5px;
     color: #16487d;
     text-align: center;
     margin-top: 2px;
@@ -464,7 +465,7 @@ tetris_html = r"""
   }
 
   .window.maximized .best-sub {
-    font-size: 11px;
+    font-size: 10px;
   }
 
   .controls-hint {
@@ -645,13 +646,13 @@ tetris_html = r"""
   .mobile-touch-pad {
     display: none;
     width: 100%;
-    padding: 12px 16px 16px 16px;
+    padding: 11px 14px 14px 14px;
     background: linear-gradient(180deg, rgba(238, 248, 255, 0.95) 0%, rgba(204, 229, 252, 0.9) 55%, rgba(182, 214, 247, 0.95) 100%);
     border-top: 1px solid rgba(112, 162, 214, 0.85);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
     justify-content: space-around;
     align-items: center;
-    gap: 14px;
+    gap: 12px;
   }
 
   @keyframes playfulProHover {
@@ -668,8 +669,8 @@ tetris_html = r"""
 
   .aero-circle-btn {
     position: relative;
-    width: 52px;
-    height: 52px;
+    width: 50px;
+    height: 50px;
     border-radius: 50%;
     background: radial-gradient(circle at 50% 88%, rgba(165, 226, 255, 0.65) 0%, transparent 56%),
                 radial-gradient(circle at 42% 24%, #b5e9ff 0%, #2499f5 46%, #0a54ba 86%, #053273 100%);
@@ -708,8 +709,8 @@ tetris_html = r"""
   .aero-circle-btn svg {
     position: relative;
     z-index: 2;
-    width: 23px;
-    height: 23px;
+    width: 22px;
+    height: 22px;
     filter: drop-shadow(0 1px 1px rgba(4, 24, 58, 0.72));
     transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
@@ -752,7 +753,7 @@ tetris_html = r"""
 
   .dpad-group, .action-group {
     display: flex;
-    gap: 12px;
+    gap: 10px;
   }
 
   /* Vista Dialog Popup Modal */
@@ -915,29 +916,30 @@ tetris_html = r"""
   }
 
   @media (max-width: 768px), (pointer: coarse) {
-    .window { width: 392px; }
+    .window { width: 374px; }
     .window.maximized { width: 96vw; }
-    .window-body { flex-direction: column; align-items: center; padding: 10px; gap: 10px; }
-    .right-columns { width: 100%; flex-direction: row; align-items: stretch; gap: 8px; }
-    .side-panel { width: 138px; flex-shrink: 0; justify-content: flex-start; gap: 8px; }
-    .vista-groupbox { margin-bottom: 6px; padding: 6px 7px; }
-    .stat-value { font-size: 17px; }
-    .best-sub { font-size: 8.5px; }
-    .side-actions { flex-direction: column; width: 100%; gap: 6px; margin-top: 0; }
-    .vista-btn { width: 100%; margin-bottom: 0; font-size: 9.5px; padding: 6px 5px; letter-spacing: -0.25px; }
-    #syncBoardBtn { font-size: 9px; padding: 6px 4px; letter-spacing: -0.35px; }
-    .win7-right-pane { flex: 1 1 0; min-width: 0; padding: 7px 8px; gap: 7px; }
-    .win7-pane-header { font-size: 10px; padding-bottom: 4px; }
-    .win7-account-card { padding: 6px 7px; }
-    .win7-account-badge { font-size: 10px; }
-    .win7-account-detail { font-size: 9px; line-height: 1.25; }
-    .win7-board-title { font-size: 9px; margin-bottom: 3px; }
-    .win7-glass-list { max-height: 148px; font-size: 9px; padding: 4px 5px; }
-    .lb-row { gap: 4px; padding: 2px 1px; }
+    .window-body { flex-direction: column; align-items: center; padding: 8px 9px; gap: 8px; }
+    .right-columns { width: 100%; flex-direction: row; align-items: stretch; gap: 7px; }
+    .side-panel { width: 126px; flex-shrink: 0; justify-content: flex-start; gap: 6px; }
+    .vista-groupbox { margin-bottom: 5px; padding: 5px 6px; }
+    .vista-groupbox legend { font-size: 8px; }
+    .stat-value { font-size: 15px; }
+    .best-sub { font-size: 7.8px; }
+    .side-actions { flex-direction: column; width: 100%; gap: 5px; margin-top: 0; }
+    .vista-btn { width: 100%; margin-bottom: 0; font-size: 9px; padding: 5.5px 4px; letter-spacing: -0.25px; }
+    #syncBoardBtn { font-size: 8.5px; padding: 5.5px 3px; letter-spacing: -0.35px; }
+    .win7-right-pane { flex: 1 1 0; min-width: 0; padding: 6px 7px; gap: 5px; }
+    .win7-pane-header { font-size: 9.5px; padding-bottom: 3px; }
+    .win7-account-card { padding: 5px 6px; }
+    .win7-account-badge { font-size: 9.5px; }
+    .win7-account-detail { font-size: 8.5px; line-height: 1.2; }
+    .win7-board-title { font-size: 8.5px; margin-bottom: 2px; }
+    .win7-glass-list { max-height: 136px; font-size: 8.5px; padding: 3px 4px; }
+    .lb-row { gap: 3px; padding: 2px 1px; }
     .controls-hint { display: none; }
     .mobile-touch-pad { display: flex; }
-    canvas { width: 150px; height: 255px; }
-    .window.maximized canvas { width: 175px; height: 298px; }
+    canvas { width: 176px; height: 299px; }
+    .window.maximized canvas { width: 200px; height: 340px; }
   }
 </style>
 </head>
@@ -1421,7 +1423,22 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
      ========================================================================= */
   const canvas = document.getElementById("tetris");
   const context = canvas.getContext("2d");
-  context.scale(24, 24);
+
+  function syncCanvasResolution() {
+    const rect = canvas.getBoundingClientRect();
+    const dpr = window.devicePixelRatio || 1;
+    const cssW = Math.max(120, Math.round(rect.width || 264));
+    const cssH = Math.max(204, Math.round(rect.height || 449));
+    const targetW = Math.round(cssW * dpr);
+    const targetH = Math.round(cssH * dpr);
+    if (canvas.width !== targetW || canvas.height !== targetH) {
+      canvas.width = targetW;
+      canvas.height = targetH;
+    }
+    context.setTransform(targetW / 10, 0, 0, targetH / 17, 0, 0);
+  }
+
+  syncCanvasResolution();
 
   function createMatrix(w, h) {
     const matrix = [];
@@ -1582,6 +1599,7 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
   }
 
   function draw() {
+    syncCanvasResolution();
     player.squashX += (1 - player.squashX) * 0.28;
     player.squashY += (1 - player.squashY) * 0.28;
     if (Math.abs(1 - player.squashX) < 0.01) player.squashX = 1;
@@ -1846,6 +1864,7 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
     if (mainWindow.classList.contains("minimized")) {
       mainWindow.classList.remove("minimized");
       triggerAnim("expanding", 260);
+      setTimeout(draw, 270);
       return;
     }
     if (isRunning) {
@@ -1867,6 +1886,11 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
     const isNowMax = mainWindow.classList.toggle("maximized");
     maxBtn.innerText = isNowMax ? "❐" : "🗖";
     triggerAnim("expanding", 260);
+    setTimeout(draw, 275);
+  });
+
+  window.addEventListener("resize", function () {
+    draw();
   });
 
   closeBtn.addEventListener("click", function (e) {
