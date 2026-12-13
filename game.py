@@ -213,7 +213,6 @@ tetris_html = """
     flex-direction: column;
     justify-content: space-between;
     width: 170px;
-    perspective: 540px;
     transition: width 0.24s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
@@ -221,82 +220,55 @@ tetris_html = """
     width: 220px;
   }
 
-  /* Glossy 3D Scoreboard Cards with Upward Shadow (Zero Conflict Below) */
+  /* Windows XP Classic/Luna 3D Beveled Scoreboard Cards (No Fake Extra Layers, No Hover Shift) */
   .vista-groupbox {
-    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.99) 0%, rgba(235, 248, 255, 0.94) 48%, rgba(190, 222, 252, 0.95) 49%, rgba(214, 237, 255, 0.99) 100%);
-    border: 1px solid #387bb0;
-    border-radius: 3px;
-    padding: 9px 12px;
-    box-shadow:
-      0 -1px 0 #8cc2f2,
-      0 -2px 0 #5798d4,
-      0 -3px 0 #3774ad,
-      0 -9px 16px rgba(8, 34, 72, 0.24),
-      0 2px 4px rgba(10, 35, 70, 0.16),
-      inset 0 2px 0 rgba(255, 255, 255, 1),
-      inset 0 -2px 3px rgba(20, 75, 135, 0.2);
+    background: linear-gradient(to bottom, #f7f5ec 0%, #ece9d8 52%, #e2dec9 100%);
+    border-top: 2px solid #ffffff;
+    border-left: 2px solid #ffffff;
+    border-right: 2px solid #716f64;
+    border-bottom: 2px solid #716f64;
+    outline: 1px solid #403f38;
+    border-radius: 2px;
+    padding: 8px 11px;
+    box-shadow: inset 1px 1px 0 #d4d0c8, inset -1px -1px 0 #9d9a8e;
     margin-bottom: 10px;
     position: relative;
-    transform-style: preserve-3d;
-    transform: rotateX(8deg) rotateY(-4deg) translateZ(14px);
-    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
-                box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1);
     overflow: visible;
   }
 
-  .vista-groupbox:hover {
-    transform: rotateX(3deg) rotateY(-1deg) translateY(-2px) translateZ(22px);
-    box-shadow:
-      0 -1px 0 #9fd0fa,
-      0 -2px 0 #66a6e0,
-      0 -3px 0 #3f80bd,
-      0 -4px 0 #2b6296,
-      0 -12px 22px rgba(8, 34, 72, 0.3),
-      0 3px 6px rgba(10, 35, 70, 0.2),
-      inset 0 2px 0 rgba(255, 255, 255, 1),
-      inset 0 -2px 3px rgba(20, 75, 135, 0.2);
-  }
-
-  /* Glossy 3D Pop Animation with Upward Shadow */
-  @keyframes card3dPop {
+  /* Fun Pop Animation when Points or Level are Added */
+  @keyframes xpCardPop {
     0% {
-      transform: rotateX(8deg) rotateY(-4deg) translateZ(14px) scale(1);
+      transform: scale(1);
     }
     30% {
-      transform: rotateX(-13deg) rotateY(6deg) translateY(-5px) translateZ(34px) scale(1.07);
-      border-color: #d48800;
-      box-shadow:
-        0 -1px 0 #ffe270,
-        0 -2px 0 #f5b82e,
-        0 -3px 0 #d48800,
-        0 -4px 0 #9e5f00,
-        0 -14px 24px rgba(185, 110, 0, 0.36),
-        inset 0 2px 0 rgba(255, 255, 255, 1);
+      transform: scale(1.05);
+      border-top-color: #fff2a6;
+      border-bottom-color: #b86800;
     }
     65% {
-      transform: rotateX(10deg) rotateY(-5deg) translateY(1px) translateZ(18px) scale(0.99);
+      transform: scale(0.98);
     }
     100% {
-      transform: rotateX(8deg) rotateY(-4deg) translateZ(14px) scale(1);
+      transform: scale(1);
     }
   }
 
-  @keyframes value3dJump {
+  @keyframes xpValueJump {
     0% {
-      transform: translateZ(10px) scale(1);
-      color: #0b2d4f;
+      transform: scale(1);
+      color: #003399;
     }
     35% {
-      transform: translateZ(24px) rotateX(-10deg) scale(1.32);
-      color: #c46e00;
-      text-shadow: 0 2px 0 rgba(255, 255, 255, 0.95), 0 5px 10px rgba(180, 110, 0, 0.45);
+      transform: scale(1.28);
+      color: #b85c00;
     }
     70% {
-      transform: translateZ(12px) scale(0.96);
+      transform: scale(0.96);
     }
     100% {
-      transform: translateZ(10px) scale(1);
-      color: #0b2d4f;
+      transform: scale(1);
+      color: #003399;
     }
   }
 
@@ -304,32 +276,32 @@ tetris_html = """
   @keyframes floatUpToDown {
     0% {
       opacity: 0;
-      transform: translate(-50%, -18px) translateZ(22px) scale(0.82);
+      transform: translate(-50%, -18px) scale(0.84);
     }
     22% {
       opacity: 1;
-      transform: translate(-50%, -10px) translateZ(28px) scale(1.08);
+      transform: translate(-50%, -10px) scale(1.06);
     }
     48% {
       opacity: 1;
-      transform: translate(-50%, -14px) translateZ(26px) scale(1.03);
+      transform: translate(-50%, -14px) scale(1.02);
     }
     82% {
       opacity: 1;
-      transform: translate(-50%, 10px) translateZ(20px) scale(0.98);
+      transform: translate(-50%, 10px) scale(0.98);
     }
     100% {
       opacity: 0;
-      transform: translate(-50%, 22px) translateZ(12px) scale(0.9);
+      transform: translate(-50%, 22px) scale(0.92);
     }
   }
 
   .vista-groupbox.score-pop {
-    animation: card3dPop 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    animation: xpCardPop 0.48s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .stat-value.num-pop {
-    animation: value3dJump 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    animation: xpValueJump 0.45s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .floating-points {
@@ -338,13 +310,16 @@ tetris_html = """
     top: 8px;
     transform: translateX(-50%);
     font-size: 11px;
-    font-weight: 800;
-    color: #9e5600;
-    background: linear-gradient(to bottom, #fffde6 0%, #ffcf24 100%);
-    border: 1px solid #d48800;
+    font-weight: 700;
+    color: #003399;
+    background: #ece9d8;
+    border-top: 2px solid #ffffff;
+    border-left: 2px solid #ffffff;
+    border-right: 2px solid #716f64;
+    border-bottom: 2px solid #716f64;
+    outline: 1px solid #403f38;
     border-radius: 2px;
     padding: 1px 6px;
-    box-shadow: 0 2px 0 #9e5600, 0 5px 10px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.95);
     pointer-events: none;
     white-space: nowrap;
     z-index: 25;
@@ -354,23 +329,21 @@ tetris_html = """
   .vista-groupbox legend {
     font-size: 10px;
     font-weight: 700;
-    color: #1a4d80;
+    color: #2c2b26;
     padding: 0;
     margin-bottom: 2px;
     letter-spacing: 0.6px;
-    transform: translateZ(7px);
-    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.95);
+    text-shadow: 1px 1px 0 #ffffff;
   }
 
   .stat-value {
     font-size: 21px;
     font-weight: 700;
-    color: #0b2d4f;
+    color: #003399;
     text-align: center;
     margin: 0;
     display: block;
-    transform: translateZ(10px);
-    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.95);
+    text-shadow: 1px 1px 0 #ffffff;
   }
 
   .controls-hint {
@@ -834,28 +807,23 @@ function drawMatrix(matrix, offset) {
                 const px = x + offset.x;
                 const py = y + offset.y;
 
-                // Main vertical gradient cube body
                 const grad = context.createLinearGradient(px, py, px + 1, py + 1);
                 grad.addColorStop(0, style.top);
                 grad.addColorStop(1, style.bottom);
                 context.fillStyle = grad;
                 context.fillRect(px, py, 1, 1);
 
-                // Top & left 3D raised bevel highlight
                 context.fillStyle = style.lightBevel;
                 context.fillRect(px + 0.04, py + 0.04, 0.92, 0.11);
                 context.fillRect(px + 0.04, py + 0.04, 0.11, 0.92);
 
-                // Bottom & right 3D shaded bevel edge
                 context.fillStyle = style.darkBevel;
                 context.fillRect(px + 0.12, py + 0.85, 0.84, 0.11);
                 context.fillRect(px + 0.85, py + 0.12, 0.11, 0.84);
 
-                // Glossy upper dome sheen
                 context.fillStyle = 'rgba(255, 255, 255, 0.24)';
                 context.fillRect(px + 0.14, py + 0.14, 0.72, 0.28);
 
-                // Crisp outer border
                 context.lineWidth = 0.05;
                 context.strokeStyle = style.lightBevel;
                 context.strokeRect(px + 0.025, py + 0.025, 0.95, 0.95);
