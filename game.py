@@ -7,13 +7,15 @@ st.set_page_config(
 st.markdown(
     """
     <style>
-    .stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"], .main, .block-container {
-        background: transparent !important;
+    .stApp {
+        background: radial-gradient(ellipse at 50% 25%, #163254 0%, #0b192e 55%, #040914 100%) !important;
+        overflow: hidden;
     }
-    .block-container {
-        padding-top: 0.5rem !important;
-        padding-bottom: 0.5rem !important;
-        max-width: 100% !important;
+    html, body, [data-testid="stAppViewContainer"], [data-testid="stVerticalBlock"] {
+        overflow: hidden !important;
+        height: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
     }
     </style>
     """,
@@ -33,17 +35,19 @@ tetris_html = r"""
   }
 
   html, body {
-    background: transparent;
+    background: radial-gradient(ellipse at 25% 15%, rgba(45, 125, 210, 0.35) 0%, transparent 55%),
+                radial-gradient(ellipse at 80% 85%, rgba(20, 145, 185, 0.25) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 35%, #173559 0%, #0b1a30 58%, #040a14 100%);
     color: #1e395b;
     font-family: 'Segoe UI', Tahoma, sans-serif;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: flex-start;
-    min-height: 100%;
-    width: 100%;
+    justify-content: center;
+    height: 100vh;
+    width: 100vw;
     margin: 0;
-    padding: 6px;
+    padding: 8px;
     overflow: hidden;
     outline: none;
     -webkit-font-smoothing: antialiased;
@@ -52,19 +56,19 @@ tetris_html = r"""
 
   /* Windows Vista Aero Glass Window Frame */
   .window {
-    background: linear-gradient(135deg, rgba(230, 242, 255, 0.96) 0%, rgba(195, 222, 250, 0.92) 100%);
+    background: linear-gradient(135deg, rgba(230, 242, 255, 0.94) 0%, rgba(195, 222, 250, 0.88) 100%);
     backdrop-filter: blur(25px);
     -webkit-backdrop-filter: blur(25px);
     border: 1px solid rgba(255, 255, 255, 0.95);
     border-radius: 4px 4px 3px 3px;
-    box-shadow: 0 18px 40px rgba(7, 28, 58, 0.35), 
+    box-shadow: 0 25px 60px rgba(0, 5, 15, 0.85), 
                 inset 0 1px 0 rgba(255, 255, 255, 0.95),
                 0 0 0 1px rgba(30, 90, 160, 0.65);
     width: 500px;
     max-width: 98vw;
     position: relative;
     overflow: hidden;
-    transform-origin: top center;
+    transform-origin: center center;
     transition: width 0.26s cubic-bezier(0.22, 1, 0.36, 1),
                 max-width 0.26s cubic-bezier(0.22, 1, 0.36, 1),
                 transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
@@ -81,8 +85,8 @@ tetris_html = r"""
   }
 
   @keyframes aeroExpand {
-    0% { transform: scale(0.96); }
-    55% { transform: scale(1.015); }
+    0% { transform: scale(0.95); }
+    55% { transform: scale(1.02); }
     100% { transform: scale(1); }
   }
 
@@ -92,9 +96,9 @@ tetris_html = r"""
   }
 
   .window.maximized {
-    width: 96vw;
-    max-width: 980px;
-    box-shadow: 0 24px 55px rgba(7, 28, 58, 0.42), 
+    width: 94vw;
+    max-width: 960px;
+    box-shadow: 0 32px 75px rgba(0, 5, 15, 0.92), 
                 inset 0 1px 0 rgba(255, 255, 255, 0.95),
                 0 0 0 1px rgba(30, 90, 160, 0.75);
   }
@@ -176,15 +180,15 @@ tetris_html = r"""
     padding: 16px;
     display: flex;
     gap: 18px;
-    background: linear-gradient(135deg, rgba(238, 246, 254, 0.88) 0%, rgba(205, 228, 250, 0.78) 100%);
+    background: linear-gradient(135deg, rgba(238, 246, 254, 0.82) 0%, rgba(205, 228, 250, 0.72) 100%);
     align-items: flex-start;
     justify-content: center;
     transition: padding 0.24s cubic-bezier(0.22, 1, 0.36, 1), gap 0.24s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .window.maximized .window-body {
-    padding: 24px 36px;
-    gap: 44px;
+    padding: 22px 32px;
+    gap: 36px;
     justify-content: center;
     align-items: center;
   }
@@ -209,8 +213,8 @@ tetris_html = r"""
   }
 
   .window.maximized canvas {
-    width: 340px;
-    height: 578px;
+    width: 320px;
+    height: 544px;
   }
 
   .side-panel {
@@ -223,7 +227,7 @@ tetris_html = r"""
   }
 
   .window.maximized .side-panel {
-    width: 320px;
+    width: 280px;
   }
 
   .side-actions {
@@ -325,7 +329,7 @@ tetris_html = r"""
   }
 
   .window.maximized .stat-value {
-    font-size: 26px;
+    font-size: 24px;
   }
 
   .best-sub {
@@ -337,7 +341,7 @@ tetris_html = r"""
   }
 
   .window.maximized .best-sub {
-    font-size: 11px;
+    font-size: 10.5px;
   }
 
   .controls-hint {
@@ -346,19 +350,19 @@ tetris_html = r"""
     color: #1e395b;
     border-top: 1px solid rgba(138, 180, 223, 0.6);
     padding-top: 8px;
-    margin-top: 12px;
+    margin-top: 10px;
     font-weight: 400;
   }
 
   .window.maximized .controls-hint {
-    font-size: 11.5px;
-    line-height: 1.6;
+    font-size: 11px;
+    line-height: 1.55;
   }
 
   /* Early-2010s Squared-Rounded Physical Button:
      - Clean, non-distorting top glass reflection across ALL buttons
      - Glossy Aero transparent shadow underneath (neutral slate/blue)
-     - Gold glow strictly on :hover and :active (never leaked onto non-hovered buttons) */
+     - Gold glow strictly on :hover and :active */
   .vista-btn {
     position: relative;
     background: linear-gradient(to bottom, #ffffff 0%, #dceeff 45%, #9ec8f5 48%, #c6e1fc 85%, #e3f2ff 100%);
@@ -401,8 +405,8 @@ tetris_html = r"""
   }
 
   .window.maximized .vista-btn {
-    font-size: 12.5px;
-    padding: 9px 14px;
+    font-size: 12px;
+    padding: 8px 13px;
   }
 
   .vista-btn:hover {
@@ -433,7 +437,6 @@ tetris_html = r"""
       inset 0 -2px 4px rgba(255, 245, 185, 0.72);
   }
 
-  /* Keep full glossy Aero shadow when modal/sub-page buttons are clicked */
   .dialog-btn:active,
   .sync-action-btn:active {
     transform: translateY(1px);
@@ -608,7 +611,7 @@ tetris_html = r"""
   }
 
   .window.maximized .dialog-box {
-    width: 495px;
+    width: 485px;
   }
 
   .dialog-header {
@@ -737,7 +740,7 @@ tetris_html = r"""
 
   @media (max-width: 768px), (pointer: coarse) {
     .window { width: 355px; }
-    .window.maximized { width: 96vw; }
+    .window.maximized { width: 95vw; }
     .window-body { flex-direction: column; align-items: center; padding: 12px; gap: 14px; }
     .side-panel { width: 100%; flex-direction: row; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
     .vista-groupbox { flex: 1 1 45%; margin-bottom: 0; padding: 6px 8px; }
@@ -746,7 +749,7 @@ tetris_html = r"""
     .controls-hint { display: none; }
     .mobile-touch-pad { display: flex; }
     canvas { width: 170px; height: 289px; }
-    .window.maximized canvas { width: 210px; height: 357px; }
+    .window.maximized canvas { width: 200px; height: 340px; }
   }
 </style>
 </head>
@@ -796,15 +799,15 @@ tetris_html = r"""
     <!-- Vista Dialog Popup Modal -->
     <div class="modal-overlay active" id="popupModal">
       <div class="dialog-box">
-        <div class="dialog-header" id="dialogTitle">🪟 Welcome to Aero Tetris!</div>
+        <div class="dialog-header" id="dialogTitle">🪟 Hey, Welcome!</div>
         <div class="dialog-content">
           <div class="dialog-icon" id="popupIcon">🌟</div>
-          <p id="popupMessage" style="margin:0;white-space:pre-line;">Hey there! Ready to stack some glossy blocks?
-You can jump straight into a game, or log in / register with your Name & Password anytime to save your scores to the Top 10.</p>
+          <p id="popupMessage" style="margin:0;white-space:pre-line;">Hey there! Ready to play some Tetris?
+Jump right in, or open LOGIN / TOP 10 anytime to register or sign in with your Name & Password.</p>
           <div id="extraModalArea"></div>
         </div>
         <div class="dialog-footer" id="dialogFooter">
-          <button type="button" class="vista-btn dialog-btn" id="popupBtn">Let's Play!</button>
+          <button type="button" class="vista-btn dialog-btn" id="popupBtn">Play Now</button>
         </div>
       </div>
     </div>
@@ -1620,12 +1623,9 @@ You can jump straight into a game, or log in / register with your Name & Passwor
   startBtn.addEventListener("click", function () {
     canvas.focus();
     if (!isRunning) {
-      const greeting = sessionSync.loggedIn
-        ? "Welcome back, " + sessionSync.playerName + "! Ready to play?"
-        : "Ready to play? Have fun clearing lines!";
       showPopup(
-        "🎮 Ready to Play!",
-        greeting + "\n\n• Move: Arrow Keys / A & D\n• Rotate: Up Arrow / W\n• Soft Drop: Down Arrow / S\n• Hard Drop: Spacebar",
+        "🎮 Game Controls",
+        "• Move: Arrow Keys / A & D\n• Rotate: Up Arrow / W\n• Soft Drop: Down Arrow / S\n• Hard Drop: Spacebar",
         "Start Game"
       );
     } else {
@@ -1780,4 +1780,4 @@ You can jump straight into a game, or log in / register with your Name & Passwor
 </html>
 """
 
-st.components.v1.html(tetris_html, height=840, scrolling=False)
+st.components.v1.html(tetris_html, height=780, scrolling=False)
