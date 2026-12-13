@@ -180,9 +180,9 @@ tetris_html = """
   }
 
   .window-body {
-    padding: 12px;
+    padding: 14px;
     display: flex;
-    gap: 12px;
+    gap: 14px;
     background: linear-gradient(135deg, rgba(238, 246, 254, 0.8) 0%, rgba(205, 228, 250, 0.7) 100%);
     align-items: flex-start;
     transition: padding 0.24s cubic-bezier(0.22, 1, 0.36, 1), gap 0.24s cubic-bezier(0.22, 1, 0.36, 1);
@@ -195,11 +195,16 @@ tetris_html = """
     align-items: center;
   }
 
+  /* Late-2000s Recessed Playfield Board */
   canvas {
-    background-color: #051121;
-    border: 2px solid #326ea6;
-    border-radius: 2px;
-    box-shadow: inset 0 0 15px rgba(0,0,0,0.9), 0 3px 10px rgba(10,35,70,0.25);
+    background-color: #061529;
+    border: 2px solid #2b67a1;
+    border-radius: 3px;
+    box-shadow:
+      inset 0 2px 8px rgba(0, 0, 0, 0.75),
+      inset 0 0 0 1px rgba(120, 195, 255, 0.22),
+      0 2px 6px rgba(10, 35, 70, 0.25),
+      0 0 0 1px rgba(255, 255, 255, 0.7);
     transition: width 0.26s cubic-bezier(0.22, 1, 0.36, 1), height 0.26s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
@@ -220,18 +225,18 @@ tetris_html = """
     width: 220px;
   }
 
-  /* Early-2010s Floating Button Style in Vista Blue (No Fake Extra Layers, No Hover Shift) */
+  /* Early-2010s Floating Button Style in Vista Blue (Relaxed Spacing, No Fake Layers, No Hover Shift) */
   .vista-groupbox {
     background: linear-gradient(to bottom, #eef7ff 0%, #cbe5fc 48%, #95c6f5 49%, #b8dbfc 100%);
     border: 1px solid #3576b8;
     border-radius: 4px;
-    padding: 8px 11px;
+    padding: 9px 12px;
     box-shadow:
       0 6px 12px rgba(12, 46, 88, 0.28),
       0 2px 4px rgba(12, 46, 88, 0.18),
       inset 0 1px 0 rgba(255, 255, 255, 0.95),
       inset 0 -1px 2px rgba(32, 95, 165, 0.25);
-    margin-bottom: 10px;
+    margin-bottom: 14px;
     position: relative;
     overflow: visible;
   }
@@ -331,7 +336,7 @@ tetris_html = """
     font-weight: 700;
     color: #16487d;
     padding: 0;
-    margin-bottom: 2px;
+    margin-bottom: 3px;
     letter-spacing: 0.6px;
     text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
   }
@@ -348,10 +353,11 @@ tetris_html = """
 
   .controls-hint {
     font-size: 8.5px;
-    line-height: 1.4;
+    line-height: 1.45;
     color: #1e395b;
     border-top: 1px solid rgba(138, 180, 223, 0.6);
-    padding-top: 6px;
+    padding-top: 8px;
+    margin-top: 6px;
     font-weight: 400;
   }
 
@@ -376,7 +382,7 @@ tetris_html = """
     width: 100%;
     text-align: center;
     transition: box-shadow 0.1s ease, background 0.1s ease, border-color 0.1s ease;
-    margin-bottom: 5px;
+    margin-bottom: 9px;
     user-select: none;
   }
 
@@ -585,7 +591,7 @@ tetris_html = """
       width: 100%;
       flex-direction: row;
       justify-content: space-between;
-      gap: 6px;
+      gap: 8px;
     }
     .vista-groupbox {
       flex: 1;
@@ -832,12 +838,41 @@ function drawMatrix(matrix, offset) {
     });
 }
 
-function draw() {
+function drawBoard() {
+    // Late-2000s deep slate-azure recessed playfield gradient
     const bgGrad = context.createLinearGradient(0, 0, 0, 17);
-    bgGrad.addColorStop(0, '#040e1c');
-    bgGrad.addColorStop(1, '#081b33');
+    bgGrad.addColorStop(0, '#051224');
+    bgGrad.addColorStop(0.5, '#081b34');
+    bgGrad.addColorStop(1, '#051020');
     context.fillStyle = bgGrad;
-    context.fillRect(0, 0, canvas.width, canvas.height);
+    context.fillRect(0, 0, 10, 17);
+
+    // Subtle late-2000s grid cells
+    context.lineWidth = 0.025;
+    context.strokeStyle = 'rgba(110, 185, 255, 0.09)';
+    for (let x = 1; x < 10; x++) {
+        context.beginPath();
+        context.moveTo(x, 0);
+        context.lineTo(x, 17);
+        context.stroke();
+    }
+    for (let y = 1; y < 17; y++) {
+        context.beginPath();
+        context.moveTo(0, y);
+        context.lineTo(10, y);
+        context.stroke();
+    }
+
+    // Subtle upper glass sheen along top of board
+    const sheen = context.createLinearGradient(0, 0, 0, 2.2);
+    sheen.addColorStop(0, 'rgba(145, 210, 255, 0.11)');
+    sheen.addColorStop(1, 'rgba(145, 210, 255, 0)');
+    context.fillStyle = sheen;
+    context.fillRect(0, 0, 10, 2.2);
+}
+
+function draw() {
+    drawBoard();
     drawMatrix(arena, {x: 0, y: 0});
     drawMatrix(player.matrix, player.pos);
 }
