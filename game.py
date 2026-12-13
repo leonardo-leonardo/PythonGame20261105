@@ -49,13 +49,13 @@ tetris_html = """
     touch-action: manipulation;
   }
 
-  /* Windows Vista Aero Glass Window Frame */
+  /* Windows Vista Aero Glass Window Frame — Crisp Reduced Corners */
   .window {
     background: linear-gradient(135deg, rgba(230, 242, 255, 0.94) 0%, rgba(195, 222, 250, 0.88) 100%);
     backdrop-filter: blur(25px);
     -webkit-backdrop-filter: blur(25px);
     border: 1px solid rgba(255, 255, 255, 0.95);
-    border-radius: 8px 8px 6px 6px;
+    border-radius: 4px 4px 3px 3px;
     box-shadow: 0 25px 60px rgba(0, 5, 15, 0.85), 
                 inset 0 1px 0 rgba(255, 255, 255, 0.95),
                 0 0 0 1px rgba(30, 90, 160, 0.65);
@@ -198,7 +198,7 @@ tetris_html = """
   canvas {
     background-color: #030813;
     border: 2px solid #326ea6;
-    border-radius: 4px;
+    border-radius: 2px;
     box-shadow: inset 0 0 15px rgba(0,0,0,0.95), 0 3px 10px rgba(10,35,70,0.25);
     transition: width 0.26s cubic-bezier(0.22, 1, 0.36, 1), height 0.26s cubic-bezier(0.22, 1, 0.36, 1);
   }
@@ -213,6 +213,7 @@ tetris_html = """
     flex-direction: column;
     justify-content: space-between;
     width: 170px;
+    perspective: 700px;
     transition: width 0.24s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
@@ -220,17 +221,121 @@ tetris_html = """
     width: 220px;
   }
 
-  /* Larger Score and Level Vista Panels */
+  /* 3D Floating Glass Scoreboard Cards with Crisp Corners */
   .vista-groupbox {
-    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.95) 0%, rgba(230, 245, 255, 0.88) 48%, rgba(200, 228, 252, 0.9) 49%, rgba(215, 238, 255, 0.96) 100%);
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.97) 0%, rgba(234, 246, 255, 0.92) 48%, rgba(198, 226, 252, 0.94) 49%, rgba(218, 240, 255, 0.98) 100%);
     border: 1px solid #3c7fb1;
-    border-radius: 6px;
-    padding: 10px 12px;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1), 
-                inset 0 -1px 2px rgba(0, 50, 100, 0.15),
-                0 3px 6px rgba(10, 35, 70, 0.15);
-    margin-bottom: 8px;
+    border-bottom: 2px solid #2b6291;
+    border-radius: 3px;
+    padding: 9px 12px;
+    box-shadow:
+      0 7px 14px -3px rgba(10, 38, 75, 0.28),
+      0 3px 5px rgba(15, 55, 105, 0.18),
+      inset 0 1px 0 rgba(255, 255, 255, 1),
+      inset 0 -2px 3px rgba(25, 85, 145, 0.18);
+    margin-bottom: 10px;
     position: relative;
+    transform: translateZ(10px) rotateX(2deg);
+    transform-style: preserve-3d;
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.22s ease;
+    overflow: visible;
+  }
+
+  .vista-groupbox:hover {
+    transform: translateY(-2px) translateZ(16px) rotateX(0deg);
+    box-shadow:
+      0 11px 20px -3px rgba(10, 42, 85, 0.34),
+      0 4px 8px rgba(20, 75, 140, 0.22),
+      inset 0 1px 0 rgba(255, 255, 255, 1),
+      inset 0 -2px 3px rgba(25, 85, 145, 0.16);
+  }
+
+  /* Fun 3D Card Bounce & Golden Aero Flash when Points / Level Added */
+  @keyframes cardScorePop {
+    0% {
+      transform: translateZ(10px) rotateX(2deg) scale(1);
+    }
+    30% {
+      transform: translateY(-4px) translateZ(24px) rotateX(-3deg) scale(1.05);
+      border-color: #d48800;
+      box-shadow:
+        0 14px 24px -2px rgba(215, 135, 0, 0.38),
+        0 0 14px rgba(255, 205, 45, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 1);
+    }
+    65% {
+      transform: translateY(1px) translateZ(12px) rotateX(1deg) scale(0.99);
+    }
+    100% {
+      transform: translateZ(10px) rotateX(2deg) scale(1);
+    }
+  }
+
+  @keyframes numberPopJump {
+    0% {
+      transform: scale(1);
+      color: #0b2d4f;
+    }
+    35% {
+      transform: scale(1.32) translateY(-2px);
+      color: #c77400;
+      text-shadow: 0 2px 8px rgba(255, 195, 25, 0.75), 0 1px 0 #ffffff;
+    }
+    70% {
+      transform: scale(0.95);
+    }
+    100% {
+      transform: scale(1);
+      color: #0b2d4f;
+    }
+  }
+
+  @keyframes floatingPointsRise {
+    0% {
+      opacity: 0;
+      transform: translate(-50%, 6px) scale(0.7);
+    }
+    20% {
+      opacity: 1;
+      transform: translate(-50%, -4px) scale(1.12);
+    }
+    80% {
+      opacity: 1;
+      transform: translate(-50%, -22px) scale(1);
+    }
+    100% {
+      opacity: 0;
+      transform: translate(-50%, -30px) scale(0.92);
+    }
+  }
+
+  .vista-groupbox.score-pop {
+    animation: cardScorePop 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .stat-value.num-pop {
+    animation: numberPopJump 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .floating-points {
+    position: absolute;
+    left: 50%;
+    top: 4px;
+    transform: translateX(-50%);
+    font-size: 12px;
+    font-weight: 800;
+    color: #b86800;
+    background: linear-gradient(to bottom, #fffde6 0%, #ffe680 100%);
+    border: 1px solid #d48800;
+    border-radius: 2px;
+    padding: 1px 6px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    pointer-events: none;
+    white-space: nowrap;
+    z-index: 25;
+    animation: floatingPointsRise 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   }
 
   .vista-groupbox legend {
@@ -240,16 +345,17 @@ tetris_html = """
     padding: 0;
     margin-bottom: 2px;
     letter-spacing: 0.6px;
-    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.95);
   }
 
   .stat-value {
-    font-size: 20px;
+    font-size: 21px;
     font-weight: 700;
     color: #0b2d4f;
     text-align: center;
     margin: 0;
-    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
+    display: block;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.95), 0 2px 3px rgba(10, 40, 80, 0.15);
   }
 
   .controls-hint {
@@ -266,11 +372,11 @@ tetris_html = """
     line-height: 1.5;
   }
 
-  /* Vista / 7 Golden Button Style Matching Reference 1 */
+  /* Vista / 7 Golden Button Style — Crisp Reduced Corners */
   .vista-btn {
     background: linear-gradient(to bottom, #f5faff 0%, #d2e7fc 44%, #a8cef4 84%, #8bbceb 100%);
     border: 1px solid #4283c2;
-    border-radius: 6px;
+    border-radius: 3px;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 
                 inset 0 -1px 2px rgba(20, 80, 145, 0.22);
     color: #071324;
@@ -317,7 +423,7 @@ tetris_html = """
     align-items: center;
   }
 
-  /* Glossy Frutiger Aero Glass Orbs with Curved Specular Dome (No Side Glow) */
+  /* Glossy Frutiger Aero Glass Orbs with Curved Specular Dome */
   .aero-circle-btn {
     position: relative;
     width: 52px;
@@ -404,7 +510,7 @@ tetris_html = """
     animation: win7Pulse 1.8s infinite;
   }
 
-  /* Vista Dialog Popup Modal (Fixed pointer-events so hidden modal never blocks clicks) */
+  /* Vista Dialog Popup Modal — Crisp Reduced Corners */
   .modal-overlay {
     position: absolute;
     top: 0; left: 0; right: 0; bottom: 0;
@@ -418,7 +524,7 @@ tetris_html = """
     opacity: 0;
     pointer-events: none;
     transition: 0.2s ease-in-out;
-    border-radius: 8px;
+    border-radius: 4px;
   }
 
   .modal-overlay.active {
@@ -430,7 +536,7 @@ tetris_html = """
   .dialog-box {
     background: linear-gradient(135deg, #f5fbff 0%, #d5eafc 100%);
     border: 2px solid #3c7fb1;
-    border-radius: 6px;
+    border-radius: 3px;
     width: 290px;
     box-shadow: 0 20px 45px rgba(5,20,40,0.5), inset 0 1px 0 rgba(255,255,255,0.95);
     overflow: hidden;
@@ -535,11 +641,11 @@ tetris_html = """
     <canvas id="tetris" width="240" height="408" tabindex="1"></canvas>
     <div class="side-panel">
       <div>
-        <div class="vista-groupbox">
+        <div class="vista-groupbox" id="scoreBox">
           <legend>SCORE</legend>
           <p class="stat-value" id="score">0</p>
         </div>
-        <div class="vista-groupbox">
+        <div class="vista-groupbox" id="levelBox">
           <legend>LEVEL</legend>
           <p class="stat-value" id="level">1</p>
         </div>
@@ -830,8 +936,31 @@ function collide(arena, player) {
     return false;
 }
 
+function triggerScoreAnim(boxId, valueId, labelText) {
+    const box = document.getElementById(boxId);
+    const valEl = document.getElementById(valueId);
+    if (!box || !valEl) return;
+
+    box.classList.remove('score-pop');
+    valEl.classList.remove('num-pop');
+    void box.offsetWidth;
+    box.classList.add('score-pop');
+    valEl.classList.add('num-pop');
+
+    if (labelText) {
+        const badge = document.createElement('div');
+        badge.className = 'floating-points';
+        badge.innerText = labelText;
+        box.appendChild(badge);
+        setTimeout(() => badge.remove(), 860);
+    }
+}
+
 function arenaSweep() {
     let rowCount = 1;
+    let pointsGained = 0;
+    const prevLevel = player.level;
+
     outer: for (let y = arena.length - 1; y > 0; --y) {
         for (let x = 0; x < arena[y].length; x++) {
             if (arena[y][x] === 0) {
@@ -842,9 +971,18 @@ function arenaSweep() {
         arena.unshift(row);
         ++y;
 
-        player.score += rowCount * 100 * player.level;
+        const pts = rowCount * 100 * player.level;
+        player.score += pts;
+        pointsGained += pts;
         rowCount *= 2;
         player.level = Math.floor(player.score / 500) + 1;
+    }
+
+    if (pointsGained > 0) {
+        triggerScoreAnim('scoreBox', 'score', `+${pointsGained}`);
+        if (player.level > prevLevel) {
+            setTimeout(() => triggerScoreAnim('levelBox', 'level', `LEVEL UP!`), 140);
+        }
     }
 }
 
