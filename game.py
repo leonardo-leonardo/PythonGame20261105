@@ -167,16 +167,17 @@ tetris_html = """
     background: linear-gradient(to bottom, #fffde6 0%, #fff2a6 48%, #ffcf24 49%, #f59b00 84%, #ffd84d 95%, #e88c00 100%);
     border-color: #d48800;
     color: #071324;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.96),
+                inset 0 -1px 2px rgba(175, 105, 0, 0.25),
                 0 0 8px rgba(255, 200, 30, 0.75);
   }
 
   .vista-ctrl-btn:active {
-    background: linear-gradient(to bottom, #ffbe2e 0%, #f59b00 49%, #e08200 50%, #c46800 100%);
-    border-color: #9e5300;
+    background: linear-gradient(to bottom, #ffd86b 0%, #f5b82e 49%, #e69e17 50%, #cf8408 86%, #eab02a 100%);
+    border-color: #a86205;
     color: #071324;
-    box-shadow: inset 0 1.5px 3px rgba(95, 42, 0, 0.42),
-                inset 0 1px 0 rgba(255, 240, 185, 0.7);
+    box-shadow: inset 0 2px 4px rgba(105, 52, 0, 0.45),
+                inset 0 1px 0 rgba(255, 245, 195, 0.75);
   }
 
   .window-body {
@@ -266,13 +267,13 @@ tetris_html = """
     line-height: 1.5;
   }
 
-  /* Vista / 7 Golden Button Style Matching Reference */
+  /* Vista / 7 Golden Button Style — Softer Pressed Tone & Added Depth */
   .vista-btn {
     background: linear-gradient(to bottom, #f5faff 0%, #d2e7fc 44%, #a8cef4 84%, #8bbceb 100%);
     border: 1px solid #4283c2;
     border-radius: 6px;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 
-                inset 0 -1px 1px rgba(20, 80, 145, 0.18);
+                inset 0 -1px 2px rgba(20, 80, 145, 0.22);
     color: #071324;
     font-family: 'Segoe UI', Tahoma, sans-serif;
     font-size: 11px;
@@ -291,16 +292,18 @@ tetris_html = """
     border-color: #d48800;
     color: #071324;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.96),
+                inset 0 -1px 2px rgba(175, 105, 0, 0.28),
                 0 0 12px rgba(255, 200, 30, 0.78),
                 0 0 5px rgba(255, 175, 10, 0.48);
   }
 
   .vista-btn:active {
-    background: linear-gradient(to bottom, #ffbe2e 0%, #f59b00 49%, #e08200 50%, #c46800 100%);
-    border-color: #9e5300;
+    background: linear-gradient(to bottom, #ffd86b 0%, #f5b82e 49%, #e69e17 50%, #cf8408 86%, #eab02a 100%);
+    border-color: #a86205;
     color: #071324;
-    box-shadow: inset 0 1.5px 3px rgba(95, 42, 0, 0.42),
-                inset 0 1px 0 rgba(255, 240, 185, 0.7);
+    box-shadow: inset 0 2px 5px rgba(105, 52, 0, 0.45),
+                inset 0 1px 0 rgba(255, 245, 195, 0.75),
+                inset 0 -1px 2px rgba(255, 225, 120, 0.35);
   }
 
   /* Mobile Touch Controls Bar — Sleek 2010s Glass Dock */
