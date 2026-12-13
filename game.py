@@ -164,7 +164,7 @@ tetris_html = """
   }
 
   .vista-ctrl-btn:hover {
-    background: linear-gradient(to bottom, #fffde6 0%, #fff2a6 48%, #ffcf24 49%, #f59b00 84%, #ffd84d 95%, #e88c00 100%);
+    background: linear-gradient(to bottom, #fffde6 0%, #fff2a6 48%, #ffcf24 49%, #f59b00 72%, #ffd647 86%, #ffe680 93%, #e88c00 100%);
     border-color: #d48800;
     color: #071324;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.96),
@@ -267,7 +267,7 @@ tetris_html = """
     line-height: 1.5;
   }
 
-  /* Vista / 7 Golden Button Style — Softer Pressed Tone & Added Depth */
+  /* Vista / 7 Golden Button Style — Full-Width Horizontal Bottom Sheen */
   .vista-btn {
     background: linear-gradient(to bottom, #f5faff 0%, #d2e7fc 44%, #a8cef4 84%, #8bbceb 100%);
     border: 1px solid #4283c2;
@@ -288,7 +288,7 @@ tetris_html = """
   }
 
   .vista-btn:hover {
-    background: linear-gradient(to bottom, #fffde6 0%, #fff2a6 48%, #ffcf24 49%, #f59b00 84%, #ffd84d 95%, #e88c00 100%);
+    background: linear-gradient(to bottom, #fffde6 0%, #fff2a6 48%, #ffcf24 49%, #f59b00 72%, #ffd647 86%, #ffe680 93%, #e88c00 100%);
     border-color: #d48800;
     color: #071324;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.96),
