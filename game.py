@@ -473,15 +473,15 @@ tetris_html = r"""
     line-height: 1.55;
   }
 
-  /* Playful Aero Glass Button with Clean Physical Depth */
+  /* Playful Aero Glass Button with Soft Ambient Drop Shadow (No Fake Border Lip) */
   .vista-btn {
     position: relative;
     background: linear-gradient(180deg, #b2e2ff 0%, #7ec6ff 44%, #4ca1f5 84%, #85caff 100%);
     border: 1px solid #2b73c4;
     border-radius: 6px;
     box-shadow:
-      0 4px 0 #1d5b99,
-      0 6px 12px rgba(7, 36, 78, 0.2),
+      0 7px 15px rgba(8, 38, 82, 0.24),
+      0 2px 5px rgba(15, 72, 138, 0.16),
       inset 0 1.5px 0 rgba(255, 255, 255, 0.92);
     color: #06182e;
     font-family: 'Segoe UI', Tahoma, sans-serif;
@@ -522,19 +522,19 @@ tetris_html = r"""
   @keyframes loginAeroBluePulse {
     0% {
       box-shadow:
-        0 4px 0 #1d5b99,
+        0 7px 16px rgba(8, 38, 82, 0.24),
         0 0 10px rgba(56, 182, 255, 0.65),
         inset 0 1.5px 0 rgba(255, 255, 255, 0.95);
     }
     50% {
       box-shadow:
-        0 4px 0 #1d5b99,
+        0 9px 20px rgba(8, 38, 82, 0.28),
         0 0 18px rgba(92, 198, 255, 0.9),
         inset 0 1.5px 0 rgba(255, 255, 255, 1);
     }
     100% {
       box-shadow:
-        0 4px 0 #1d5b99,
+        0 7px 16px rgba(8, 38, 82, 0.24),
         0 0 10px rgba(56, 182, 255, 0.65),
         inset 0 1.5px 0 rgba(255, 255, 255, 0.95);
     }
@@ -553,20 +553,19 @@ tetris_html = r"""
     color: #071324;
     transform: translateY(-1.5px) scale(1.015);
     box-shadow:
-      0 5.5px 0 #1d5b99,
-      0 8px 14px rgba(7, 36, 78, 0.24),
+      0 10px 20px rgba(8, 38, 82, 0.28),
+      0 3px 7px rgba(199, 123, 0, 0.2),
       inset 0 1.5px 0 rgba(255, 255, 255, 0.96);
   }
 
-  /* Reverted Playful Pressed State: Bouncy Squash + Clean Rim Depth */
+  /* Reverted Playful Pressed State: Bouncy Squash + Soft Shadow */
   .vista-btn:active {
     background: linear-gradient(to bottom, #fff2ad 0%, #ffcf24 48%, #f59c00 86%, #ffe078 100%);
     border-color: #b87200;
     color: #071324;
-    transform: translateY(3px) scale(0.97, 0.93);
+    transform: translateY(2px) scale(0.97, 0.93);
     box-shadow:
-      0 1px 0 #1d5b99,
-      0 2px 5px rgba(7, 36, 78, 0.22),
+      0 3px 7px rgba(8, 38, 82, 0.2),
       inset 0 2px 5px rgba(125, 62, 0, 0.42);
   }
 
@@ -574,8 +573,7 @@ tetris_html = r"""
   .sync-action-btn:active {
     transform: translateY(2px) scale(0.97, 0.94);
     box-shadow:
-      0 2px 0 #1d5b99,
-      0 3px 6px rgba(7, 36, 78, 0.22),
+      0 3px 7px rgba(8, 38, 82, 0.2),
       inset 0 2px 5px rgba(125, 62, 0, 0.42);
   }
 
