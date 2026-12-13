@@ -165,8 +165,7 @@ tetris_html = r"""
     background: linear-gradient(to bottom, #fffde6 0%, #fff2a6 49%, #ffcf24 50%, #f59b00 100%);
     border-color: #d48800;
     color: #071324;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95),
-                0 0 8px rgba(255, 200, 30, 0.75);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
   }
 
   .vista-ctrl-btn:active {
@@ -234,8 +233,28 @@ tetris_html = r"""
   .side-actions {
     display: flex;
     flex-direction: column;
-    gap: 11px;
+    gap: 12px;
     margin-top: 2px;
+  }
+
+  .save-reminder-pill {
+    margin-top: 10px;
+    padding: 6px 8px;
+    border-radius: 6px;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.78) 0%, rgba(214, 235, 255, 0.68) 100%);
+    border: 1px solid rgba(76, 134, 196, 0.55);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 3px 7px rgba(10, 40, 80, 0.14);
+    font-size: 9.5px;
+    line-height: 1.35;
+    color: #133c69;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  .save-reminder-pill.saved {
+    background: linear-gradient(to bottom, rgba(235, 255, 245, 0.85) 0%, rgba(196, 240, 218, 0.75) 100%);
+    border-color: rgba(45, 145, 105, 0.55);
+    color: #0e4e34;
   }
 
   /* Early-2010s Floating Card Style in Vista Blue */
@@ -261,7 +280,6 @@ tetris_html = r"""
       border-color: #d48800;
       box-shadow:
         0 8px 16px rgba(12, 46, 88, 0.34),
-        0 0 10px rgba(255, 200, 30, 0.65),
         inset 0 1px 0 rgba(255, 255, 255, 0.98);
     }
     65% { transform: scale(0.98); }
@@ -352,7 +370,7 @@ tetris_html = r"""
     color: #1e395b;
     border-top: 1px solid rgba(138, 180, 223, 0.6);
     padding-top: 8px;
-    margin-top: 12px;
+    margin-top: 10px;
     font-weight: 400;
   }
 
@@ -361,14 +379,18 @@ tetris_html = r"""
     line-height: 1.55;
   }
 
-  /* Early-2010s Squared-Rounded Physical Button Style */
+  /* Early-2010s Squared-Rounded Physical Button with 10x Glossy Shadow & Button-Only Hover Glow */
   .vista-btn {
-    background: linear-gradient(to bottom, #f7fbff 0%, #d4e8fc 46%, #a4ccf5 48%, #c5e0fb 100%);
-    border: 1px solid #3978b8;
+    position: relative;
+    background: linear-gradient(to bottom, #ffffff 0%, #dceeff 44%, #9cc7f5 48%, #c7e2fc 86%, #dff0ff 100%);
+    border: 1px solid #3575b5;
     border-radius: 6px;
-    box-shadow: 0 4px 0 #2a639e,
-                0 6px 10px rgba(10, 40, 80, 0.22),
-                inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    box-shadow:
+      0 5px 0 #265e96,
+      0 10px 18px rgba(8, 34, 72, 0.28),
+      0 16px 26px rgba(14, 62, 124, 0.14),
+      inset 0 2px 1px rgba(255, 255, 255, 0.98),
+      inset 0 -3px 5px rgba(32, 92, 158, 0.26);
     color: #071324;
     font-family: 'Segoe UI', Tahoma, sans-serif;
     font-size: 11px;
@@ -378,12 +400,26 @@ tetris_html = r"""
     width: 100%;
     text-align: center;
     white-space: nowrap;
-    transition: transform 0.09s ease,
-                box-shadow 0.09s ease,
-                background 0.12s ease,
-                border-color 0.12s ease;
+    transition: transform 0.1s cubic-bezier(0.34, 1.56, 0.64, 1),
+                box-shadow 0.12s ease,
+                background 0.14s ease,
+                border-color 0.14s ease;
     margin-bottom: 0;
     user-select: none;
+    overflow: hidden;
+  }
+
+  /* Crisp top-edge glossy reflection strip inside the button */
+  .vista-btn::before {
+    content: "";
+    position: absolute;
+    top: 1px;
+    left: 4%;
+    width: 92%;
+    height: 40%;
+    border-radius: 4px 4px 50% 50%;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.08) 100%);
+    pointer-events: none;
   }
 
   .window.maximized .vista-btn {
@@ -391,26 +427,31 @@ tetris_html = r"""
     padding: 8px 13px;
   }
 
+  /* Glows ONLY inside the button face/rim — shadow stays crisp dark blue/amber-ground without outer aura */
   .vista-btn:hover {
-    background: linear-gradient(to bottom, #fffef0 0%, #fff3b0 47%, #ffcf24 49%, #f59b00 100%);
-    border-color: #c97d00;
+    background: linear-gradient(to bottom, #ffffff 0%, #fff4b8 44%, #ffd026 48%, #f79e02 86%, #ffe17d 100%);
+    border-color: #c77b00;
     color: #071324;
     transform: translateY(-1px);
-    box-shadow: 0 5px 0 #b86c00,
-                0 8px 14px rgba(180, 110, 0, 0.28),
-                0 0 10px rgba(255, 200, 30, 0.65),
-                inset 0 1px 0 rgba(255, 255, 255, 0.98);
+    box-shadow:
+      0 6px 0 #b06700,
+      0 12px 20px rgba(8, 34, 72, 0.32),
+      0 18px 28px rgba(14, 62, 124, 0.16),
+      inset 0 2px 2px rgba(255, 255, 255, 1),
+      inset 0 0 12px rgba(255, 245, 175, 0.85),
+      inset 0 -3px 6px rgba(185, 98, 0, 0.34);
   }
 
   .vista-btn:active {
-    background: linear-gradient(to bottom, #ffe07d 0%, #f5be38 48%, #e49b16 50%, #cf8408 100%);
-    border-color: #9e5c04;
+    background: linear-gradient(to bottom, #ffe48a 0%, #f5be38 46%, #e39812 50%, #f7b836 100%);
+    border-color: #9c5903;
     color: #071324;
-    transform: translateY(2px);
-    box-shadow: 0 2px 0 #8a4f03,
-                0 3px 6px rgba(10, 40, 80, 0.2),
-                inset 0 2px 4px rgba(105, 52, 0, 0.35),
-                inset 0 1px 0 rgba(255, 245, 195, 0.8);
+    transform: translateY(3px);
+    box-shadow:
+      0 2px 0 #824902,
+      0 5px 10px rgba(8, 34, 72, 0.24),
+      inset 0 3px 6px rgba(105, 50, 0, 0.42),
+      inset 0 -1px 3px rgba(255, 248, 200, 0.75);
   }
 
   /* Mobile Touch Controls Bar — Sleek Playful Glass Orbs */
@@ -446,7 +487,7 @@ tetris_html = r"""
     background: radial-gradient(circle at 50% 88%, rgba(120, 242, 230, 0.72) 0%, transparent 56%),
                 radial-gradient(circle at 42% 24%, #aee8ff 0%, #2298f5 46%, #0a54ba 86%, #053273 100%);
     border: 1.5px solid #1562bd;
-    box-shadow: 0 5px 10px rgba(7, 42, 92, 0.34),
+    box-shadow: 0 7px 14px rgba(7, 42, 92, 0.38),
                 inset 0 2px 4px rgba(255, 255, 255, 0.95), 
                 inset 0 -3px 6px rgba(4, 26, 70, 0.65);
     color: white;
@@ -503,24 +544,22 @@ tetris_html = r"""
                 radial-gradient(circle at 42% 24%, #d2f4ff 0%, #36afff 46%, #0d67db 86%, #073f8f 100%);
     border-color: #1977de;
     animation: playfulProHover 0.36s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-    box-shadow: 0 7px 14px rgba(14, 92, 196, 0.42),
-                0 0 10px rgba(110, 215, 255, 0.62),
-                inset 0 2px 4px rgba(255, 255, 255, 0.98), 
-                inset 0 -3px 5px rgba(7, 42, 105, 0.56);
+    box-shadow: 0 9px 16px rgba(7, 42, 92, 0.42),
+                inset 0 2px 5px rgba(255, 255, 255, 0.98), 
+                inset 0 -3px 6px rgba(7, 42, 105, 0.58);
   }
 
   .aero-circle-btn:hover svg {
     transform: scale(1.1) rotate(-3deg);
   }
 
-  /* Controlled depth when pressed */
   .aero-circle-btn:active {
     animation: none;
     transform: translateY(2px) scale(1.04, 0.94);
     background: radial-gradient(circle at 50% 88%, rgba(120, 245, 225, 0.8) 0%, transparent 56%),
                 radial-gradient(circle at 45% 30%, #8cd2ff 0%, #1d8be8 48%, #0848a3 100%);
     border-color: #0e52a3;
-    box-shadow: 0 2px 6px rgba(7, 42, 92, 0.35),
+    box-shadow: 0 3px 7px rgba(7, 42, 92, 0.35),
                 inset 0 2px 5px rgba(4, 20, 52, 0.58),
                 inset 0 -3px 4px rgba(155, 235, 255, 0.52);
   }
@@ -544,9 +583,9 @@ tetris_html = r"""
   }
 
   @keyframes win7Pulse {
-    0% { box-shadow: 0 4px 0 #2a639e, 0 0 0 0 rgba(74, 144, 226, 0.65), inset 0 1px 0 rgba(255,255,255,1); }
-    70% { box-shadow: 0 4px 0 #2a639e, 0 0 0 8px rgba(74, 144, 226, 0), inset 0 1px 0 rgba(255,255,255,1); }
-    100% { box-shadow: 0 4px 0 #2a639e, 0 0 0 0 rgba(74, 144, 226, 0), inset 0 1px 0 rgba(255,255,255,1); }
+    0% { box-shadow: 0 5px 0 #265e96, 0 10px 18px rgba(8, 34, 72, 0.28), inset 0 2px 1px rgba(255,255,255,0.98); }
+    50% { box-shadow: 0 5px 0 #265e96, 0 12px 22px rgba(8, 34, 72, 0.34), inset 0 2px 2px rgba(255,255,255,1); }
+    100% { box-shadow: 0 5px 0 #265e96, 0 10px 18px rgba(8, 34, 72, 0.28), inset 0 2px 1px rgba(255,255,255,0.98); }
   }
 
   .pulse-btn {
@@ -632,7 +671,7 @@ tetris_html = r"""
   }
 
   .auth-tab-btn.active-tab {
-    background: linear-gradient(to bottom, #fffef0 0%, #fff0a3 48%, #ffcf24 50%, #f59b00 100%);
+    background: linear-gradient(to bottom, #ffffff 0%, #fff0a3 46%, #ffcf24 50%, #f59b00 100%);
     border-color: #c97d00;
   }
 
@@ -719,6 +758,7 @@ tetris_html = r"""
     .vista-groupbox { flex: 1 1 45%; margin-bottom: 0; padding: 6px 8px; }
     .side-actions { flex-direction: row; flex-wrap: wrap; width: 100%; gap: 8px; }
     .vista-btn { flex: 1 1 30%; margin-bottom: 0; font-size: 10px; padding: 6px 6px; }
+    .save-reminder-pill { width: 100%; margin-top: 6px; }
     .controls-hint { display: none; }
     .mobile-touch-pad { display: flex; }
     canvas { width: 170px; height: 289px; }
@@ -758,6 +798,9 @@ tetris_html = r"""
           <button type="button" class="vista-btn" id="startBtn">😊 START</button>
           <button type="button" class="vista-btn" id="syncBoardBtn">🌐 SYNC / TOP 10</button>
           <button type="button" class="vista-btn" id="helpBtn">❓ HELP</button>
+        </div>
+        <div class="save-reminder-pill" id="saveReminderPill">
+          💡 Tip: Register in SYNC / TOP 10 to save your progress!
         </div>
       </div>
       <div class="controls-hint">
@@ -867,11 +910,23 @@ tetris_html = r"""
   function updateSyncUI() {
     const bestScoreEl = document.getElementById("bestScoreSub");
     const bestLevelEl = document.getElementById("bestLevelSub");
+    const reminderEl = document.getElementById("saveReminderPill");
+
     const nameTag = sessionSync.loggedIn && sessionSync.playerName
       ? sessionSync.playerName + " (" + sessionSync.bestScore + ")"
       : String(sessionSync.bestScore);
     if (bestScoreEl) bestScoreEl.innerText = "BEST: " + nameTag;
     if (bestLevelEl) bestLevelEl.innerText = "BEST LVL: " + sessionSync.bestLevel;
+
+    if (reminderEl) {
+      if (sessionSync.loggedIn && sessionSync.playerName) {
+        reminderEl.classList.add("saved");
+        reminderEl.innerText = "✅ Progress saving to " + sessionSync.playerName + " (" + sessionSync.syncCode + ")";
+      } else {
+        reminderEl.classList.remove("saved");
+        reminderEl.innerText = "💡 Remember to register in SYNC / TOP 10 to save your progress!";
+      }
+    }
   }
 
   async function fetchProfileRow(code) {
@@ -1344,8 +1399,8 @@ tetris_html = r"""
       showPopup(
         "🌟 Game Over",
         sessionSync.loggedIn
-          ? "Score: " + finalScore + " | Level: " + finalLevel + "\nRecorded for " + sessionSync.playerName + " (" + sessionSync.syncCode + "). Play again?"
-          : "Score: " + finalScore + " | Level: " + finalLevel + "\nLog in or register in SYNC / TOP 10 to save scores. Play again?",
+          ? "Score: " + finalScore + " | Level: " + finalLevel + "\nProgress saved for " + sessionSync.playerName + " (" + sessionSync.syncCode + "). Play again?"
+          : "Score: " + finalScore + " | Level: " + finalLevel + "\nGentle reminder: register in SYNC / TOP 10 to save your progress! Play again?",
         "Play Again"
       );
     }
@@ -1529,9 +1584,12 @@ tetris_html = r"""
   startBtn.addEventListener("click", function () {
     canvas.focus();
     if (!isRunning) {
+      const regTip = sessionSync.loggedIn
+        ? "\nSaving progress for: " + sessionSync.playerName + " (" + sessionSync.syncCode + ")"
+        : "\n💡 Gentle reminder: Register in SYNC / TOP 10 to save your progress!";
       showPopup(
         "🎮 Game Controls",
-        "• Move: Arrow Keys / A & D\n• Rotate: Up Arrow / W\n• Soft Drop: Down Arrow / S\n• Hard Drop: Spacebar\n\nHave fun stacking!",
+        "• Move: Arrow Keys / A & D\n• Rotate: Up Arrow / W\n• Soft Drop: Down Arrow / S\n• Hard Drop: Spacebar" + regTip,
         "Start Game"
       );
     } else {
@@ -1548,7 +1606,7 @@ tetris_html = r"""
     let mode = sessionSync.loggedIn ? "login" : "register";
     const leadPrompt = sessionSync.loggedIn
       ? "Signed in as " + sessionSync.playerName + " (" + sessionSync.syncCode + ")."
-      : "First time here? Enter your Player Name & Sync Code to Register, or switch to Login:";
+      : "First time here? Register your Player Name & Sync Code to save your progress, or switch to Login:";
 
     const extraHtml =
       '<div class="auth-tabs">' +
@@ -1582,7 +1640,7 @@ tetris_html = r"""
         logBtn.classList.remove("active-tab");
         nameRow.style.display = "flex";
         submitBtn.innerText = "Register";
-        statusEl.innerText = "First-time setup: enter your Player Name and Sync Code to register.";
+        statusEl.innerText = "New player: enter your Player Name and Sync Code to register and save progress.";
       } else {
         logBtn.classList.add("active-tab");
         regBtn.classList.remove("active-tab");
@@ -1633,7 +1691,7 @@ tetris_html = r"""
     startBtn.innerText = "😊 START";
     showPopup(
       "📖 How to Play Tetris",
-      "1. Position and rotate falling blocks to form complete horizontal lines.\n2. Completed lines clear instantly and award points.\n3. Every 500 points increases level and speed!\n4. Register or Log In under SYNC / TOP 10 to save across devices.",
+      "1. Position and rotate falling blocks to form complete horizontal lines.\n2. Completed lines clear instantly and award points.\n3. Every 500 points increases level and speed!\n4. Register or Log In under SYNC / TOP 10 to save your progress across devices.",
       "Got it!"
     );
   });
