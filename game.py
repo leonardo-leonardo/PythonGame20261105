@@ -49,7 +49,7 @@ tetris_html = """
     touch-action: manipulation;
   }
 
-  /* Windows Vista Aero Glass Window Frame — Crisp Reduced Corners */
+  /* Windows Vista Aero Glass Window Frame */
   .window {
     background: linear-gradient(135deg, rgba(230, 242, 255, 0.94) 0%, rgba(195, 222, 250, 0.88) 100%);
     backdrop-filter: blur(25px);
@@ -164,15 +164,15 @@ tetris_html = """
   }
 
   .vista-ctrl-btn:hover {
-    background: linear-gradient(to bottom, #fffde6 0%, #fff2a6 48%, #ffcf24 49%, #f59b00 88%, #ffd84d 96%, #e88c00 100%);
+    background: linear-gradient(to bottom, #fffde6 0%, #fff2a6 49%, #ffcf24 50%, #f59b00 100%);
     border-color: #d48800;
     color: #071324;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95),
                 0 0 8px rgba(255, 200, 30, 0.75);
   }
 
   .vista-ctrl-btn:active {
-    background: linear-gradient(to bottom, #ffd86b 0%, #f5b82e 49%, #e69e17 50%, #cf8408 88%, #eab02a 100%);
+    background: linear-gradient(to bottom, #ffd86b 0%, #f5b82e 49%, #e69e17 50%, #cf8408 100%);
     border-color: #a86205;
     color: #071324;
     box-shadow: inset 0 2px 4px rgba(105, 52, 0, 0.42),
@@ -213,7 +213,7 @@ tetris_html = """
     flex-direction: column;
     justify-content: space-between;
     width: 170px;
-    perspective: 700px;
+    perspective: 520px;
     transition: width 0.24s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
@@ -221,121 +221,125 @@ tetris_html = """
     width: 220px;
   }
 
-  /* 3D Floating Glass Scoreboard Cards with Crisp Corners */
+  /* Real 3D Floating Scoreboard Cards with Crisp Corners */
   .vista-groupbox {
-    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.97) 0%, rgba(234, 246, 255, 0.92) 48%, rgba(198, 226, 252, 0.94) 49%, rgba(218, 240, 255, 0.98) 100%);
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.96) 0%, rgba(228, 244, 255, 0.9) 49%, rgba(196, 225, 252, 0.94) 50%, rgba(216, 238, 255, 0.98) 100%);
     border: 1px solid #3c7fb1;
-    border-bottom: 2px solid #2b6291;
     border-radius: 3px;
     padding: 9px 12px;
     box-shadow:
-      0 7px 14px -3px rgba(10, 38, 75, 0.28),
-      0 3px 5px rgba(15, 55, 105, 0.18),
-      inset 0 1px 0 rgba(255, 255, 255, 1),
-      inset 0 -2px 3px rgba(25, 85, 145, 0.18);
+      0 1px 0 #295c8a,
+      0 2px 0 #224e75,
+      0 3px 0 #1b4061,
+      0 10px 18px rgba(5, 22, 48, 0.35),
+      inset 0 1px 0 rgba(255, 255, 255, 1);
     margin-bottom: 10px;
     position: relative;
-    transform: translateZ(10px) rotateX(2deg);
     transform-style: preserve-3d;
-    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-                box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-                border-color 0.22s ease;
+    transform: rotateX(7deg) rotateY(-4deg) translateZ(12px);
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1);
     overflow: visible;
   }
 
   .vista-groupbox:hover {
-    transform: translateY(-2px) translateZ(16px) rotateX(0deg);
+    transform: rotateX(2deg) rotateY(-1deg) translateY(-2px) translateZ(20px);
     box-shadow:
-      0 11px 20px -3px rgba(10, 42, 85, 0.34),
-      0 4px 8px rgba(20, 75, 140, 0.22),
-      inset 0 1px 0 rgba(255, 255, 255, 1),
-      inset 0 -2px 3px rgba(25, 85, 145, 0.16);
+      0 1px 0 #295c8a,
+      0 2px 0 #224e75,
+      0 3px 0 #1b4061,
+      0 4px 0 #15334f,
+      0 14px 24px rgba(5, 22, 48, 0.42),
+      inset 0 1px 0 rgba(255, 255, 255, 1);
   }
 
-  /* Fun 3D Card Bounce & Golden Aero Flash when Points / Level Added */
-  @keyframes cardScorePop {
+  /* Real 3D Flip/Pop Animation when Points or Level are Added */
+  @keyframes card3dPop {
     0% {
-      transform: translateZ(10px) rotateX(2deg) scale(1);
+      transform: rotateX(7deg) rotateY(-4deg) translateZ(12px) scale(1);
     }
     30% {
-      transform: translateY(-4px) translateZ(24px) rotateX(-3deg) scale(1.05);
+      transform: rotateX(-12deg) rotateY(6deg) translateY(-5px) translateZ(32px) scale(1.06);
       border-color: #d48800;
       box-shadow:
-        0 14px 24px -2px rgba(215, 135, 0, 0.38),
-        0 0 14px rgba(255, 205, 45, 0.65),
+        0 1px 0 #a86205,
+        0 2px 0 #8a4f03,
+        0 3px 0 #6e3e02,
+        0 4px 0 #542f01,
+        0 16px 26px rgba(160, 95, 0, 0.45),
         inset 0 1px 0 rgba(255, 255, 255, 1);
     }
     65% {
-      transform: translateY(1px) translateZ(12px) rotateX(1deg) scale(0.99);
+      transform: rotateX(10deg) rotateY(-5deg) translateY(1px) translateZ(16px) scale(0.99);
     }
     100% {
-      transform: translateZ(10px) rotateX(2deg) scale(1);
+      transform: rotateX(7deg) rotateY(-4deg) translateZ(12px) scale(1);
     }
   }
 
-  @keyframes numberPopJump {
+  @keyframes value3dJump {
     0% {
-      transform: scale(1);
+      transform: translateZ(8px) scale(1);
       color: #0b2d4f;
     }
     35% {
-      transform: scale(1.32) translateY(-2px);
-      color: #c77400;
-      text-shadow: 0 2px 8px rgba(255, 195, 25, 0.75), 0 1px 0 #ffffff;
+      transform: translateZ(22px) rotateX(-10deg) scale(1.3);
+      color: #c46e00;
+      text-shadow: 0 2px 0 rgba(255, 255, 255, 0.9), 0 5px 10px rgba(180, 110, 0, 0.45);
     }
     70% {
-      transform: scale(0.95);
+      transform: translateZ(10px) scale(0.96);
     }
     100% {
-      transform: scale(1);
+      transform: translateZ(8px) scale(1);
       color: #0b2d4f;
     }
   }
 
-  @keyframes floatingPointsRise {
+  @keyframes floating3dRise {
     0% {
       opacity: 0;
-      transform: translate(-50%, 6px) scale(0.7);
+      transform: translate(-50%, 6px) translateZ(18px) rotateX(-12deg) scale(0.75);
     }
     20% {
       opacity: 1;
-      transform: translate(-50%, -4px) scale(1.12);
+      transform: translate(-50%, -4px) translateZ(28px) rotateX(0deg) scale(1.1);
     }
     80% {
       opacity: 1;
-      transform: translate(-50%, -22px) scale(1);
+      transform: translate(-50%, -22px) translateZ(24px) scale(1);
     }
     100% {
       opacity: 0;
-      transform: translate(-50%, -30px) scale(0.92);
+      transform: translate(-50%, -30px) translateZ(14px) scale(0.9);
     }
   }
 
   .vista-groupbox.score-pop {
-    animation: cardScorePop 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+    animation: card3dPop 0.55s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .stat-value.num-pop {
-    animation: numberPopJump 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+    animation: value3dJump 0.5s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .floating-points {
     position: absolute;
     left: 50%;
-    top: 4px;
+    top: 3px;
     transform: translateX(-50%);
     font-size: 12px;
     font-weight: 800;
-    color: #b86800;
-    background: linear-gradient(to bottom, #fffde6 0%, #ffe680 100%);
+    color: #9e5600;
+    background: linear-gradient(to bottom, #fffde6 0%, #ffcf24 100%);
     border: 1px solid #d48800;
     border-radius: 2px;
     padding: 1px 6px;
-    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    box-shadow: 0 2px 0 #9e5600, 0 5px 10px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.95);
     pointer-events: none;
     white-space: nowrap;
     z-index: 25;
-    animation: floatingPointsRise 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation: floating3dRise 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   }
 
   .vista-groupbox legend {
@@ -345,6 +349,7 @@ tetris_html = """
     padding: 0;
     margin-bottom: 2px;
     letter-spacing: 0.6px;
+    transform: translateZ(6px);
     text-shadow: 0 1px 0 rgba(255, 255, 255, 0.95);
   }
 
@@ -355,7 +360,8 @@ tetris_html = """
     text-align: center;
     margin: 0;
     display: block;
-    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.95), 0 2px 3px rgba(10, 40, 80, 0.15);
+    transform: translateZ(8px);
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.95);
   }
 
   .controls-hint {
@@ -372,13 +378,13 @@ tetris_html = """
     line-height: 1.5;
   }
 
-  /* Vista / 7 Golden Button Style — Crisp Reduced Corners */
+  /* Clean Button Style Matching Reference 1 (No Fake Extra Layers) */
   .vista-btn {
     background: linear-gradient(to bottom, #f5faff 0%, #d2e7fc 44%, #a8cef4 84%, #8bbceb 100%);
     border: 1px solid #4283c2;
     border-radius: 3px;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 
-                inset 0 -1px 2px rgba(20, 80, 145, 0.22);
+                inset 0 -1px 1px rgba(20, 80, 145, 0.18);
     color: #071324;
     font-family: 'Segoe UI', Tahoma, sans-serif;
     font-size: 11px;
@@ -393,20 +399,18 @@ tetris_html = """
   }
 
   .vista-btn:hover {
-    background: linear-gradient(to bottom, #fffde6 0%, #fff2a6 48%, #ffcf24 49%, #f59b00 88%, #ffd84d 96%, #e88c00 100%);
+    background: linear-gradient(to bottom, #fffde6 0%, #fff2a6 49%, #ffcf24 50%, #f59b00 100%);
     border-color: #d48800;
     color: #071324;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.96),
-                inset 0 -1px 2px rgba(175, 105, 0, 0.25),
-                0 0 12px rgba(255, 200, 30, 0.78),
-                0 0 5px rgba(255, 175, 10, 0.48);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95),
+                0 0 10px rgba(255, 200, 30, 0.75);
   }
 
   .vista-btn:active {
-    background: linear-gradient(to bottom, #ffd86b 0%, #f5b82e 49%, #e69e17 50%, #cf8408 88%, #eab02a 100%);
+    background: linear-gradient(to bottom, #ffd86b 0%, #f5b82e 49%, #e69e17 50%, #cf8408 100%);
     border-color: #a86205;
     color: #071324;
-    box-shadow: inset 0 2px 5px rgba(105, 52, 0, 0.42),
+    box-shadow: inset 0 2px 4px rgba(105, 52, 0, 0.42),
                 inset 0 1px 0 rgba(255, 245, 195, 0.75);
   }
 
@@ -510,7 +514,7 @@ tetris_html = """
     animation: win7Pulse 1.8s infinite;
   }
 
-  /* Vista Dialog Popup Modal — Crisp Reduced Corners */
+  /* Vista Dialog Popup Modal */
   .modal-overlay {
     position: absolute;
     top: 0; left: 0; right: 0; bottom: 0;
@@ -524,7 +528,7 @@ tetris_html = """
     opacity: 0;
     pointer-events: none;
     transition: 0.2s ease-in-out;
-    border-radius: 4px;
+    border-radius: 3px;
   }
 
   .modal-overlay.active {
