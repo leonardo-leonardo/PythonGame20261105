@@ -517,7 +517,7 @@ tetris_html = r"""
     transform: translateY(0);
   }
 
-  /* Mobile Touch Controls Bar — Sleek Playful Glass Orbs */
+  /* Mobile Touch Controls Bar — Pure Aero Blue Glass Orbs (No Greenish Tint or Weird Reflection) */
   .mobile-touch-pad {
     display: none;
     width: 100%;
@@ -547,8 +547,8 @@ tetris_html = r"""
     width: 52px;
     height: 52px;
     border-radius: 50%;
-    background: radial-gradient(circle at 50% 88%, rgba(120, 242, 230, 0.72) 0%, transparent 56%),
-                radial-gradient(circle at 42% 24%, #aee8ff 0%, #2298f5 46%, #0a54ba 86%, #053273 100%);
+    background: radial-gradient(circle at 50% 88%, rgba(165, 226, 255, 0.65) 0%, transparent 56%),
+                radial-gradient(circle at 42% 24%, #b5e9ff 0%, #2499f5 46%, #0a54ba 86%, #053273 100%);
     border: 1.5px solid #1562bd;
     box-shadow: 0 9px 18px rgba(7, 42, 92, 0.36),
                 0 14px 24px rgba(38, 118, 198, 0.16),
@@ -581,19 +581,6 @@ tetris_html = r"""
     transition: opacity 0.14s ease;
   }
 
-  .aero-circle-btn::after {
-    content: "";
-    position: absolute;
-    bottom: 6px;
-    left: 11px;
-    width: 8px;
-    height: 4px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.5);
-    transform: rotate(-25deg);
-    pointer-events: none;
-  }
-
   .aero-circle-btn svg {
     position: relative;
     z-index: 2;
@@ -604,8 +591,8 @@ tetris_html = r"""
   }
 
   .aero-circle-btn:hover {
-    background: radial-gradient(circle at 50% 88%, rgba(155, 252, 232, 0.86) 0%, transparent 58%),
-                radial-gradient(circle at 42% 24%, #d2f4ff 0%, #36afff 46%, #0d67db 86%, #073f8f 100%);
+    background: radial-gradient(circle at 50% 88%, rgba(190, 238, 255, 0.78) 0%, transparent 58%),
+                radial-gradient(circle at 42% 24%, #d6f5ff 0%, #38b0ff 46%, #0d67db 86%, #073f8f 100%);
     border-color: #1977de;
     animation: playfulProHover 0.36s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
     box-shadow: 0 11px 20px rgba(7, 42, 92, 0.4),
@@ -621,7 +608,7 @@ tetris_html = r"""
   .aero-circle-btn:active {
     animation: none;
     transform: translateY(2px) scale(1.04, 0.94);
-    background: radial-gradient(circle at 50% 88%, rgba(120, 245, 225, 0.8) 0%, transparent 56%),
+    background: radial-gradient(circle at 50% 88%, rgba(165, 228, 255, 0.72) 0%, transparent 56%),
                 radial-gradient(circle at 45% 30%, #8cd2ff 0%, #1d8be8 48%, #0848a3 100%);
     border-color: #0e52a3;
     box-shadow: 0 6px 14px rgba(7, 42, 92, 0.32),
@@ -834,9 +821,9 @@ tetris_html = r"""
     </div>
   </div>
 
-  <div class="window-body">
+  <div class="window-body" id="windowBody">
     <canvas id="tetris" width="240" height="408" tabindex="1"></canvas>
-    <div class="side-panel">
+    <div class="side-panel" id="sidePanel">
       <div>
         <div class="vista-groupbox" id="scoreBox">
           <legend>SCORE</legend>
@@ -997,11 +984,29 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
 
   (function initVistaYellowTooltip() {
     const tooltipEl = document.getElementById("accountStatusTooltip");
+    const windowBodyEl = document.getElementById("windowBody");
+    const sidePanelEl = document.getElementById("sidePanel");
     const targets = [
       document.getElementById("syncBoardBtn"),
-      document.getElementById("bestScoreSub")
+      document.getElementById("bestScoreSub"),
+      windowBodyEl,
+      sidePanelEl
     ];
     if (!tooltipEl) return;
+
+    function isOverInteractiveControl(target) {
+      if (!target || !target.closest) return false;
+      return Boolean(target.closest("button, input, canvas, .vista-groupbox, .modal-overlay"));
+    }
+
+    function isInSideRightEmptySpace(e, el) {
+      if (el !== windowBodyEl && el !== sidePanelEl) return false;
+      if (isOverInteractiveControl(e.target)) return false;
+      const panelRect = sidePanelEl ? sidePanelEl.getBoundingClientRect() : null;
+      const bodyRect = windowBodyEl ? windowBodyEl.getBoundingClientRect() : null;
+      if (!panelRect || !bodyRect) return false;
+      return e.clientX >= panelRect.left - 4 && e.clientX <= bodyRect.right;
+    }
 
     function positionTooltip(clientX, clientY, targetEl) {
       const margin = 8;
@@ -1031,10 +1036,20 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
     targets.forEach(function (el) {
       if (!el) return;
       el.addEventListener("mouseenter", function (e) {
+        if ((el === windowBodyEl || el === sidePanelEl) && !isInSideRightEmptySpace(e, el)) return;
         positionTooltip(e.clientX, e.clientY, el);
         tooltipEl.classList.add("visible");
       });
       el.addEventListener("mousemove", function (e) {
+        if (el === windowBodyEl || el === sidePanelEl) {
+          if (!isInSideRightEmptySpace(e, el)) {
+            tooltipEl.classList.remove("visible");
+            return;
+          }
+          positionTooltip(e.clientX, e.clientY, el);
+          tooltipEl.classList.add("visible");
+          return;
+        }
         if (tooltipEl.classList.contains("visible")) {
           positionTooltip(e.clientX, e.clientY, el);
         }
