@@ -1262,10 +1262,10 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
       }
       showPopup(
         "🏆 New High Score!",
-        "You beat your previous best of " + runBaselineBestScore + " pts!\nNew Best: " + scoreVal + " pts · Level " + levelVal + "\n\nKeep going or cancel to pause here?",
-        wasRunning ? "Continue Playing" : "OK",
+        "You passed your own high score! (Previous best: " + runBaselineBestScore + " pts)\nNew Best: " + scoreVal + " pts · Level " + levelVal + "\n\nDo you want to pause here to share with your friends or continue?",
+        "Continue Playing",
         "",
-        wasRunning ? "Cancel" : ""
+        wasRunning ? "Pause" : ""
       );
     }
   }
@@ -2295,6 +2295,7 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
     } else if (title.indexOf("New High Score") !== -1) {
       isRunning = false;
       startBtn.innerText = "😊 START";
+      showNonBlockingToast("⏸️ Paused on your new high score — ready to share!");
     }
     canvas.focus();
   });
