@@ -164,19 +164,18 @@ tetris_html = """
   }
 
   .vista-ctrl-btn:hover {
-    background: linear-gradient(to bottom, #fffde6 0%, #fff2a6 48%, #ffcf24 49%, #f59b00 72%, #ffd647 86%, #ffe680 93%, #e88c00 100%);
+    background: linear-gradient(to bottom, #fffde6 0%, #fff2a6 48%, #ffcf24 49%, #f59b00 88%, #ffd84d 96%, #e88c00 100%);
     border-color: #d48800;
     color: #071324;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.96),
-                inset 0 -1px 2px rgba(175, 105, 0, 0.25),
                 0 0 8px rgba(255, 200, 30, 0.75);
   }
 
   .vista-ctrl-btn:active {
-    background: linear-gradient(to bottom, #ffd86b 0%, #f5b82e 49%, #e69e17 50%, #cf8408 86%, #eab02a 100%);
+    background: linear-gradient(to bottom, #ffd86b 0%, #f5b82e 49%, #e69e17 50%, #cf8408 88%, #eab02a 100%);
     border-color: #a86205;
     color: #071324;
-    box-shadow: inset 0 2px 4px rgba(105, 52, 0, 0.45),
+    box-shadow: inset 0 2px 4px rgba(105, 52, 0, 0.42),
                 inset 0 1px 0 rgba(255, 245, 195, 0.75);
   }
 
@@ -267,7 +266,7 @@ tetris_html = """
     line-height: 1.5;
   }
 
-  /* Vista / 7 Golden Button Style — Full-Width Horizontal Bottom Sheen */
+  /* Vista / 7 Golden Button Style Matching Reference 1 */
   .vista-btn {
     background: linear-gradient(to bottom, #f5faff 0%, #d2e7fc 44%, #a8cef4 84%, #8bbceb 100%);
     border: 1px solid #4283c2;
@@ -288,22 +287,21 @@ tetris_html = """
   }
 
   .vista-btn:hover {
-    background: linear-gradient(to bottom, #fffde6 0%, #fff2a6 48%, #ffcf24 49%, #f59b00 72%, #ffd647 86%, #ffe680 93%, #e88c00 100%);
+    background: linear-gradient(to bottom, #fffde6 0%, #fff2a6 48%, #ffcf24 49%, #f59b00 88%, #ffd84d 96%, #e88c00 100%);
     border-color: #d48800;
     color: #071324;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.96),
-                inset 0 -1px 2px rgba(175, 105, 0, 0.28),
+                inset 0 -1px 2px rgba(175, 105, 0, 0.25),
                 0 0 12px rgba(255, 200, 30, 0.78),
                 0 0 5px rgba(255, 175, 10, 0.48);
   }
 
   .vista-btn:active {
-    background: linear-gradient(to bottom, #ffd86b 0%, #f5b82e 49%, #e69e17 50%, #cf8408 86%, #eab02a 100%);
+    background: linear-gradient(to bottom, #ffd86b 0%, #f5b82e 49%, #e69e17 50%, #cf8408 88%, #eab02a 100%);
     border-color: #a86205;
     color: #071324;
-    box-shadow: inset 0 2px 5px rgba(105, 52, 0, 0.45),
-                inset 0 1px 0 rgba(255, 245, 195, 0.75),
-                inset 0 -1px 2px rgba(255, 225, 120, 0.35);
+    box-shadow: inset 0 2px 5px rgba(105, 52, 0, 0.42),
+                inset 0 1px 0 rgba(255, 245, 195, 0.75);
   }
 
   /* Mobile Touch Controls Bar — Sleek 2010s Glass Dock */
