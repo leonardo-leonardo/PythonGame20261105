@@ -302,6 +302,10 @@ tetris_html = r"""
   }
 
   .win7-account-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
     background: linear-gradient(
       180deg,
       rgba(248, 252, 255, 0.88) 0%,
@@ -317,6 +321,11 @@ tetris_html = r"""
       inset 0 1px 0 rgba(255, 255, 255, 0.95);
     position: relative;
     z-index: 1;
+  }
+
+  .win7-account-main {
+    flex: 1 1 auto;
+    min-width: 0;
   }
 
   .win7-account-top {
@@ -336,6 +345,20 @@ tetris_html = r"""
   }
 
   .win7-shield-icon.hidden {
+    display: none;
+  }
+
+  .win7-verified-shield {
+    width: 28px;
+    height: 32px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    filter: drop-shadow(0 2px 3px rgba(6, 48, 24, 0.28));
+  }
+
+  .win7-verified-shield.hidden {
     display: none;
   }
 
@@ -920,10 +943,11 @@ tetris_html = r"""
     .dialog-btn { font-size: 11px; }
     .win7-right-pane { flex: 1 1 0; min-width: 0; padding: 6px 7px; gap: 5px; }
     .win7-pane-header { font-size: 9.5px; padding-bottom: 3px; }
-    .win7-account-card { padding: 5px 6px; }
+    .win7-account-card { padding: 5px 6px; gap: 4px; }
     .win7-account-badge { font-size: 9.5px; }
     .win7-account-detail { font-size: 8.5px; line-height: 1.2; }
     .win7-shield-icon { width: 12px; height: 14px; }
+    .win7-verified-shield { width: 22px; height: 25px; }
     .win7-board-title { font-size: 8.5px; margin-bottom: 2px; }
     .win7-glass-list { max-height: 136px; font-size: 8.5px; padding: 3px 4px; }
     .lb-row { gap: 3px; padding: 2px 1px; }
@@ -987,29 +1011,55 @@ tetris_html = r"""
           <span style="font-size:9px;color:#1b4f82;">Aero 7</span>
         </div>
         <div class="win7-account-card">
-          <div class="win7-account-top">
-            <span class="win7-shield-icon" id="win7GuestShield" title="Not signed in — progress is not saved to an account">
-              <svg viewBox="0 0 24 28" width="100%" height="100%" aria-hidden="true">
-                <defs>
-                  <linearGradient id="w7ShieldGold" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#ffe766"/>
-                    <stop offset="55%" stop-color="#f7a800"/>
-                    <stop offset="100%" stop-color="#d46b00"/>
-                  </linearGradient>
-                  <linearGradient id="w7ShieldRim" x1="0%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" stop-color="#eef4fa"/>
-                    <stop offset="100%" stop-color="#899bad"/>
-                  </linearGradient>
-                </defs>
-                <path d="M12 1.5C8.5 1.5 6 3 2 3.5C2 14.5 5.5 22.5 12 26.5C18.5 22.5 22 14.5 22 3.5C18 3 15.5 1.5 12 1.5Z" fill="url(#w7ShieldRim)" stroke="#5b6d7e" stroke-width="1.2"/>
-                <path d="M12 3.2C9.1 3.2 7 4.5 3.7 5C3.7 14.2 6.7 20.9 12 24.4C17.3 20.9 20.3 14.2 20.3 5C17 4.5 14.9 3.2 12 3.2Z" fill="url(#w7ShieldGold)" stroke="#9e5300" stroke-width="0.8"/>
-                <rect x="10.4" y="6.5" width="3.2" height="9.2" rx="1.2" fill="#222831"/>
-                <circle cx="12" cy="18.8" r="1.9" fill="#222831"/>
-              </svg>
-            </span>
-            <span class="win7-account-badge" id="win7AccountBadge">Guest Session</span>
+          <div class="win7-account-main">
+            <div class="win7-account-top">
+              <span class="win7-shield-icon" id="win7GuestShield" title="Not signed in — progress is not saved to an account">
+                <svg viewBox="0 0 24 28" width="100%" height="100%" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="w7ShieldGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#ffe766"/>
+                      <stop offset="55%" stop-color="#f7a800"/>
+                      <stop offset="100%" stop-color="#d46b00"/>
+                    </linearGradient>
+                    <linearGradient id="w7ShieldRim" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stop-color="#eef4fa"/>
+                      <stop offset="100%" stop-color="#899bad"/>
+                    </linearGradient>
+                  </defs>
+                  <path d="M12 1.5C8.5 1.5 6 3 2 3.5C2 14.5 5.5 22.5 12 26.5C18.5 22.5 22 14.5 22 3.5C18 3 15.5 1.5 12 1.5Z" fill="url(#w7ShieldRim)" stroke="#5b6d7e" stroke-width="1.2"/>
+                  <path d="M12 3.2C9.1 3.2 7 4.5 3.7 5C3.7 14.2 6.7 20.9 12 24.4C17.3 20.9 20.3 14.2 20.3 5C17 4.5 14.9 3.2 12 3.2Z" fill="url(#w7ShieldGold)" stroke="#9e5300" stroke-width="0.8"/>
+                  <rect x="10.4" y="6.5" width="3.2" height="9.2" rx="1.2" fill="#222831"/>
+                  <circle cx="12" cy="18.8" r="1.9" fill="#222831"/>
+                </svg>
+              </span>
+              <span class="win7-account-badge" id="win7AccountBadge">Guest Session</span>
+            </div>
+            <div class="win7-account-detail" id="win7AccountDetail">Not signed in · Use LOGIN / TOP 10 to register or sign in.</div>
           </div>
-          <div class="win7-account-detail" id="win7AccountDetail">Not signed in · Use LOGIN / TOP 10 to register or sign in.</div>
+          <span class="win7-verified-shield hidden" id="win7SignedShield" title="Signed in — account verified">
+            <svg viewBox="0 0 28 32" width="100%" height="100%" aria-hidden="true">
+              <defs>
+                <linearGradient id="w7ShieldGreen" x1="15%" y1="5%" x2="85%" y2="95%">
+                  <stop offset="0%" stop-color="#6ee07b"/>
+                  <stop offset="45%" stop-color="#22a838"/>
+                  <stop offset="100%" stop-color="#0d6920"/>
+                </linearGradient>
+                <linearGradient id="w7ShieldSilver" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#f7fafd"/>
+                  <stop offset="55%" stop-color="#b6c5d4"/>
+                  <stop offset="100%" stop-color="#6d7e91"/>
+                </linearGradient>
+                <linearGradient id="w7GreenGloss" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="rgba(255,255,255,0.72)"/>
+                  <stop offset="100%" stop-color="rgba(255,255,255,0.05)"/>
+                </linearGradient>
+              </defs>
+              <path d="M14 1.5C9.8 1.5 6.8 3.2 2.2 3.8C2.2 16.5 6.4 25.6 14 30.2C21.6 25.6 25.8 16.5 25.8 3.8C21.2 3.2 18.2 1.5 14 1.5Z" fill="url(#w7ShieldSilver)" stroke="#4c5c6c" stroke-width="1.2"/>
+              <path d="M14 3.4C10.5 3.4 8 4.9 4.1 5.4C4.1 16 7.7 23.6 14 27.6C20.3 23.6 23.9 16 23.9 5.4C20 4.9 17.5 3.4 14 3.4Z" fill="url(#w7ShieldGreen)" stroke="#0d5e1c" stroke-width="0.9"/>
+              <path d="M14 4.1C10.9 4.1 8.6 5.5 5 5.9C5 10.2 5.8 14.2 7.3 17.4C11.2 15.2 16.8 15.2 20.7 17.4C22.2 14.2 23 10.2 23 5.9C19.4 5.5 17.1 4.1 14 4.1Z" fill="url(#w7GreenGloss)"/>
+              <polyline points="8.8,15.8 12.4,19.6 19.6,11.2" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
         </div>
         <div class="win7-board-section">
           <div class="win7-board-title">TOP 10 LEADERBOARD</div>
@@ -1146,6 +1196,7 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
     const badgeEl = document.getElementById("win7AccountBadge");
     const detailEl = document.getElementById("win7AccountDetail");
     const shieldEl = document.getElementById("win7GuestShield");
+    const verifiedShieldEl = document.getElementById("win7SignedShield");
 
     const nameTag = sessionSync.loggedIn && sessionSync.playerName
       ? sessionSync.playerName + " (" + sessionSync.bestScore + ")"
@@ -1154,16 +1205,18 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
     if (bestLevelEl) bestLevelEl.innerText = "BEST LVL: " + sessionSync.bestLevel;
     if (tooltipEl) tooltipEl.innerText = getAccountStatusText();
 
+    const isSignedIn = Boolean(sessionSync.loggedIn && sessionSync.playerName);
     if (shieldEl) {
-      if (sessionSync.loggedIn && sessionSync.playerName) {
-        shieldEl.classList.add("hidden");
-      } else {
-        shieldEl.classList.remove("hidden");
-      }
+      if (isSignedIn) shieldEl.classList.add("hidden");
+      else shieldEl.classList.remove("hidden");
+    }
+    if (verifiedShieldEl) {
+      if (isSignedIn) verifiedShieldEl.classList.remove("hidden");
+      else verifiedShieldEl.classList.add("hidden");
     }
 
     if (badgeEl && detailEl) {
-      if (sessionSync.loggedIn && sessionSync.playerName) {
+      if (isSignedIn) {
         badgeEl.innerText = "Signed in: " + sessionSync.playerName;
         detailEl.innerText = "Best: " + sessionSync.bestScore + " pts · Level " + sessionSync.bestLevel;
       } else {
@@ -1173,7 +1226,7 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
     }
 
     if (loginBtn) {
-      if (sessionSync.loggedIn) loginBtn.classList.remove("login-remind-glow");
+      if (isSignedIn) loginBtn.classList.remove("login-remind-glow");
       else loginBtn.classList.add("login-remind-glow");
     }
   }
