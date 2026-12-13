@@ -96,8 +96,8 @@ tetris_html = r"""
   }
 
   .window.maximized {
-    width: 94vw;
-    max-width: 960px;
+    width: 820px;
+    max-width: 97vw;
     box-shadow: 0 32px 75px rgba(0, 5, 15, 0.92), 
                 inset 0 1px 0 rgba(255, 255, 255, 0.95),
                 0 0 0 1px rgba(30, 90, 160, 0.75);
@@ -213,8 +213,8 @@ tetris_html = r"""
   }
 
   .window.maximized canvas {
-    width: 320px;
-    height: 544px;
+    width: 310px;
+    height: 527px;
   }
 
   .side-panel {
@@ -227,7 +227,7 @@ tetris_html = r"""
   }
 
   .window.maximized .side-panel {
-    width: 280px;
+    width: 262px;
   }
 
   .side-actions {
@@ -235,6 +235,26 @@ tetris_html = r"""
     flex-direction: column;
     gap: 13px;
     margin-top: 2px;
+  }
+
+  .save-reminder-pill {
+    margin-top: 12px;
+    padding: 6px 8px;
+    border-radius: 6px;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.82) 0%, rgba(214, 235, 255, 0.72) 100%);
+    border: 1px solid rgba(76, 134, 196, 0.55);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 6px 14px rgba(10, 44, 92, 0.16);
+    font-size: 9.5px;
+    line-height: 1.35;
+    color: #133c69;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  .save-reminder-pill.saved {
+    background: linear-gradient(to bottom, rgba(235, 255, 245, 0.88) 0%, rgba(196, 240, 218, 0.78) 100%);
+    border-color: rgba(45, 145, 105, 0.55);
+    color: #0e4e34;
   }
 
   /* Early-2010s Floating Card Style in Vista Blue */
@@ -361,8 +381,8 @@ tetris_html = r"""
 
   /* Early-2010s Squared-Rounded Physical Button:
      - Clean, non-distorting top glass reflection across ALL buttons
-     - Glossy Aero transparent shadow underneath (neutral slate/blue)
-     - Gold glow strictly on :hover and :active */
+     - Glossy Aero transparent shadow underneath (neutral slate/blue, never gold-tinted)
+     - Gold glow strictly inside the button itself on hover & active */
   .vista-btn {
     position: relative;
     background: linear-gradient(to bottom, #ffffff 0%, #dceeff 45%, #9ec8f5 48%, #c6e1fc 85%, #e3f2ff 100%);
@@ -437,15 +457,22 @@ tetris_html = r"""
       inset 0 -2px 4px rgba(255, 245, 185, 0.72);
   }
 
+  .dialog-btn,
   .dialog-btn:active,
+  .sync-action-btn,
   .sync-action-btn:active {
-    transform: translateY(1px);
     box-shadow:
       0 5px 0 #265e96,
       0 11px 20px rgba(7, 36, 78, 0.26),
       0 18px 30px rgba(38, 118, 198, 0.18),
-      inset 0 3px 6px rgba(130, 68, 0, 0.42),
-      inset 0 0 12px rgba(255, 214, 58, 0.85);
+      inset 0 2px 1px rgba(255, 255, 255, 0.98),
+      inset 0 0 12px rgba(255, 224, 72, 0.75),
+      inset 0 -3px 5px rgba(26, 84, 148, 0.24);
+  }
+
+  .dialog-btn:active,
+  .sync-action-btn:active {
+    transform: translateY(1px);
   }
 
   /* Mobile Touch Controls Bar — Sleek Playful Glass Orbs */
@@ -572,6 +599,16 @@ tetris_html = r"""
   .dpad-group, .action-group {
     display: flex;
     gap: 12px;
+  }
+
+  @keyframes win7Pulse {
+    0% { box-shadow: 0 5px 0 #265e96, 0 11px 20px rgba(7, 36, 78, 0.24), 0 18px 30px rgba(38, 118, 198, 0.16), inset 0 2px 1px rgba(255,255,255,0.98); }
+    50% { box-shadow: 0 5px 0 #265e96, 0 13px 24px rgba(7, 36, 78, 0.3), 0 20px 34px rgba(38, 118, 198, 0.2), inset 0 2px 2px rgba(255,255,255,1); }
+    100% { box-shadow: 0 5px 0 #265e96, 0 11px 20px rgba(7, 36, 78, 0.24), 0 18px 30px rgba(38, 118, 198, 0.16), inset 0 2px 1px rgba(255,255,255,0.98); }
+  }
+
+  .pulse-btn {
+    animation: win7Pulse 1.8s infinite;
   }
 
   /* Vista Dialog Popup Modal */
@@ -740,16 +777,17 @@ tetris_html = r"""
 
   @media (max-width: 768px), (pointer: coarse) {
     .window { width: 355px; }
-    .window.maximized { width: 95vw; }
+    .window.maximized { width: 375px; }
     .window-body { flex-direction: column; align-items: center; padding: 12px; gap: 14px; }
     .side-panel { width: 100%; flex-direction: row; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
     .vista-groupbox { flex: 1 1 45%; margin-bottom: 0; padding: 6px 8px; }
     .side-actions { flex-direction: row; flex-wrap: wrap; width: 100%; gap: 8px; }
     .vista-btn { flex: 1 1 30%; margin-bottom: 0; font-size: 10px; padding: 6px 6px; }
+    .save-reminder-pill { width: 100%; margin-top: 6px; }
     .controls-hint { display: none; }
     .mobile-touch-pad { display: flex; }
     canvas { width: 170px; height: 289px; }
-    .window.maximized canvas { width: 200px; height: 340px; }
+    .window.maximized canvas { width: 190px; height: 323px; }
   }
 </style>
 </head>
@@ -786,6 +824,9 @@ tetris_html = r"""
           <button type="button" class="vista-btn" id="syncBoardBtn">🌐 LOGIN / TOP 10</button>
           <button type="button" class="vista-btn" id="helpBtn">❓ HELP</button>
         </div>
+        <div class="save-reminder-pill" id="saveReminderPill">
+          💡 Tip: Register Name & Password to save your progress!
+        </div>
       </div>
       <div class="controls-hint">
         <strong>CONTROLS:</strong><br>
@@ -797,17 +838,16 @@ tetris_html = r"""
     </div>
 
     <!-- Vista Dialog Popup Modal -->
-    <div class="modal-overlay active" id="popupModal">
+    <div class="modal-overlay" id="popupModal">
       <div class="dialog-box">
-        <div class="dialog-header" id="dialogTitle">🪟 Hey, Welcome!</div>
+        <div class="dialog-header" id="dialogTitle">Windows Information</div>
         <div class="dialog-content">
           <div class="dialog-icon" id="popupIcon">🌟</div>
-          <p id="popupMessage" style="margin:0;white-space:pre-line;">Hey there! Ready to play some Tetris?
-Jump right in, or open LOGIN / TOP 10 anytime to register or sign in with your Name & Password.</p>
+          <p id="popupMessage" style="margin:0;white-space:pre-line;">Welcome to Windows Vista Tetris!</p>
           <div id="extraModalArea"></div>
         </div>
         <div class="dialog-footer" id="dialogFooter">
-          <button type="button" class="vista-btn dialog-btn" id="popupBtn">Play Now</button>
+          <button type="button" class="vista-btn dialog-btn pulse-btn" id="popupBtn">Continue</button>
         </div>
       </div>
     </div>
@@ -876,6 +916,7 @@ Jump right in, or open LOGIN / TOP 10 anytime to register or sign in with your N
     bestLevel: 1
   };
 
+  // Fallback registry in memory if the Supabase table lacks a password column
   const localAccountVault = {};
 
   function isSupabaseConfigured() {
@@ -899,12 +940,23 @@ Jump right in, or open LOGIN / TOP 10 anytime to register or sign in with your N
   function updateSyncUI() {
     const bestScoreEl = document.getElementById("bestScoreSub");
     const bestLevelEl = document.getElementById("bestLevelSub");
+    const reminderEl = document.getElementById("saveReminderPill");
 
     const nameTag = sessionSync.loggedIn && sessionSync.playerName
       ? sessionSync.playerName + " (" + sessionSync.bestScore + ")"
       : String(sessionSync.bestScore);
     if (bestScoreEl) bestScoreEl.innerText = "BEST: " + nameTag;
     if (bestLevelEl) bestLevelEl.innerText = "BEST LVL: " + sessionSync.bestLevel;
+
+    if (reminderEl) {
+      if (sessionSync.loggedIn && sessionSync.playerName) {
+        reminderEl.classList.add("saved");
+        reminderEl.innerText = "✅ Progress saving to " + sessionSync.playerName;
+      } else {
+        reminderEl.classList.remove("saved");
+        reminderEl.innerText = "💡 Tip: Register Name & Password to save your progress!";
+      }
+    }
   }
 
   async function fetchProfileByName(name) {
@@ -964,6 +1016,7 @@ Jump right in, or open LOGIN / TOP 10 anytime to register or sign in with your N
         body: JSON.stringify(payload)
       });
 
+      // Fallback if the database table does not have a `password` column yet
       if (!res.ok) {
         res = await fetch(SUPABASE_URL + "/rest/v1/player_profiles", {
           method: "POST",
@@ -1433,7 +1486,7 @@ Jump right in, or open LOGIN / TOP 10 anytime to register or sign in with your N
         "🌟 Game Over",
         sessionSync.loggedIn
           ? "Score: " + finalScore + " | Level: " + finalLevel + "\nProgress saved for " + sessionSync.playerName + ". Play again?"
-          : "Score: " + finalScore + " | Level: " + finalLevel + "\nNice run! Want to play again?",
+          : "Score: " + finalScore + " | Level: " + finalLevel + "\nGentle reminder: register Name & Password in LOGIN / TOP 10 to save progress! Play again?",
         "Play Again"
       );
     }
@@ -1623,9 +1676,12 @@ Jump right in, or open LOGIN / TOP 10 anytime to register or sign in with your N
   startBtn.addEventListener("click", function () {
     canvas.focus();
     if (!isRunning) {
+      const regTip = sessionSync.loggedIn
+        ? "\nSaving progress for: " + sessionSync.playerName
+        : "\n💡 Gentle reminder: Register Name & Password in LOGIN / TOP 10 to save progress!";
       showPopup(
         "🎮 Game Controls",
-        "• Move: Arrow Keys / A & D\n• Rotate: Up Arrow / W\n• Soft Drop: Down Arrow / S\n• Hard Drop: Spacebar",
+        "• Move: Arrow Keys / A & D\n• Rotate: Up Arrow / W\n• Soft Drop: Down Arrow / S\n• Hard Drop: Spacebar" + regTip,
         "Start Game"
       );
     } else {
