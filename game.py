@@ -109,7 +109,7 @@ tetris_html = r"""
   }
 
   .window-header {
-    background: linear-gradient(to bottom, #e6f2fc 0%, #c6e0f8 45%, #a2cbf3 80%, #83b7ec 100%);
+    background: linear-gradient(to bottom, #e6f2fc 0%, #c6e0f8 50%, #98c5f0 100%);
     padding: 6px 10px;
     display: flex;
     justify-content: space-between;
@@ -144,7 +144,7 @@ tetris_html = r"""
   .vista-ctrl-btn {
     width: 22px;
     height: 16px;
-    background: linear-gradient(to bottom, #f4faff 0%, #cde6fc 48%, #98c9f5 86%, #74b2ec 100%);
+    background: linear-gradient(to bottom, #f7fbff 0%, #cce5fc 55%, #8ec2f2 100%);
     border: 1px solid #4585c4;
     border-radius: 2px;
     display: flex;
@@ -158,18 +158,18 @@ tetris_html = r"""
     text-shadow: none;
     user-select: none;
     flex-shrink: 0;
-    transition: box-shadow 0.1s ease, background 0.1s ease, border-color 0.1s ease;
+    transition: box-shadow 0.12s ease, background 0.14s ease, border-color 0.14s ease;
   }
 
   .vista-ctrl-btn:hover {
-    background: linear-gradient(to bottom, #fffde6 0%, #fff2a6 49%, #ffcf24 50%, #f59b00 100%);
+    background: linear-gradient(to bottom, #fffef2 0%, #ffe68a 52%, #f5a614 100%);
     border-color: #d48800;
     color: #071324;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
   }
 
   .vista-ctrl-btn:active {
-    background: linear-gradient(to bottom, #ffd86b 0%, #f5b82e 49%, #e69e17 50%, #cf8408 100%);
+    background: linear-gradient(to bottom, #ffe07d 0%, #f5b82e 55%, #d9890b 100%);
     border-color: #a86205;
     color: #071324;
     box-shadow: inset 0 2px 4px rgba(105, 52, 0, 0.42),
@@ -237,9 +237,9 @@ tetris_html = r"""
     margin-top: 2px;
   }
 
-  /* Early-2010s Floating Card Style in Vista Blue */
+  /* Early-2010s Floating Card Style in Smooth Vista Blue */
   .vista-groupbox {
-    background: linear-gradient(to bottom, #eef7ff 0%, #cbe5fc 48%, #95c6f5 49%, #b8dbfc 100%);
+    background: linear-gradient(to bottom, #f2f9ff 0%, #cde6fc 55%, #a3cef8 100%);
     border: 1px solid #3576b8;
     border-radius: 6px;
     padding: 8px 11px;
@@ -297,7 +297,7 @@ tetris_html = r"""
     font-size: 11px;
     font-weight: 700;
     color: #092c54;
-    background: linear-gradient(to bottom, #f4faff 0%, #aad3fa 100%);
+    background: linear-gradient(to bottom, #f7fbff 0%, #b4d8fa 100%);
     border: 1px solid #3576b8;
     border-radius: 4px;
     box-shadow: 0 3px 7px rgba(12, 46, 88, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.95);
@@ -359,10 +359,10 @@ tetris_html = r"""
     line-height: 1.55;
   }
 
-  /* Windows 7 Aero Blue Glossy Physical Button */
+  /* Smooth Continuous Windows 7 Aero Blue Gradient Button (No Sharp Layer) */
   .vista-btn {
     position: relative;
-    background: linear-gradient(to bottom, #ffffff 0%, #e5f4ff 45%, #73c7f7 48%, #b9e4ff 85%, #e8f7ff 100%);
+    background: linear-gradient(180deg, #ffffff 0%, #e7f5ff 28%, #bae2fc 64%, #82cbf7 92%, #b5e0fc 100%);
     border: 1px solid #2b75bd;
     border-radius: 6px;
     box-shadow:
@@ -370,7 +370,7 @@ tetris_html = r"""
       0 11px 20px rgba(7, 36, 78, 0.24),
       0 18px 30px rgba(38, 118, 198, 0.16),
       inset 0 2px 1px rgba(255, 255, 255, 0.98),
-      inset 0 -3px 5px rgba(24, 84, 152, 0.24);
+      inset 0 -3px 6px rgba(24, 84, 152, 0.22);
     color: #07192e;
     font-family: 'Segoe UI', Tahoma, sans-serif;
     font-size: 10.5px;
@@ -381,10 +381,10 @@ tetris_html = r"""
     width: 100%;
     text-align: center;
     white-space: nowrap;
-    transition: transform 0.1s cubic-bezier(0.34, 1.56, 0.64, 1),
-                box-shadow 0.12s ease,
-                background 0.14s ease,
-                border-color 0.14s ease;
+    transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1),
+                box-shadow 0.14s ease,
+                background 0.16s ease,
+                border-color 0.16s ease;
     margin-bottom: 0;
     user-select: none;
     overflow: hidden;
@@ -396,9 +396,9 @@ tetris_html = r"""
     top: 1px;
     left: 2px;
     right: 2px;
-    height: 43%;
-    border-radius: 4px 4px 2px 2px;
-    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.15) 100%);
+    height: 62%;
+    border-radius: 5px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.28) 55%, rgba(255, 255, 255, 0) 100%);
     pointer-events: none;
   }
 
@@ -440,7 +440,7 @@ tetris_html = r"""
   }
 
   .vista-btn:hover {
-    background: linear-gradient(to bottom, #fffdf0 0%, #fff2ad 45%, #ffcf24 48%, #f59c00 86%, #ffe078 100%);
+    background: linear-gradient(180deg, #fffef5 0%, #fff3b8 32%, #ffd447 68%, #f59c00 94%, #ffdf78 100%);
     border-color: #c77b00;
     color: #071324;
     transform: translateY(-1px);
@@ -454,7 +454,7 @@ tetris_html = r"""
   }
 
   .vista-btn:active {
-    background: linear-gradient(to bottom, #ffe485 0%, #f5bc31 46%, #e0940d 50%, #f5b42e 100%);
+    background: linear-gradient(180deg, #ffe894 0%, #f7be3b 42%, #e39810 82%, #f5b42e 100%);
     border-color: #9e5b03;
     color: #071324;
     transform: translateY(2px);
@@ -483,7 +483,7 @@ tetris_html = r"""
     display: none;
     width: 100%;
     padding: 12px 16px 16px 16px;
-    background: linear-gradient(to bottom, rgba(235, 246, 255, 0.94) 0%, rgba(198, 224, 250, 0.9) 49%, rgba(176, 210, 246, 0.92) 50%, rgba(206, 230, 253, 0.96) 100%);
+    background: linear-gradient(180deg, rgba(238, 248, 255, 0.95) 0%, rgba(204, 229, 252, 0.9) 55%, rgba(182, 214, 247, 0.95) 100%);
     border-top: 1px solid rgba(112, 162, 214, 0.85);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
     justify-content: space-around;
@@ -535,9 +535,9 @@ tetris_html = r"""
     top: 3px;
     left: 16%;
     width: 68%;
-    height: 38%;
-    border-radius: 12px 12px 6px 6px;
-    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.14) 100%);
+    height: 44%;
+    border-radius: 14px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.24) 60%, rgba(255, 255, 255, 0) 100%);
     pointer-events: none;
     transition: opacity 0.14s ease;
   }
@@ -645,7 +645,7 @@ tetris_html = r"""
   }
 
   .dialog-header {
-    background: linear-gradient(to bottom, #e6f2fc 0%, #c6e0f8 45%, #a2cbf3 85%, #83b7ec 100%);
+    background: linear-gradient(180deg, #e8f4fd 0%, #c6e0f8 52%, #98c5f0 100%);
     color: #0b233d;
     padding: 7px 10px;
     font-size: 11px;
@@ -683,7 +683,7 @@ tetris_html = r"""
   }
 
   .auth-tab-btn.active-tab {
-    background: linear-gradient(to bottom, #fffdf0 0%, #fff0a3 46%, #ffcf24 50%, #f59b00 100%);
+    background: linear-gradient(180deg, #fffef5 0%, #fff2b0 35%, #ffd23f 72%, #f59b00 100%);
     border-color: #c97d00;
   }
 
@@ -755,7 +755,7 @@ tetris_html = r"""
 
   .dialog-footer {
     padding: 8px 12px;
-    background: #c5def7;
+    background: linear-gradient(180deg, #d7ebfc 0%, #bddcf9 100%);
     border-top: 1px solid #9fcbf5;
     display: flex;
     justify-content: center;
@@ -926,6 +926,11 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
     return "USR_" + (slug || "PLAYER");
   }
 
+  function verifyAccountPass(storedPass, enteredPass) {
+    if (typeof storedPass !== "string" || storedPass.length === 0) return true;
+    return storedPass === String(enteredPass || "");
+  }
+
   function updateSyncUI() {
     const bestScoreEl = document.getElementById("bestScoreSub");
     const bestLevelEl = document.getElementById("bestLevelSub");
@@ -955,8 +960,8 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
   async function registerPlayerAccount(rawName, rawPassword) {
     const name = cleanPlayerName(rawName);
     const password = String(rawPassword || "");
-    if (!name) return { ok: false, message: "Please enter a Player Name to register." };
-    if (password.length < 4) return { ok: false, message: "Please enter a password (at least 4 characters)." };
+    if (!name) return { ok: false, message: "Please enter a friendly Player Name to register." };
+    if (password.length < 4) return { ok: false, message: "Please choose a password with at least 4 characters." };
 
     const key = buildAccountKey(name);
 
@@ -973,7 +978,7 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
       sessionSync.bestScore = Math.max(sessionSync.bestScore, player.score || 0);
       sessionSync.bestLevel = Math.max(sessionSync.bestLevel, player.level || 1);
       updateSyncUI();
-      return { ok: true, message: "Registered " + name + "! Progress will save this session." };
+      return { ok: true, message: "Welcome, " + name + "! Your session progress is ready." };
     }
 
     try {
@@ -981,7 +986,7 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
       if (existing) {
         return {
           ok: false,
-          message: "Player Name \"" + name + "\" is already registered. Switch to Login!"
+          message: "That Player Name is already taken. Switch to Login to sign in!"
         };
       }
 
@@ -1030,23 +1035,23 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
       updateSyncUI();
       return { ok: true, message: "Registered! Welcome, " + name + "." };
     } catch (err) {
-      return { ok: false, message: "Register failed: " + err.message };
+      return { ok: false, message: "Could not register right now (" + err.message + "). Please try again." };
     }
   }
 
   async function loginPlayerAccount(rawName, rawPassword) {
     const name = cleanPlayerName(rawName);
     const password = String(rawPassword || "");
-    if (!name) return { ok: false, message: "Enter your Player Name to log in." };
-    if (!password) return { ok: false, message: "Enter your password to log in." };
+    if (!name) return { ok: false, message: "Enter your Player Name to sign in." };
+    if (!password) return { ok: false, message: "Enter your password to sign in." };
 
     const key = buildAccountKey(name);
 
     try {
       const row = await fetchProfileByName(name);
       if (row) {
-        if (typeof row.password === "string" && row.password.length > 0 && row.password !== password) {
-          return { ok: false, message: "Incorrect password for \"" + name + "\"." };
+        if (!verifyAccountPass(row.password, password)) {
+          return { ok: false, message: "That password did not match. Please double-check and try again." };
         }
         sessionSync.loggedIn = true;
         sessionSync.playerName = row.player_name;
@@ -1056,14 +1061,14 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
         updateSyncUI();
         return {
           ok: true,
-          message: "Logged in as " + sessionSync.playerName + " · Best: " + sessionSync.bestScore + " pts"
+          message: "Signed in as " + sessionSync.playerName + " · Best: " + sessionSync.bestScore + " pts"
         };
       }
 
       const localUser = localAccountVault[name.toLowerCase()];
       if (localUser) {
-        if (localUser.password !== password) {
-          return { ok: false, message: "Incorrect password for \"" + name + "\"." };
+        if (!verifyAccountPass(localUser.password, password)) {
+          return { ok: false, message: "That password did not match. Please double-check and try again." };
         }
         sessionSync.loggedIn = true;
         sessionSync.playerName = localUser.player_name;
@@ -1073,16 +1078,16 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
         updateSyncUI();
         return {
           ok: true,
-          message: "Logged in as " + sessionSync.playerName + " · Best: " + sessionSync.bestScore + " pts"
+          message: "Signed in as " + sessionSync.playerName + " · Best: " + sessionSync.bestScore + " pts"
         };
       }
 
       return {
         ok: false,
-        message: "No account found for \"" + name + "\". Switch to Register to create one!"
+        message: "No account found with that name. Switch to Register to create one!"
       };
     } catch (err) {
-      return { ok: false, message: "Login failed: " + err.message };
+      return { ok: false, message: "Could not sign in right now (" + err.message + "). Please try again." };
     }
   }
 
@@ -1728,12 +1733,12 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
         regBtn.classList.add("active-tab");
         logBtn.classList.remove("active-tab");
         submitBtn.innerText = "Register";
-        statusEl.innerText = "New player: choose a Player Name and Password to register.";
+        statusEl.innerText = "New player: pick a Player Name and a password (4+ chars).";
       } else {
         logBtn.classList.add("active-tab");
         regBtn.classList.remove("active-tab");
         submitBtn.innerText = "Login";
-        statusEl.innerText = "Returning player: enter your Player Name and Password.";
+        statusEl.innerText = "Welcome back: enter your Player Name and password.";
       }
     }
 
@@ -1757,7 +1762,7 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
     submitBtn.addEventListener("click", async function () {
       const nameVal = nameInput ? nameInput.value : "";
       const passVal = passInput ? passInput.value : "";
-      statusEl.innerText = mode === "register" ? "Registering player..." : "Logging in...";
+      statusEl.innerText = mode === "register" ? "Creating your profile..." : "Signing you in...";
 
       const res = mode === "register"
         ? await registerPlayerAccount(nameVal, passVal)
