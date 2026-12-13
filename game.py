@@ -169,11 +169,12 @@ tetris_html = r"""
   }
 
   .vista-ctrl-btn:active {
-    background: linear-gradient(180deg, #ffdf73 0%, #f5b227 52%, #dc8c09 100%);
-    border-color: #a86205;
+    background: linear-gradient(to bottom, #fff9d6 0%, #ffe678 46%, #f5a608 50%, #c97200 90%, #ffcf4d 100%);
+    border-color: #9e5600;
     color: #071324;
-    box-shadow: inset 0 2px 4px rgba(105, 52, 0, 0.42),
-                inset 0 1px 0 rgba(255, 245, 195, 0.75);
+    box-shadow: inset 0 2px 6px rgba(110, 52, 0, 0.56),
+                inset 0 1px 0 rgba(255, 255, 255, 0.85),
+                0 1px 2px rgba(7, 36, 78, 0.25);
   }
 
   .window-body {
@@ -582,33 +583,35 @@ tetris_html = r"""
     background: linear-gradient(180deg, rgba(255, 255, 240, 0.78) 0%, rgba(255, 242, 173, 0.24) 60%, rgba(255, 224, 120, 0) 100%);
   }
 
-  /* Solid Non-Transparent Gold Pressed Style */
+  /* Pressed Aero Glass Gold Style with Extra Depth */
   .vista-btn:active {
-    background: linear-gradient(180deg, #ffdf73 0%, #f5b227 52%, #dc8c09 100%);
-    border-color: #9e5b03;
+    background: linear-gradient(180deg, #fff8cc 0%, #ffe066 44%, #f4a408 49%, #c96e00 88%, #ffcf4a 100%);
+    border-color: #964f00;
     color: #071324;
-    transform: translateY(2px);
+    transform: translateY(3px);
     box-shadow:
-      0 3px 0 #1d5b99,
-      0 9px 18px rgba(7, 36, 78, 0.24),
-      0 15px 26px rgba(38, 118, 198, 0.16),
-      inset 0 3px 7px rgba(130, 68, 0, 0.48),
-      inset 0 -2px 4px rgba(255, 240, 165, 0.72);
+      0 2px 0 #16487a,
+      0 8px 16px rgba(6, 28, 62, 0.34),
+      0 14px 24px rgba(28, 96, 168, 0.2),
+      inset 0 4px 10px rgba(115, 54, 0, 0.62),
+      inset 0 1px 2px rgba(255, 255, 255, 0.92),
+      inset 0 -3px 7px rgba(255, 232, 130, 0.85);
   }
 
   .vista-btn:active::before {
-    background: linear-gradient(180deg, rgba(255, 244, 185, 0.42) 0%, rgba(245, 180, 40, 0.08) 70%, rgba(220, 140, 9, 0) 100%);
+    background: linear-gradient(180deg, rgba(255, 255, 248, 0.86) 0%, rgba(255, 244, 180, 0.34) 55%, rgba(255, 220, 90, 0.06) 100%);
   }
 
   .dialog-btn:active,
   .sync-action-btn:active {
-    transform: translateY(1px);
+    transform: translateY(2px);
     box-shadow:
-      0 5px 0 #1d5b99,
-      0 11px 20px rgba(7, 36, 78, 0.26),
-      0 18px 30px rgba(38, 118, 198, 0.18),
-      inset 0 3px 6px rgba(130, 68, 0, 0.46),
-      inset 0 -2px 4px rgba(255, 240, 165, 0.68);
+      0 3px 0 #16487a,
+      0 9px 18px rgba(6, 28, 62, 0.34),
+      0 15px 25px rgba(28, 96, 168, 0.2),
+      inset 0 4px 10px rgba(115, 54, 0, 0.62),
+      inset 0 1px 2px rgba(255, 255, 255, 0.92),
+      inset 0 -3px 7px rgba(255, 232, 130, 0.85);
   }
 
   /* Classic Windows Vista Yellow Tooltip */
@@ -728,14 +731,15 @@ tetris_html = r"""
 
   .aero-circle-btn:active {
     animation: none;
-    transform: translateY(2px) scale(1.04, 0.94);
-    background: radial-gradient(circle at 50% 88%, rgba(165, 228, 255, 0.72) 0%, transparent 56%),
-                radial-gradient(circle at 45% 30%, #8cd2ff 0%, #1d8be8 48%, #0848a3 100%);
-    border-color: #0e52a3;
-    box-shadow: 0 6px 14px rgba(7, 42, 92, 0.32),
-                0 10px 18px rgba(38, 118, 198, 0.14),
-                inset 0 2px 5px rgba(4, 20, 52, 0.58),
-                inset 0 -3px 4px rgba(155, 235, 255, 0.52);
+    transform: translateY(3px) scale(1.04, 0.94);
+    background: radial-gradient(circle at 50% 88%, rgba(185, 236, 255, 0.82) 0%, transparent 58%),
+                radial-gradient(circle at 45% 28%, #c9efff 0%, #1d8be8 48%, #063d8c 92%);
+    border-color: #0b4894;
+    box-shadow: 0 5px 12px rgba(5, 30, 72, 0.42),
+                0 9px 18px rgba(28, 96, 168, 0.18),
+                inset 0 4px 9px rgba(3, 18, 48, 0.72),
+                inset 0 1px 2px rgba(255, 255, 255, 0.92),
+                inset 0 -3px 6px rgba(170, 235, 255, 0.68);
   }
 
   .aero-circle-btn:active svg {
