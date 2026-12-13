@@ -473,7 +473,19 @@ tetris_html = r"""
     line-height: 1.55;
   }
 
-  /* Playful Aero Glass Button with Soft Ambient Drop Shadow (No Fake Border Lip) */
+  @keyframes vistaPressPulse {
+    0% {
+      transform: translateY(0) scale(1);
+    }
+    45% {
+      transform: translateY(1.5px) scale(0.988, 0.972);
+    }
+    100% {
+      transform: translateY(1px) scale(0.994, 0.986);
+    }
+  }
+
+  /* Low-Jump Aero Glass Button with Soft Shadow & Deeper Press Color */
   .vista-btn {
     position: relative;
     background: linear-gradient(180deg, #b2e2ff 0%, #7ec6ff 44%, #4ca1f5 84%, #85caff 100%);
@@ -493,7 +505,7 @@ tetris_html = r"""
     width: 100%;
     text-align: center;
     white-space: nowrap;
-    transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1),
+    transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1),
                 box-shadow 0.12s ease,
                 background 0.14s ease,
                 border-color 0.14s ease;
@@ -545,36 +557,38 @@ tetris_html = r"""
     animation: loginAeroBluePulse 2.1s infinite ease-in-out;
   }
 
-  /* Playful Hover & Active Tab Gold Style */
+  /* Gentle Hover & Active Tab Gold Style (Minimal Jump) */
   .vista-btn:hover,
   .vista-btn.active-gold {
     background: linear-gradient(to bottom, #fffdf0 0%, #fff2ad 45%, #ffcf24 48%, #f59c00 86%, #ffe078 100%);
     border-color: #c77b00;
     color: #071324;
-    transform: translateY(-1.5px) scale(1.015);
+    transform: translateY(-0.5px);
     box-shadow:
-      0 10px 20px rgba(8, 38, 82, 0.28),
-      0 3px 7px rgba(199, 123, 0, 0.2),
+      0 9px 18px rgba(8, 38, 82, 0.27),
+      0 3px 7px rgba(199, 123, 0, 0.18),
       inset 0 1.5px 0 rgba(255, 255, 255, 0.96);
   }
 
-  /* Reverted Playful Pressed State: Bouncy Squash + Soft Shadow */
+  /* Pressed State: Slightly Deeper Gold + Snappy Press Animation + Low Visual Jump */
   .vista-btn:active {
-    background: linear-gradient(to bottom, #fff2ad 0%, #ffcf24 48%, #f59c00 86%, #ffe078 100%);
-    border-color: #b87200;
+    background: linear-gradient(to bottom, #ffe484 0%, #f5b314 47%, #d97c00 86%, #eb9908 100%);
+    border-color: #9e5600;
     color: #071324;
-    transform: translateY(2px) scale(0.97, 0.93);
+    animation: vistaPressPulse 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     box-shadow:
-      0 3px 7px rgba(8, 38, 82, 0.2),
-      inset 0 2px 5px rgba(125, 62, 0, 0.42);
+      0 3px 8px rgba(8, 38, 82, 0.22),
+      inset 0 2px 6px rgba(102, 44, 0, 0.48);
   }
 
   .dialog-btn:active,
   .sync-action-btn:active {
-    transform: translateY(2px) scale(0.97, 0.94);
+    background: linear-gradient(to bottom, #ffe484 0%, #f5b314 47%, #d97c00 86%, #eb9908 100%);
+    border-color: #9e5600;
+    animation: vistaPressPulse 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     box-shadow:
-      0 3px 7px rgba(8, 38, 82, 0.2),
-      inset 0 2px 5px rgba(125, 62, 0, 0.42);
+      0 3px 8px rgba(8, 38, 82, 0.22),
+      inset 0 2px 6px rgba(102, 44, 0, 0.48);
   }
 
   /* Classic Windows Vista Yellow Tooltip */
@@ -618,14 +632,13 @@ tetris_html = r"""
   }
 
   @keyframes playfulProHover {
-    0% { transform: translateY(-1px) scale(1.02) rotate(0deg); }
-    50% { transform: translateY(-3px) scale(1.05) rotate(-2deg); }
-    100% { transform: translateY(-2px) scale(1.04) rotate(1.5deg); }
+    0% { transform: translateY(-0.5px) scale(1.01); }
+    100% { transform: translateY(-1px) scale(1.02); }
   }
 
   @keyframes playfulProTap {
-    0% { transform: translateY(2px) scale(1.05, 0.92); }
-    55% { transform: translateY(-2px) scale(0.97, 1.04); }
+    0% { transform: translateY(1.5px) scale(0.98, 0.96); }
+    55% { transform: translateY(-0.5px) scale(1.01, 1.01); }
     100% { transform: translateY(0) scale(1, 1); }
   }
 
@@ -646,7 +659,7 @@ tetris_html = r"""
     cursor: pointer;
     user-select: none;
     -webkit-tap-highlight-color: transparent;
-    transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1),
+    transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1),
                 box-shadow 0.12s ease,
                 background 0.14s ease,
                 border-color 0.14s ease;
@@ -671,34 +684,34 @@ tetris_html = r"""
     width: 22px;
     height: 22px;
     filter: drop-shadow(0 1px 1px rgba(4, 24, 58, 0.7));
-    transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .aero-circle-btn:hover {
     background: radial-gradient(circle at 42% 24%, #d6f5ff 0%, #38b0ff 46%, #0d67db 86%, #073f8f 100%);
     border-color: #1977de;
-    animation: playfulProHover 0.36s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    animation: playfulProHover 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
 
   .aero-circle-btn:hover svg {
-    transform: scale(1.08) rotate(-3deg);
+    transform: scale(1.04);
   }
 
   .aero-circle-btn:active {
     animation: none;
-    transform: translateY(2px) scale(0.94, 0.91);
-    background: radial-gradient(circle at 45% 28%, #9ce0ff 0%, #1d8be8 50%, #07449c 100%);
-    border-color: #0b4894;
-    box-shadow: 0 2px 5px rgba(5, 30, 72, 0.32),
-                inset 0 3px 6px rgba(3, 18, 48, 0.62);
+    transform: translateY(1.5px) scale(0.97, 0.95);
+    background: radial-gradient(circle at 45% 28%, #85d4ff 0%, #1476d1 52%, #05357d 100%);
+    border-color: #093b7a;
+    box-shadow: 0 2px 6px rgba(5, 30, 72, 0.34),
+                inset 0 3px 7px rgba(2, 14, 38, 0.7);
   }
 
   .aero-circle-btn:active svg {
-    transform: scale(0.95) translateY(1px);
+    transform: scale(0.97) translateY(0.5px);
   }
 
   .aero-circle-btn.orb-bounce {
-    animation: playfulProTap 0.26s cubic-bezier(0.34, 1.56, 0.64, 1);
+    animation: playfulProTap 0.22s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .dpad-group, .action-group {
@@ -1884,7 +1897,7 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
       el.classList.add("orb-bounce");
       setTimeout(function () {
         el.classList.remove("orb-bounce");
-      }, 270);
+      }, 220);
       if (isRunning) actionFn();
     });
   }
