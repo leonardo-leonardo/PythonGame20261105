@@ -52,12 +52,12 @@ tetris_html = r"""
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     height: 100dvh;
     max-height: 100dvh;
     width: 100vw;
     margin: 0;
-    padding: 8px;
+    padding: 8px 8px 0 8px;
     overflow: hidden;
     outline: none;
     -webkit-font-smoothing: antialiased;
@@ -129,6 +129,7 @@ tetris_html = r"""
 
   /* Windows Vista Aero Glass Window Frame (Desktop Default: Wide Horizontal UI) */
   .window {
+    --aero-scale: 1;
     background: linear-gradient(135deg, rgba(230, 242, 255, 0.94) 0%, rgba(195, 222, 250, 0.88) 100%);
     backdrop-filter: blur(25px);
     -webkit-backdrop-filter: blur(25px);
@@ -143,10 +144,12 @@ tetris_html = r"""
     flex-direction: column;
     position: relative;
     overflow: hidden;
-    transform-origin: center center;
+    flex-shrink: 0;
+    transform: scale(var(--aero-scale));
+    transform-origin: top center;
     transition: width 0.24s cubic-bezier(0.22, 1, 0.36, 1),
                 max-width 0.24s cubic-bezier(0.22, 1, 0.36, 1),
-                transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
                 opacity 0.2s ease,
                 box-shadow 0.24s ease;
   }
@@ -160,14 +163,14 @@ tetris_html = r"""
   }
 
   @keyframes aeroExpand {
-    0% { transform: scale(0.95); }
-    55% { transform: scale(1.02); }
-    100% { transform: scale(1); }
+    0% { transform: scale(calc(var(--aero-scale) * 0.95)); }
+    55% { transform: scale(calc(var(--aero-scale) * 1.02)); }
+    100% { transform: scale(var(--aero-scale)); }
   }
 
   @keyframes aeroMinimize {
-    0% { opacity: 1; transform: scale(1) translateY(0); }
-    100% { opacity: 0; transform: scale(0.72) translateY(70px); }
+    0% { opacity: 1; transform: scale(var(--aero-scale)) translateY(0); }
+    100% { opacity: 0; transform: scale(calc(var(--aero-scale) * 0.72)) translateY(70px); }
   }
 
   .window.maximized {
@@ -2240,7 +2243,7 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
   const maxBtn = document.getElementById("maxBtn");
   const closeBtn = document.getElementById("closeBtn");
 
-  /* Screen-Awareness Mode: Phone -> Old Non-Wide Stacked UI; Desktop -> Wide Horizontal UI */
+  /* Screen-Awareness Mode + Odd/Short Aspect-Ratio Auto-Scaling */
   function detectPhoneScreen() {
     const vvWidth = window.visualViewport && window.visualViewport.width ? window.visualViewport.width : window.innerWidth;
     const width = Math.min(window.innerWidth || 0, vvWidth || 0) || window.innerWidth;
@@ -2250,6 +2253,34 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
     return portraitNarrow || (coarsePointer && width <= 768) || (mobileUA && width <= 820);
   }
 
+  function fitWindowToViewport() {
+    const vvWidth = window.visualViewport && window.visualViewport.width ? window.visualViewport.width : window.innerWidth;
+    const vvHeight = window.visualViewport && window.visualViewport.height ? window.visualViewport.height : window.innerHeight;
+    const availW = Math.max(180, (vvWidth || window.innerWidth || 720) - 16);
+    const availH = Math.max(160, (vvHeight || window.innerHeight || 540) - 14);
+
+    // Temporarily read natural unscaled dimensions
+    const prevTransform = mainWindow.style.transform;
+    mainWindow.style.transform = "scale(1)";
+    const natW = mainWindow.offsetWidth || 718;
+    const natH = mainWindow.offsetHeight || 515;
+    mainWindow.style.transform = prevTransform;
+
+    const ratioW = availW / natW;
+    const ratioH = availH / natH;
+    const aspect = availW / Math.max(1, availH);
+
+    // Scale down when viewport height or width is tight or has an unusual/extreme aspect ratio
+    let scale = Math.min(1, ratioW, ratioH);
+    if (aspect < 0.65 || aspect > 2.45) {
+      scale = Math.min(scale, 0.92);
+    }
+    scale = Math.max(0.32, Number(scale.toFixed(4)));
+
+    mainWindow.style.setProperty("--aero-scale", String(scale));
+    mainWindow.style.transform = "scale(" + scale + ")";
+  }
+
   function applyScreenAwarenessMode() {
     const isPhone = detectPhoneScreen();
     mainWindow.classList.toggle("phone-mode", isPhone);
@@ -2257,6 +2288,7 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
       mainWindow.classList.remove("maximized");
       maxBtn.innerText = "🗖";
     }
+    fitWindowToViewport();
     draw();
   }
 
@@ -2273,6 +2305,7 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
     e.stopPropagation();
     if (mainWindow.classList.contains("minimized")) {
       mainWindow.classList.remove("minimized");
+      fitWindowToViewport();
       triggerAnim("expanding", 260);
       setTimeout(draw, 270);
       return;
@@ -2294,6 +2327,7 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
     }
     const isNowMax = mainWindow.classList.toggle("maximized");
     maxBtn.innerText = isNowMax ? "❐" : "🗖";
+    fitWindowToViewport();
     triggerAnim("expanding", 260);
     setTimeout(draw, 275);
   });
