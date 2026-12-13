@@ -193,6 +193,14 @@ tetris_html = r"""
     align-items: stretch;
   }
 
+  .right-columns {
+    display: flex;
+    flex: 1 1 0;
+    gap: 14px;
+    min-width: 0;
+    align-items: stretch;
+  }
+
   /* Perfectly Vertical Floating 3D Early-2010s Playfield Board */
   canvas {
     background-color: #051326;
@@ -877,7 +885,7 @@ tetris_html = r"""
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     padding: 3px 2px;
     border-bottom: 1px solid rgba(120, 170, 220, 0.35);
     color: #092c54;
@@ -903,20 +911,29 @@ tetris_html = r"""
   }
 
   @media (max-width: 768px), (pointer: coarse) {
-    .window { width: 382px; }
-    .window.maximized { width: 95vw; }
-    .window-body { flex-direction: column; align-items: center; padding: 12px; gap: 12px; }
-    .side-panel { width: 100%; flex-direction: row; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
-    .vista-groupbox { flex: 1 1 45%; margin-bottom: 0; padding: 6px 8px; }
-    .side-actions { flex-direction: row; flex-wrap: nowrap; width: 100%; gap: 5px; }
-    .vista-btn { flex: 0.85 1 0; min-width: 0; margin-bottom: 0; font-size: 9.5px; padding: 6px 4px; letter-spacing: -0.35px; }
-    #syncBoardBtn { flex: 1.55 1 0; font-size: 9.5px; padding: 6px 5px; letter-spacing: -0.3px; }
-    .win7-right-pane { width: 100%; min-width: 0; flex: none; padding: 8px 10px; }
-    .win7-glass-list { max-height: 112px; }
+    .window { width: 392px; }
+    .window.maximized { width: 96vw; }
+    .window-body { flex-direction: column; align-items: center; padding: 10px; gap: 10px; }
+    .right-columns { width: 100%; flex-direction: row; align-items: stretch; gap: 8px; }
+    .side-panel { width: 138px; flex-shrink: 0; justify-content: flex-start; gap: 8px; }
+    .vista-groupbox { margin-bottom: 6px; padding: 6px 7px; }
+    .stat-value { font-size: 17px; }
+    .best-sub { font-size: 8.5px; }
+    .side-actions { flex-direction: column; width: 100%; gap: 6px; margin-top: 0; }
+    .vista-btn { width: 100%; margin-bottom: 0; font-size: 9.5px; padding: 6px 5px; letter-spacing: -0.25px; }
+    #syncBoardBtn { font-size: 9px; padding: 6px 4px; letter-spacing: -0.35px; }
+    .win7-right-pane { flex: 1 1 0; min-width: 0; padding: 7px 8px; gap: 7px; }
+    .win7-pane-header { font-size: 10px; padding-bottom: 4px; }
+    .win7-account-card { padding: 6px 7px; }
+    .win7-account-badge { font-size: 10px; }
+    .win7-account-detail { font-size: 9px; line-height: 1.25; }
+    .win7-board-title { font-size: 9px; margin-bottom: 3px; }
+    .win7-glass-list { max-height: 148px; font-size: 9px; padding: 4px 5px; }
+    .lb-row { gap: 4px; padding: 2px 1px; }
     .controls-hint { display: none; }
     .mobile-touch-pad { display: flex; }
-    canvas { width: 170px; height: 289px; }
-    .window.maximized canvas { width: 200px; height: 340px; }
+    canvas { width: 150px; height: 255px; }
+    .window.maximized canvas { width: 175px; height: 298px; }
   }
 </style>
 </head>
@@ -938,48 +955,50 @@ tetris_html = r"""
 
   <div class="window-body" id="windowBody">
     <canvas id="tetris" width="240" height="408" tabindex="1"></canvas>
-    <div class="side-panel" id="sidePanel">
-      <div>
-        <div class="vista-groupbox" id="scoreBox">
-          <legend>SCORE</legend>
-          <p class="stat-value" id="score">0</p>
-          <div class="best-sub" id="bestScoreSub">BEST: 0</div>
+    <div class="right-columns">
+      <div class="side-panel" id="sidePanel">
+        <div>
+          <div class="vista-groupbox" id="scoreBox">
+            <legend>SCORE</legend>
+            <p class="stat-value" id="score">0</p>
+            <div class="best-sub" id="bestScoreSub">BEST: 0</div>
+          </div>
+          <div class="vista-groupbox" id="levelBox">
+            <legend>LEVEL</legend>
+            <p class="stat-value" id="level">1</p>
+            <div class="best-sub" id="bestLevelSub">BEST LVL: 1</div>
+          </div>
+          <div class="side-actions">
+            <button type="button" class="vista-btn" id="startBtn">😊 START</button>
+            <button type="button" class="vista-btn login-remind-glow" id="syncBoardBtn">🌐 LOGIN / TOP 10</button>
+            <button type="button" class="vista-btn" id="helpBtn">❓ HELP</button>
+          </div>
         </div>
-        <div class="vista-groupbox" id="levelBox">
-          <legend>LEVEL</legend>
-          <p class="stat-value" id="level">1</p>
-          <div class="best-sub" id="bestLevelSub">BEST LVL: 1</div>
-        </div>
-        <div class="side-actions">
-          <button type="button" class="vista-btn" id="startBtn">😊 START</button>
-          <button type="button" class="vista-btn login-remind-glow" id="syncBoardBtn">🌐 LOGIN / TOP 10</button>
-          <button type="button" class="vista-btn" id="helpBtn">❓ HELP</button>
+        <div class="controls-hint">
+          <strong>CONTROLS:</strong><br>
+          ← → / A D : Move<br>
+          ↓ / S : Soft Drop<br>
+          ↑ / W : Rotate<br>
+          Space : Hard Drop
         </div>
       </div>
-      <div class="controls-hint">
-        <strong>CONTROLS:</strong><br>
-        ← → / A D : Move<br>
-        ↓ / S : Soft Drop<br>
-        ↑ / W : Rotate<br>
-        Space : Hard Drop
-      </div>
-    </div>
 
-    <!-- Windows 7 Aero Glass Right Pane: Account Status & Leaderboard -->
-    <aside class="win7-right-pane" id="win7GlassPane" aria-label="Account Status and Top 10 Leaderboard">
-      <div class="win7-pane-header">
-        <span>🪟 Account &amp; Top 10</span>
-        <span style="font-size:9.5px;color:#1b4f82;">Aero 7</span>
-      </div>
-      <div class="win7-account-card">
-        <div class="win7-account-badge" id="win7AccountBadge">Guest Session</div>
-        <div class="win7-account-detail" id="win7AccountDetail">Not signed in · Use LOGIN / TOP 10 to register or sign in.</div>
-      </div>
-      <div class="win7-board-section">
-        <div class="win7-board-title">TOP 10 LEADERBOARD</div>
-        <div class="win7-glass-list" id="win7LeaderboardList">Loading Top 10...</div>
-      </div>
-    </aside>
+      <!-- Windows 7 Aero Glass Right Pane: Account Status & Leaderboard -->
+      <aside class="win7-right-pane" id="win7GlassPane" aria-label="Account Status and Top 10 Leaderboard">
+        <div class="win7-pane-header">
+          <span>🪟 Account &amp; Top 10</span>
+          <span style="font-size:9px;color:#1b4f82;">Aero 7</span>
+        </div>
+        <div class="win7-account-card">
+          <div class="win7-account-badge" id="win7AccountBadge">Guest Session</div>
+          <div class="win7-account-detail" id="win7AccountDetail">Not signed in · Use LOGIN / TOP 10 to register or sign in.</div>
+        </div>
+        <div class="win7-board-section">
+          <div class="win7-board-title">TOP 10 LEADERBOARD</div>
+          <div class="win7-glass-list" id="win7LeaderboardList">Loading Top 10...</div>
+        </div>
+      </aside>
+    </div>
 
     <!-- Vista Dialog Popup Modal -->
     <div class="modal-overlay active" id="popupModal">
