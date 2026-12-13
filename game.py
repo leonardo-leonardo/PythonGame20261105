@@ -396,16 +396,29 @@ tetris_html = r"""
                 inset 0 1px 0 rgba(255, 245, 195, 0.75);
   }
 
-  /* Mobile Touch Controls Bar */
+  /* Mobile Touch Controls Bar — Playful Early-2010s Glass Orbs */
   .mobile-touch-pad {
     display: none;
     width: 100%;
-    padding: 10px 14px 14px 14px;
-    background: linear-gradient(to bottom, rgba(235, 246, 255, 0.92) 0%, rgba(198, 224, 250, 0.88) 49%, rgba(176, 210, 246, 0.9) 50%, rgba(206, 230, 253, 0.95) 100%);
+    padding: 11px 14px 15px 14px;
+    background: linear-gradient(to bottom, rgba(235, 246, 255, 0.94) 0%, rgba(198, 224, 250, 0.9) 49%, rgba(176, 210, 246, 0.92) 50%, rgba(206, 230, 253, 0.96) 100%);
     border-top: 1px solid rgba(112, 162, 214, 0.85);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
     justify-content: space-around;
     align-items: center;
+  }
+
+  @keyframes toyOrbHover {
+    0% { transform: translateY(-2px) scale(1.06) rotate(0deg); }
+    45% { transform: translateY(-4px) scale(1.1) rotate(-4deg); }
+    100% { transform: translateY(-2px) scale(1.07) rotate(3deg); }
+  }
+
+  @keyframes toyOrbPop {
+    0% { transform: scale(1.15, 0.78); }
+    45% { transform: scale(0.92, 1.12); }
+    75% { transform: scale(1.05, 0.96); }
+    100% { transform: scale(1, 1); }
   }
 
   .aero-circle-btn {
@@ -413,11 +426,12 @@ tetris_html = r"""
     width: 52px;
     height: 52px;
     border-radius: 50%;
-    background: radial-gradient(circle at 50% 85%, rgba(120, 240, 225, 0.68) 0%, transparent 55%),
-                radial-gradient(circle at 45% 28%, #9ce2ff 0%, #2093f0 48%, #0a52b5 88%, #06357a 100%);
-    border: 1px solid #1762b5;
-    box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.92), 
-                inset 0 -3px 5px rgba(5, 30, 80, 0.65);
+    background: radial-gradient(circle at 50% 88%, rgba(130, 248, 235, 0.78) 0%, transparent 56%),
+                radial-gradient(circle at 42% 24%, #b5ecff 0%, #249cf7 45%, #0a56bd 86%, #053375 100%);
+    border: 1.5px solid #1666c2;
+    box-shadow: 0 5px 10px rgba(7, 42, 92, 0.34),
+                inset 0 2px 4px rgba(255, 255, 255, 0.96), 
+                inset 0 -4px 6px rgba(4, 26, 70, 0.68);
     color: white;
     display: flex;
     align-items: center;
@@ -425,19 +439,38 @@ tetris_html = r"""
     cursor: pointer;
     user-select: none;
     -webkit-tap-highlight-color: transparent;
-    transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.12s ease;
+    transition: transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1),
+                box-shadow 0.16s ease,
+                background 0.16s ease,
+                border-color 0.16s ease;
     overflow: hidden;
   }
 
+  /* Top curved liquid-glass highlight dome */
   .aero-circle-btn::before {
     content: "";
     position: absolute;
     top: 2px;
-    left: 14%;
-    width: 72%;
-    height: 44%;
-    border-radius: 50% 50% 45% 45% / 65% 65% 35% 35%;
-    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.18) 100%);
+    left: 12%;
+    width: 76%;
+    height: 46%;
+    border-radius: 55% 55% 45% 45% / 70% 70% 30% 30%;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.2) 100%);
+    pointer-events: none;
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.16s ease;
+  }
+
+  /* Cheeky little shine sparkle on bottom-left */
+  .aero-circle-btn::after {
+    content: "";
+    position: absolute;
+    bottom: 6px;
+    left: 11px;
+    width: 9px;
+    height: 5px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.55);
+    transform: rotate(-28deg);
     pointer-events: none;
   }
 
@@ -446,7 +479,51 @@ tetris_html = r"""
     z-index: 2;
     width: 24px;
     height: 24px;
-    filter: drop-shadow(0 1px 1px rgba(4, 24, 58, 0.7));
+    filter: drop-shadow(0 1px 1px rgba(4, 24, 58, 0.75));
+    transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .aero-circle-btn:hover {
+    background: radial-gradient(circle at 50% 88%, rgba(165, 255, 235, 0.92) 0%, transparent 58%),
+                radial-gradient(circle at 42% 24%, #d8f6ff 0%, #3bb4ff 45%, #0e6be0 86%, #074194 100%);
+    border-color: #1a7ce6;
+    animation: toyOrbHover 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    box-shadow: 0 8px 16px rgba(14, 92, 196, 0.45),
+                0 0 12px rgba(110, 215, 255, 0.72),
+                inset 0 2px 5px rgba(255, 255, 255, 1), 
+                inset 0 -3px 5px rgba(7, 42, 105, 0.58);
+  }
+
+  .aero-circle-btn:hover::before {
+    transform: scale(1.05, 1.08);
+  }
+
+  .aero-circle-btn:hover svg {
+    transform: scale(1.16) rotate(-6deg);
+  }
+
+  .aero-circle-btn:active {
+    animation: none;
+    transform: translateY(2px) scale(1.18, 0.78);
+    background: radial-gradient(circle at 50% 88%, rgba(120, 245, 225, 0.85) 0%, transparent 56%),
+                radial-gradient(circle at 45% 32%, #7cc8ff 0%, #1d86e8 48%, #08449c 100%);
+    border-color: #0e52a3;
+    box-shadow: 0 2px 5px rgba(7, 42, 92, 0.35),
+                inset 0 3px 7px rgba(4, 20, 52, 0.75),
+                inset 0 -1px 3px rgba(155, 235, 255, 0.55);
+  }
+
+  .aero-circle-btn:active::before {
+    transform: scaleX(1.08) scaleY(0.75);
+    opacity: 0.75;
+  }
+
+  .aero-circle-btn:active svg {
+    transform: scale(0.88) translateY(1px);
+  }
+
+  .aero-circle-btn.orb-bounce {
+    animation: toyOrbPop 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
 
   .dpad-group, .action-group {
@@ -1307,11 +1384,26 @@ document.addEventListener('keydown', event => {
     else if (event.key === ' ') hardDrop();
 });
 
-document.getElementById('btnLeft').addEventListener('click', (e) => { e.preventDefault(); if(isRunning) playerMove(-1); });
-document.getElementById('btnRight').addEventListener('click', (e) => { e.preventDefault(); if(isRunning) playerMove(1); });
-document.getElementById('btnRotate').addEventListener('click', (e) => { e.preventDefault(); if(isRunning) playerRotate(1); });
-document.getElementById('btnDown').addEventListener('click', (e) => { e.preventDefault(); if(isRunning) playerDrop(); });
-document.getElementById('btnDrop').addEventListener('click', (e) => { e.preventDefault(); if(isRunning) hardDrop(); });
+/* Playful Touch Orb Bounce & Control Listeners */
+function bindPlayfulOrb(id, actionFn) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const trigger = (e) => {
+        e.preventDefault();
+        el.classList.remove('orb-bounce');
+        void el.offsetWidth;
+        el.classList.add('orb-bounce');
+        setTimeout(() => el.classList.remove('orb-bounce'), 350);
+        if (isRunning) actionFn();
+    };
+    el.addEventListener('click', trigger);
+}
+
+bindPlayfulOrb('btnLeft', () => playerMove(-1));
+bindPlayfulOrb('btnRight', () => playerMove(1));
+bindPlayfulOrb('btnRotate', () => playerRotate(1));
+bindPlayfulOrb('btnDown', () => playerDrop());
+bindPlayfulOrb('btnDrop', () => hardDrop());
 
 const startBtn = document.getElementById('startBtn');
 const syncBoardBtn = document.getElementById('syncBoardBtn');
