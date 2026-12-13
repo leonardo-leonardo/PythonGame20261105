@@ -7,15 +7,21 @@ st.set_page_config(
 st.markdown(
     r"""
     <style>
-    .stApp {
-        background: radial-gradient(ellipse at 50% 25%, #163254 0%, #0b192e 55%, #040914 100%) !important;
-        overflow: hidden;
-    }
-    html, body, [data-testid="stAppViewContainer"], [data-testid="stVerticalBlock"] {
+    .stApp, html, body, [data-testid="stAppViewContainer"], [data-testid="stMain"], [data-testid="stVerticalBlock"], [data-testid="stComponentBlock"] {
+        background: #000000 !important;
+        background-color: #000000 !important;
+        background-image: none !important;
         overflow: hidden !important;
-        height: 100% !important;
         margin: 0 !important;
         padding: 0 !important;
+    }
+    html, body, [data-testid="stAppViewContainer"] {
+        height: 100dvh !important;
+        width: 100vw !important;
+    }
+    iframe {
+        background: #000000 !important;
+        max-height: 100dvh !important;
     }
     </style>
     """,
@@ -27,7 +33,7 @@ tetris_html = r"""
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after {
@@ -35,19 +41,19 @@ tetris_html = r"""
   }
 
   html, body {
-    background: radial-gradient(ellipse at 25% 15%, rgba(45, 125, 210, 0.35) 0%, transparent 55%),
-                radial-gradient(ellipse at 80% 85%, rgba(20, 145, 185, 0.25) 0%, transparent 50%),
-                radial-gradient(ellipse at 50% 35%, #173559 0%, #0b1a30 58%, #040a14 100%);
+    background: #000000 !important;
+    background-color: #000000 !important;
+    background-image: none !important;
     color: #1e395b;
     font-family: 'Segoe UI', Tahoma, sans-serif;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    height: 100vh;
+    height: 100dvh;
     width: 100vw;
     margin: 0;
-    padding: 8px;
+    padding: 6px;
     overflow: hidden;
     outline: none;
     -webkit-font-smoothing: antialiased;
@@ -61,11 +67,14 @@ tetris_html = r"""
     -webkit-backdrop-filter: blur(25px);
     border: 1px solid rgba(255, 255, 255, 0.95);
     border-radius: 4px 4px 3px 3px;
-    box-shadow: 0 25px 60px rgba(0, 5, 15, 0.85), 
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.92), 
                 inset 0 1px 0 rgba(255, 255, 255, 0.95),
                 0 0 0 1px rgba(30, 90, 160, 0.65);
     width: 718px;
     max-width: 98vw;
+    max-height: calc(100dvh - 12px);
+    display: flex;
+    flex-direction: column;
     position: relative;
     overflow: hidden;
     transform-origin: center center;
@@ -98,7 +107,7 @@ tetris_html = r"""
   .window.maximized {
     width: 96vw;
     max-width: 1120px;
-    box-shadow: 0 32px 75px rgba(0, 5, 15, 0.92), 
+    box-shadow: 0 24px 65px rgba(0, 0, 0, 0.95), 
                 inset 0 1px 0 rgba(255, 255, 255, 0.95),
                 0 0 0 1px rgba(30, 90, 160, 0.75);
   }
@@ -123,6 +132,7 @@ tetris_html = r"""
     white-space: nowrap;
     text-shadow: none;
     user-select: none;
+    flex-shrink: 0;
   }
 
   .window-title {
@@ -187,6 +197,8 @@ tetris_html = r"""
     align-items: stretch;
     justify-content: center;
     position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
     transition: padding 0.24s cubic-bezier(0.22, 1, 0.36, 1), gap 0.24s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
@@ -292,7 +304,7 @@ tetris_html = r"""
     min-width: 168px;
     display: flex;
     flex-direction: column;
-    gap: 9px;
+    gap: 8px;
     background: linear-gradient(
       165deg,
       rgba(222, 239, 255, 0.86) 0%,
@@ -303,7 +315,7 @@ tetris_html = r"""
     -webkit-backdrop-filter: blur(22px) saturate(155%);
     border: 1px solid rgba(255, 255, 255, 0.92);
     border-radius: 7px;
-    padding: 9px 10px;
+    padding: 8px 10px;
     box-shadow:
       0 9px 22px rgba(7, 34, 72, 0.24),
       0 0 0 1px rgba(42, 108, 178, 0.38),
@@ -332,7 +344,7 @@ tetris_html = r"""
     font-size: 11px;
     font-weight: 700;
     color: #092547;
-    padding-bottom: 6px;
+    padding-bottom: 5px;
     border-bottom: 1px solid rgba(42, 104, 170, 0.28);
     box-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
     text-shadow: none;
@@ -353,7 +365,7 @@ tetris_html = r"""
     );
     border: 1px solid rgba(255, 255, 255, 0.92);
     border-radius: 5px;
-    padding: 8px 9px;
+    padding: 7px 9px;
     box-shadow:
       0 3px 8px rgba(8, 38, 76, 0.16),
       0 0 0 1px rgba(45, 112, 182, 0.24),
@@ -371,7 +383,7 @@ tetris_html = r"""
     display: flex;
     align-items: center;
     gap: 6px;
-    margin-bottom: 3px;
+    margin-bottom: 2px;
   }
 
   .win7-shield-icon {
@@ -388,8 +400,8 @@ tetris_html = r"""
   }
 
   .win7-verified-shield {
-    width: 28px;
-    height: 32px;
+    width: 26px;
+    height: 30px;
     flex-shrink: 0;
     display: inline-flex;
     align-items: center;
@@ -416,15 +428,14 @@ tetris_html = r"""
   .win7-account-detail {
     font-size: 10px;
     color: #16406d;
-    line-height: 1.35;
+    line-height: 1.3;
     text-shadow: none;
   }
 
   .win7-board-section {
-    flex: 1 1 auto;
+    flex: 0 0 auto;
     display: flex;
     flex-direction: column;
-    min-height: 0;
     position: relative;
     z-index: 1;
   }
@@ -434,12 +445,12 @@ tetris_html = r"""
     font-weight: 700;
     color: #0e3866;
     letter-spacing: 0.4px;
-    margin-bottom: 5px;
+    margin-bottom: 4px;
     text-shadow: none;
   }
 
+  /* Shows Top 6 rows at once; #7-#10 scroll */
   .win7-glass-list {
-    flex: 1 1 auto;
     background: linear-gradient(
       180deg,
       rgba(246, 251, 255, 0.84) 0%,
@@ -447,18 +458,20 @@ tetris_html = r"""
     );
     border: 1px solid rgba(255, 255, 255, 0.9);
     border-radius: 5px;
-    padding: 5px 7px;
+    padding: 3px 7px;
     box-shadow:
       0 0 0 1px rgba(45, 112, 182, 0.22),
       inset 0 1px 4px rgba(10, 42, 82, 0.18);
     overflow-y: auto;
-    max-height: 236px;
+    height: 132px;
+    max-height: 132px;
     font-size: 10px;
     text-shadow: none;
   }
 
   .window.maximized .win7-glass-list {
-    max-height: 330px;
+    height: 144px;
+    max-height: 144px;
     font-size: 11px;
   }
 
@@ -713,13 +726,14 @@ tetris_html = r"""
   .mobile-touch-pad {
     display: none;
     width: 100%;
-    padding: 11px 14px 14px 14px;
+    padding: 7px 10px 9px 10px;
     background: linear-gradient(180deg, rgba(238, 248, 255, 0.95) 0%, rgba(204, 229, 252, 0.9) 55%, rgba(182, 214, 247, 0.95) 100%);
     border-top: 1px solid rgba(112, 162, 214, 0.85);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
     justify-content: space-around;
     align-items: center;
-    gap: 12px;
+    gap: 8px;
+    flex-shrink: 0;
   }
 
   @keyframes playfulProHover {
@@ -735,12 +749,12 @@ tetris_html = r"""
 
   .aero-circle-btn {
     position: relative;
-    width: 50px;
-    height: 50px;
+    width: 42px;
+    height: 42px;
     border-radius: 50%;
     background: radial-gradient(circle at 42% 24%, #b5e9ff 0%, #2499f5 46%, #0a54ba 86%, #053273 100%);
     border: 1.5px solid #1562bd;
-    box-shadow: 0 5px 10px rgba(7, 42, 92, 0.3),
+    box-shadow: 0 4px 8px rgba(7, 42, 92, 0.3),
                 inset 0 2px 3px rgba(255, 255, 255, 0.92), 
                 inset 0 -2px 4px rgba(4, 26, 70, 0.55);
     color: white;
@@ -773,8 +787,8 @@ tetris_html = r"""
   .aero-circle-btn svg {
     position: relative;
     z-index: 2;
-    width: 22px;
-    height: 22px;
+    width: 19px;
+    height: 19px;
     filter: drop-shadow(0 1px 1px rgba(4, 24, 58, 0.7));
     transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
   }
@@ -808,7 +822,7 @@ tetris_html = r"""
 
   .dpad-group, .action-group {
     display: flex;
-    gap: 10px;
+    gap: 8px;
   }
 
   /* Vista Dialog Popup Modal */
@@ -935,8 +949,9 @@ tetris_html = r"""
     background: rgba(255, 255, 255, 0.78);
     border: 1px solid #6ba4dc;
     border-radius: 5px;
-    padding: 6px 8px;
-    max-height: 145px;
+    padding: 4px 8px;
+    height: 122px;
+    max-height: 122px;
     overflow-y: auto;
     font-size: 10.5px;
   }
@@ -946,7 +961,8 @@ tetris_html = r"""
     justify-content: space-between;
     align-items: center;
     gap: 6px;
-    padding: 3px 2px;
+    padding: 2.5px 2px;
+    line-height: 1.25;
     border-bottom: 1px solid rgba(120, 170, 220, 0.35);
     color: #092c54;
   }
@@ -975,35 +991,166 @@ tetris_html = r"""
     display: none;
   }
 
+  /* Responsive Phone / Touch Fit: Fits inside mobile viewport without scrolling */
   @media (max-width: 768px), (pointer: coarse) {
-    .window { width: 374px; }
-    .window.maximized { width: 96vw; }
-    .window-body { flex-direction: column; align-items: center; padding: 8px 9px; gap: 8px; }
-    .aero-toast { font-size: 9px; padding: 4px 8px; white-space: normal; text-align: center; }
-    .right-columns { width: 100%; flex-direction: row; align-items: stretch; gap: 7px; }
-    .side-panel { width: 126px; flex-shrink: 0; justify-content: flex-start; gap: 6px; }
-    .vista-groupbox { margin-bottom: 5px; padding: 5px 6px; }
-    .vista-groupbox legend { font-size: 8px; }
-    .stat-value { font-size: 15px; }
-    .best-sub { font-size: 7.8px; }
-    .side-actions { flex-direction: column; width: 100%; gap: 5px; margin-top: 0; }
-    .vista-btn { width: 100%; margin-bottom: 0; font-size: 10px; padding: 5.5px 4px; letter-spacing: -0.1px; }
-    #syncBoardBtn { font-size: 9.5px; padding: 5.5px 3px; letter-spacing: -0.2px; }
-    .dialog-btn { font-size: 10.5px; min-width: 92px; }
-    .win7-right-pane { flex: 1 1 0; min-width: 0; padding: 6px 7px; gap: 5px; }
-    .win7-pane-header { font-size: 9.5px; padding-bottom: 3px; }
-    .win7-account-card { padding: 5px 6px; gap: 4px; }
-    .win7-account-badge { font-size: 9.5px; }
-    .win7-account-detail { font-size: 8.5px; line-height: 1.2; }
-    .win7-shield-icon { width: 12px; height: 14px; }
-    .win7-verified-shield { width: 22px; height: 25px; }
-    .win7-board-title { font-size: 8.5px; margin-bottom: 2px; }
-    .win7-glass-list { max-height: 136px; font-size: 8.5px; padding: 3px 4px; }
-    .lb-row { gap: 3px; padding: 2px 1px; }
-    .controls-hint { display: none; }
-    .mobile-touch-pad { display: flex; }
-    canvas { width: 176px; height: 299px; }
-    .window.maximized canvas { width: 200px; height: 340px; }
+    html, body {
+      padding: 4px;
+    }
+    .window {
+      width: calc(100vw - 8px);
+      max-width: 100vw;
+      height: calc(100dvh - 8px);
+      max-height: calc(100dvh - 8px);
+    }
+    .window.maximized {
+      width: calc(100vw - 6px);
+      max-width: 100vw;
+      height: calc(100dvh - 6px);
+      max-height: calc(100dvh - 6px);
+    }
+    .window-header {
+      padding: 4px 8px;
+      font-size: 10px;
+    }
+    .window-body {
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 7px;
+      gap: 6px;
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+    .aero-toast {
+      font-size: 8.5px;
+      padding: 3px 7px;
+      white-space: normal;
+      text-align: center;
+    }
+    canvas {
+      width: min(150px, 38vw);
+      height: calc(min(150px, 38vw) * 1.7);
+      max-height: 33dvh;
+      width: calc(min(33dvh, 255px) / 1.7);
+      height: min(33dvh, 255px);
+      flex-shrink: 0;
+    }
+    .window.maximized canvas {
+      height: min(36dvh, 280px);
+      width: calc(min(36dvh, 280px) / 1.7);
+    }
+    .right-columns {
+      width: 100%;
+      flex-direction: row;
+      align-items: stretch;
+      gap: 6px;
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+    .side-panel {
+      width: 118px;
+      flex-shrink: 0;
+      justify-content: flex-start;
+      gap: 4px;
+    }
+    .vista-groupbox {
+      margin-bottom: 4px;
+      padding: 4px 6px;
+    }
+    .vista-groupbox legend {
+      font-size: 7.5px;
+    }
+    .stat-value {
+      font-size: 13.5px;
+      line-height: 1.1;
+    }
+    .best-sub {
+      font-size: 7.2px;
+      margin-top: 1px;
+    }
+    .side-actions {
+      flex-direction: column;
+      width: 100%;
+      gap: 4px;
+      margin-top: 0;
+    }
+    .vista-btn {
+      width: 100%;
+      margin-bottom: 0;
+      font-size: 9.5px;
+      padding: 4.5px 4px;
+      letter-spacing: -0.1px;
+    }
+    #syncBoardBtn {
+      font-size: 9px;
+      padding: 4.5px 3px;
+      letter-spacing: -0.2px;
+    }
+    .dialog-btn {
+      font-size: 10.5px;
+      min-width: 92px;
+    }
+    .win7-right-pane {
+      flex: 1 1 0;
+      min-width: 0;
+      padding: 5px 6px;
+      gap: 4px;
+      justify-content: flex-start;
+    }
+    .win7-pane-header {
+      font-size: 9px;
+      padding-bottom: 2px;
+    }
+    .win7-account-card {
+      padding: 4px 6px;
+      gap: 4px;
+    }
+    .win7-account-badge {
+      font-size: 9px;
+    }
+    .win7-account-detail {
+      font-size: 7.8px;
+      line-height: 1.15;
+    }
+    .win7-shield-icon {
+      width: 11px;
+      height: 13px;
+    }
+    .win7-verified-shield {
+      width: 20px;
+      height: 23px;
+    }
+    .win7-board-title {
+      font-size: 8px;
+      margin-bottom: 2px;
+    }
+    /* Top 6 rows visible on mobile; #7-#10 scroll */
+    .win7-glass-list {
+      height: 96px;
+      max-height: 96px;
+      font-size: 8px;
+      padding: 2px 4px;
+    }
+    .lb-row {
+      gap: 3px;
+      padding: 1.5px 1px;
+      line-height: 1.2;
+    }
+    .controls-hint {
+      display: none;
+    }
+    .mobile-touch-pad {
+      display: flex;
+      padding: 6px 8px 8px 8px;
+    }
+    .aero-circle-btn {
+      width: 38px;
+      height: 38px;
+    }
+    .aero-circle-btn svg {
+      width: 17px;
+      height: 17px;
+    }
   }
 </style>
 </head>
@@ -1113,7 +1260,7 @@ tetris_html = r"""
           </span>
         </div>
         <div class="win7-board-section">
-          <div class="win7-board-title">TOP 10 LEADERBOARD</div>
+          <div class="win7-board-title">TOP 10 LEADERBOARD (TOP 6 SHOWN)</div>
           <div class="win7-glass-list" id="win7LeaderboardList">Loading Top 10...</div>
         </div>
       </aside>
@@ -1228,7 +1375,6 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
     const levelVal = Number(currentLevel) || 1;
     if (scoreVal <= 0) return;
 
-    // 1. Non-blocking toast when passing someone on the Top 10 leaderboard
     if (cachedLeaderboardRows && cachedLeaderboardRows.length > 0) {
       const currentNameLower = (sessionSync.playerName || "").trim().toLowerCase();
       for (let i = 0; i < cachedLeaderboardRows.length; i++) {
@@ -1245,7 +1391,6 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
       }
     }
 
-    // 2. Rewarding "New High Score" popup when passing your own previous best
     if (!celebratedHighScoreThisRun && runBaselineBestScore > 0 && scoreVal > runBaselineBestScore) {
       celebratedHighScoreThisRun = true;
       sessionSync.bestScore = Math.max(sessionSync.bestScore, scoreVal);
@@ -1304,7 +1449,7 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
       containerEl.innerHTML = "<div style='text-align:center;color:#3d6691;padding:8px;'>No cloud scores yet. Finish a game to post!</div>";
       return;
     }
-    containerEl.innerHTML = rows.map(function (r, idx) {
+    containerEl.innerHTML = rows.slice(0, 10).map(function (r, idx) {
       return '<div class="lb-row"><span>#' + (idx + 1) + ' <b>' + r.player_name + '</b></span><span><b>' + r.score + '</b> pts · L' + r.level + '</span></div>';
     }).join("");
   }
@@ -1621,8 +1766,8 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
   function syncCanvasResolution() {
     const rect = canvas.getBoundingClientRect();
     const dpr = window.devicePixelRatio || 1;
-    const cssW = Math.max(120, Math.round(rect.width || 264));
-    const cssH = Math.max(204, Math.round(rect.height || 449));
+    const cssW = Math.max(90, Math.round(rect.width || 264));
+    const cssH = Math.max(153, Math.round(rect.height || 449));
     const targetW = Math.round(cssW * dpr);
     const targetH = Math.round(cssH * dpr);
     if (canvas.width !== targetW || canvas.height !== targetH) {
