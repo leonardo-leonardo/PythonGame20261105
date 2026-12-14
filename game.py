@@ -895,7 +895,7 @@ tetris_html = r"""
   }
 
   /* =========================================================================
-     MOBILE LAYOUT (.window.phone-mode) — TOP/BOTTOM GAPS & CLEARANCE
+     MOBILE LAYOUT (.window.phone-mode) — SLIGHTLY SMALLER + TOP/BOTTOM GAPS
      ========================================================================= */
   .window.phone-mode .window-body {
     flex-direction: column;
@@ -949,14 +949,14 @@ tetris_html = r"""
   }
 
   .window.phone-mode .side-actions {
-    width: 102px;
+    width: 96px;
     flex-shrink: 0;
     gap: 3px;
     justify-content: space-between;
   }
 
   .window.phone-mode .vista-btn {
-    font-size: 9.5px;
+    font-size: 9px;
     padding: 4px 4px;
   }
 
@@ -2117,10 +2117,14 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
     const mobile = isMobileDevice(vp);
     const outerGap = mobile ? 14 : 16;
 
-    aeroStage.style.padding = outerGap + "px";
+    if (mobile) {
+      aeroStage.style.padding = "24px 14px 18px 14px";
+    } else {
+      aeroStage.style.padding = outerGap + "px";
+    }
 
-    const availW = Math.max(180, vp.w - outerGap * 2);
-    const availH = Math.max(96, vp.h - outerGap * 2);
+    const availW = mobile ? Math.max(180, vp.w - 28) : Math.max(180, vp.w - outerGap * 2);
+    const availH = mobile ? Math.max(96, vp.h - 42) : Math.max(96, vp.h - outerGap * 2);
 
     mainWindow.classList.toggle("phone-mode", mobile);
 
@@ -2137,19 +2141,18 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
       isExpanded = false;
       maxBtn.innerText = "🗖";
 
-      // Preserve a visible gap at top & bottom on mobile
-      const winW = availW;
-      const winH = Math.max(220, availH - 22);
+      // Slightly smaller mobile pane overall with clean top & bottom gaps
+      const winW = Math.max(160, availW - 10);
+      const winH = Math.max(200, availH - 44);
       mainWindow.style.width = winW + "px";
       mainWindow.style.height = winH + "px";
 
       const headerH = 24;
-      const touchPadH = 44;
+      const touchPadH = 42;
       const bodyPadV = 10;
-      const innerH = Math.max(100, winH - headerH - touchPadH - bodyPadV);
+      const innerH = Math.max(96, winH - headerH - touchPadH - bodyPadV);
 
-      // Keep board compact on mobile so stats, buttons, leaderboard & touch orbs fit cleanly
-      const canvasH = Math.max(72, Math.min(170, Math.floor(innerH * 0.34)));
+      const canvasH = Math.max(68, Math.min(156, Math.floor(innerH * 0.32)));
       const canvasW = Math.round(canvasH * (10 / 17));
       canvas.style.width = canvasW + "px";
       canvas.style.height = canvasH + "px";
