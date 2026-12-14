@@ -22,7 +22,7 @@ st.markdown(
     }
     iframe {
         background: #000000 !important;
-        width: 100vw !important;
+        width: 100% !important;
         height: 100dvh !important;
         max-height: 100dvh !important;
         border: none !important;
@@ -64,13 +64,15 @@ tetris_html = r"""
   .aero-stage {
     position: fixed;
     inset: 0;
-    width: 100%;
-    height: 100%;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 14px;
+    padding: 16px;
     overflow: hidden;
+  }
+
+  .aero-stage.phone-stage {
+    align-items: flex-start;
   }
 
   /* Windows Aero Scrollbar Styling */
@@ -877,10 +879,7 @@ tetris_html = r"""
   }
 
   /* =========================================================================
-     MOBILE LAYOUT (.window.phone-mode):
-     - Expanded player board on top
-     - Bottom-left: Scoreboard (SCORE + LEVEL) stacked above buttons
-     - Bottom-right: Account & Top 10 leaderboard
+     MOBILE LAYOUT (.window.phone-mode)
      ========================================================================= */
   .window.phone-mode .window-body {
     flex-direction: column;
@@ -2100,12 +2099,11 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
   }
 
   function getViewportSize() {
-    const vv = window.visualViewport;
-    const w = vv && vv.width ? vv.width : (window.innerWidth || document.documentElement.clientWidth || 800);
-    const h = vv && vv.height ? vv.height : (window.innerHeight || document.documentElement.clientHeight || 600);
+    const innerW = window.innerWidth || document.documentElement.clientWidth || 800;
+    const innerH = window.innerHeight || document.documentElement.clientHeight || 600;
     return {
-      w: Math.max(220, Math.floor(w)),
-      h: Math.max(120, Math.floor(h))
+      w: Math.max(220, Math.floor(innerW)),
+      h: Math.max(160, Math.floor(innerH))
     };
   }
 
@@ -2122,13 +2120,14 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
 
     const vp = getViewportSize();
     const mobile = isMobileDevice(vp);
-    const outerGap = mobile ? 8 : 16;
+    const outerGap = mobile ? 6 : 16;
 
     syncMobileSlotPlacement(mobile);
+    aeroStage.classList.toggle("phone-stage", mobile);
     aeroStage.style.padding = outerGap + "px";
 
     const availW = Math.max(180, vp.w - outerGap * 2);
-    const availH = Math.max(96, vp.h - outerGap * 2);
+    const availH = Math.max(120, vp.h - outerGap * 2);
 
     mainWindow.classList.toggle("phone-mode", mobile);
 
@@ -2145,17 +2144,22 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
       isExpanded = false;
       maxBtn.innerText = "🗖";
 
+      const vvh = window.visualViewport && window.visualViewport.height
+        ? Math.floor(window.visualViewport.height)
+        : vp.h;
+      const mobileSafeH = Math.max(120, Math.min(availH, vvh - outerGap * 2));
+
       const winW = availW;
-      const winH = availH;
+      const winH = mobileSafeH;
       mainWindow.style.width = winW + "px";
       mainWindow.style.height = winH + "px";
 
       const headerH = 24;
       const touchPadH = 40;
       const bodyPadV = 8;
-      const innerH = Math.max(90, winH - headerH - touchPadH - bodyPadV);
+      const innerH = Math.max(100, winH - headerH - touchPadH - bodyPadV);
 
-      const canvasH = Math.max(115, Math.min(250, Math.floor(innerH * 0.52)));
+      const canvasH = Math.max(115, Math.min(240, Math.floor(innerH * 0.5)));
       const canvasW = Math.round(canvasH * (10 / 17));
       canvas.style.width = canvasW + "px";
       canvas.style.height = canvasH + "px";
