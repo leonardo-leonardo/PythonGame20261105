@@ -76,8 +76,8 @@ tetris_html = r"""
 
   .win7-glass-list::-webkit-scrollbar,
   .leaderboard-box::-webkit-scrollbar {
-    width: 11px;
-    height: 11px;
+    width: 10px;
+    height: 10px;
   }
 
   .win7-glass-list::-webkit-scrollbar-track,
@@ -107,18 +107,14 @@ tetris_html = r"""
     -webkit-backdrop-filter: blur(25px);
     border: 1px solid rgba(255, 255, 255, 0.95);
     border-radius: 6px;
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.9),
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.9),
                 inset 0 1px 0 rgba(255, 255, 255, 0.95),
                 0 0 0 1px rgba(30, 90, 160, 0.65);
-    width: 760px;
-    max-width: 100%;
-    max-height: 100%;
     display: flex;
     flex-direction: column;
     position: relative;
     overflow: hidden;
     flex-shrink: 0;
-    transition: width 0.16s ease, height 0.16s ease, box-shadow 0.2s ease;
   }
 
   .window.minimized .window-body,
@@ -141,6 +137,7 @@ tetris_html = r"""
     white-space: nowrap;
     user-select: none;
     flex-shrink: 0;
+    height: 24px;
   }
 
   .window-title {
@@ -185,15 +182,16 @@ tetris_html = r"""
   }
 
   .window-body {
-    padding: 10px 12px;
+    padding: 8px 10px;
     display: flex;
-    gap: 12px;
+    gap: 10px;
     background: linear-gradient(135deg, rgba(238, 246, 254, 0.84) 0%, rgba(205, 228, 250, 0.74) 100%);
     align-items: stretch;
     justify-content: space-between;
     position: relative;
-    flex: 1 1 auto;
+    flex: 1 1 0;
     min-height: 0;
+    min-width: 0;
     overflow: hidden;
   }
 
@@ -235,15 +233,15 @@ tetris_html = r"""
     border-radius: 5px;
     flex-shrink: 0;
     box-shadow:
-      0 8px 18px rgba(6, 26, 56, 0.35),
+      0 6px 14px rgba(6, 26, 56, 0.35),
       0 0 0 1px rgba(255, 255, 255, 0.88),
-      inset 0 0 16px rgba(0, 0, 0, 0.75);
+      inset 0 0 14px rgba(0, 0, 0, 0.75);
   }
 
   .right-columns {
     display: flex;
     flex: 1 1 0;
-    gap: 12px;
+    gap: 10px;
     min-width: 0;
     min-height: 0;
     align-items: stretch;
@@ -253,41 +251,45 @@ tetris_html = r"""
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    width: 190px;
+    width: 170px;
     flex-shrink: 0;
     min-height: 0;
+    overflow: hidden;
   }
 
   .side-stats-stack {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 6px;
     min-height: 0;
+    flex: 1 1 auto;
+    justify-content: flex-start;
   }
 
   .controls-and-board-row {
     display: flex;
     flex-direction: column;
     flex: 1 1 0;
-    gap: 8px;
+    gap: 6px;
     min-width: 0;
     min-height: 0;
+    overflow: hidden;
   }
 
   .side-actions {
     display: flex;
     flex-direction: column;
-    gap: 7px;
+    gap: 5px;
     flex-shrink: 0;
   }
 
   .win7-right-pane {
     flex: 1 1 0;
-    min-width: 170px;
+    min-width: 150px;
     min-height: 0;
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 5px;
     background: linear-gradient(
       165deg,
       rgba(222, 239, 255, 0.88) 0%,
@@ -295,10 +297,10 @@ tetris_html = r"""
       rgba(132, 184, 238, 0.8) 100%
     );
     border: 1px solid rgba(255, 255, 255, 0.92);
-    border-radius: 7px;
-    padding: 8px 10px;
+    border-radius: 6px;
+    padding: 6px 8px;
     box-shadow:
-      0 8px 20px rgba(7, 34, 72, 0.22),
+      0 6px 16px rgba(7, 34, 72, 0.22),
       0 0 0 1px rgba(42, 108, 178, 0.38),
       inset 0 1.5px 0 rgba(255, 255, 255, 0.96);
     position: relative;
@@ -309,11 +311,11 @@ tetris_html = r"""
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 6px;
-    font-size: 11px;
+    gap: 4px;
+    font-size: 10.5px;
     font-weight: 700;
     color: #092547;
-    padding-bottom: 4px;
+    padding-bottom: 3px;
     border-bottom: 1px solid rgba(42, 104, 170, 0.28);
     flex-shrink: 0;
   }
@@ -322,11 +324,11 @@ tetris_html = r"""
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
+    gap: 6px;
     background: linear-gradient(180deg, rgba(248, 252, 255, 0.9) 0%, rgba(190, 222, 252, 0.78) 100%);
     border: 1px solid rgba(255, 255, 255, 0.92);
     border-radius: 5px;
-    padding: 6px 8px;
+    padding: 4px 7px;
     flex-shrink: 0;
   }
 
@@ -338,13 +340,13 @@ tetris_html = r"""
   .win7-account-top {
     display: flex;
     align-items: center;
-    gap: 5px;
-    margin-bottom: 2px;
+    gap: 4px;
+    margin-bottom: 1px;
   }
 
   .win7-shield-icon {
-    width: 14px;
-    height: 16px;
+    width: 13px;
+    height: 15px;
     flex-shrink: 0;
     display: inline-flex;
     align-items: center;
@@ -357,8 +359,8 @@ tetris_html = r"""
   }
 
   .win7-verified-shield {
-    width: 24px;
-    height: 28px;
+    width: 22px;
+    height: 25px;
     flex-shrink: 0;
     display: inline-flex;
     align-items: center;
@@ -366,16 +368,21 @@ tetris_html = r"""
   }
 
   .win7-account-badge {
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 700;
     color: #08274a;
-    word-break: break-word;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .win7-account-detail {
-    font-size: 10px;
+    font-size: 9.5px;
     color: #16406d;
-    line-height: 1.25;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .win7-board-section {
@@ -386,11 +393,11 @@ tetris_html = r"""
   }
 
   .win7-board-title {
-    font-size: 9.5px;
+    font-size: 9px;
     font-weight: 700;
     color: #0e3866;
-    letter-spacing: 0.4px;
-    margin-bottom: 3px;
+    letter-spacing: 0.35px;
+    margin-bottom: 2px;
     flex-shrink: 0;
   }
 
@@ -398,22 +405,23 @@ tetris_html = r"""
     background: linear-gradient(180deg, rgba(246, 251, 255, 0.86) 0%, rgba(196, 224, 252, 0.7) 100%);
     border: 1px solid rgba(255, 255, 255, 0.9);
     border-radius: 5px;
-    padding: 3px 7px;
+    padding: 2px 6px;
     box-shadow: 0 0 0 1px rgba(45, 112, 182, 0.22), inset 0 1px 4px rgba(10, 42, 82, 0.18);
     overflow-y: auto;
     flex: 1 1 0;
-    min-height: 44px;
-    font-size: 10.5px;
+    min-height: 24px;
+    font-size: 10px;
   }
 
   .vista-groupbox {
     background: linear-gradient(to bottom, #f4faff 0%, #cbe5fc 55%, #9ecaf7 100%);
     border: 1px solid #3576b8;
     border-radius: 6px;
-    padding: 8px 11px;
-    box-shadow: 0 4px 10px rgba(12, 46, 88, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+    padding: 6px 9px;
+    box-shadow: 0 3px 8px rgba(12, 46, 88, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.96);
     position: relative;
-    flex-shrink: 0;
+    flex-shrink: 1;
+    min-height: 0;
   }
 
   @keyframes aeroBluePop {
@@ -425,7 +433,7 @@ tetris_html = r"""
 
   @keyframes aeroValueJump {
     0% { transform: scale(1); color: #092c54; }
-    35% { transform: scale(1.24); color: #b85c00; }
+    35% { transform: scale(1.22); color: #b85c00; }
     70% { transform: scale(0.96); }
     100% { transform: scale(1); color: #092c54; }
   }
@@ -448,9 +456,9 @@ tetris_html = r"""
   .floating-points {
     position: absolute;
     left: 50%;
-    top: 6px;
+    top: 4px;
     transform: translateX(-50%);
-    font-size: 10px;
+    font-size: 9.5px;
     font-weight: 700;
     color: #092c54;
     background: linear-gradient(to bottom, #f7fbff 0%, #b4d8fa 100%);
@@ -464,40 +472,45 @@ tetris_html = r"""
   }
 
   .vista-groupbox legend {
-    font-size: 10px;
+    font-size: 9.5px;
     font-weight: 700;
     color: #16487d;
     padding: 0;
     margin-bottom: 1px;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.4px;
   }
 
   .stat-value {
-    font-size: 21px;
+    font-size: 18px;
     font-weight: 700;
     color: #092c54;
     text-align: center;
     margin: 0;
-    line-height: 1.15;
+    line-height: 1.1;
     display: block;
   }
 
   .best-sub {
-    font-size: 10px;
+    font-size: 9px;
     color: #16487d;
     text-align: center;
-    margin-top: 2px;
+    margin-top: 1px;
     font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .controls-hint {
-    font-size: 10px;
-    line-height: 1.4;
+    font-size: 9.5px;
+    line-height: 1.3;
     color: #1e395b;
     border-top: 1px solid rgba(138, 180, 223, 0.6);
-    padding-top: 6px;
-    margin-top: 6px;
-    flex-shrink: 0;
+    padding-top: 4px;
+    margin-top: 4px;
+    flex-shrink: 1;
+    min-height: 0;
+    overflow: hidden;
   }
 
   .vista-btn {
@@ -505,12 +518,12 @@ tetris_html = r"""
     background: linear-gradient(180deg, #c6e8ff 0%, #86cbfc 46%, #459cf0 86%, #74bffa 100%);
     border: 1px solid #246bb8;
     border-radius: 3px;
-    box-shadow: 0 3px 8px rgba(8, 38, 82, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.88);
+    box-shadow: 0 2px 6px rgba(8, 38, 82, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.88);
     color: #06182e;
     font-family: 'Segoe UI', Tahoma, sans-serif;
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 600;
-    padding: 7px 10px;
+    padding: 5px 8px;
     cursor: pointer;
     width: 100%;
     text-align: center;
@@ -520,9 +533,9 @@ tetris_html = r"""
   }
 
   @keyframes loginAeroBluePulse {
-    0% { box-shadow: 0 4px 10px rgba(8, 38, 82, 0.22), 0 0 8px rgba(56, 182, 255, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.9); }
-    50% { box-shadow: 0 5px 13px rgba(8, 38, 82, 0.26), 0 0 14px rgba(92, 198, 255, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.96); }
-    100% { box-shadow: 0 4px 10px rgba(8, 38, 82, 0.22), 0 0 8px rgba(56, 182, 255, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.9); }
+    0% { box-shadow: 0 3px 8px rgba(8, 38, 82, 0.22), 0 0 7px rgba(56, 182, 255, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.9); }
+    50% { box-shadow: 0 4px 11px rgba(8, 38, 82, 0.26), 0 0 12px rgba(92, 198, 255, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.96); }
+    100% { box-shadow: 0 3px 8px rgba(8, 38, 82, 0.22), 0 0 7px rgba(56, 182, 255, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.9); }
   }
 
   .vista-btn.login-remind-glow {
@@ -572,7 +585,7 @@ tetris_html = r"""
   .mobile-touch-pad {
     display: none;
     width: 100%;
-    padding: 6px 10px;
+    padding: 5px 10px;
     background: linear-gradient(180deg, rgba(238, 248, 255, 0.96) 0%, rgba(196, 224, 252, 0.94) 100%);
     border-top: 1px solid rgba(112, 162, 214, 0.85);
     justify-content: space-between;
@@ -583,12 +596,12 @@ tetris_html = r"""
 
   .aero-circle-btn {
     position: relative;
-    width: 42px;
-    height: 42px;
+    width: 38px;
+    height: 38px;
     border-radius: 50%;
     background: radial-gradient(circle at 42% 24%, #b5e9ff 0%, #2499f5 46%, #0a54ba 86%, #053273 100%);
     border: 1.5px solid #1562bd;
-    box-shadow: 0 4px 8px rgba(7, 42, 92, 0.3), inset 0 2px 3px rgba(255, 255, 255, 0.92);
+    box-shadow: 0 3px 7px rgba(7, 42, 92, 0.3), inset 0 2px 3px rgba(255, 255, 255, 0.92);
     color: white;
     display: flex;
     align-items: center;
@@ -599,8 +612,8 @@ tetris_html = r"""
   }
 
   .aero-circle-btn svg {
-    width: 18px;
-    height: 18px;
+    width: 16px;
+    height: 16px;
     filter: drop-shadow(0 1px 1px rgba(4, 24, 58, 0.7));
   }
 
@@ -622,7 +635,7 @@ tetris_html = r"""
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 10px;
+    padding: 8px;
     z-index: 100;
     visibility: hidden;
     opacity: 0;
@@ -640,55 +653,55 @@ tetris_html = r"""
     background: linear-gradient(135deg, #f5fbff 0%, #d5eafc 100%);
     border: 2px solid #3c7fb1;
     border-radius: 5px;
-    width: 400px;
+    width: 380px;
     max-width: 96%;
     max-height: 94%;
     overflow-y: auto;
-    box-shadow: 0 20px 45px rgba(5, 20, 40, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    box-shadow: 0 18px 40px rgba(5, 20, 40, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.95);
     text-align: center;
   }
 
   .dialog-header {
     background: linear-gradient(180deg, #e8f4fd 0%, #c6e0f8 52%, #98c5f0 100%);
     color: #0b233d;
-    padding: 6px 10px;
-    font-size: 11px;
+    padding: 5px 9px;
+    font-size: 10.5px;
     font-weight: 600;
     text-align: left;
     border-bottom: 1px solid #5a94ce;
   }
 
   .dialog-content {
-    padding: 10px 12px;
-    font-size: 11px;
+    padding: 8px 10px;
+    font-size: 10.5px;
     color: #1e395b;
-    line-height: 1.4;
+    line-height: 1.35;
     text-align: left;
   }
 
   .dialog-icon {
-    font-size: 20px;
-    margin-bottom: 4px;
+    font-size: 18px;
+    margin-bottom: 3px;
     text-align: center;
   }
 
   .auth-tabs {
     display: flex;
-    gap: 8px;
-    margin-top: 6px;
+    gap: 6px;
+    margin-top: 5px;
   }
 
   .auth-tab-btn {
     flex: 1;
-    padding: 5px 8px !important;
-    font-size: 11px !important;
+    padding: 4px 6px !important;
+    font-size: 10.5px !important;
   }
 
   .auth-field-group {
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    margin-top: 6px;
+    gap: 5px;
+    margin-top: 5px;
   }
 
   .auth-row {
@@ -702,8 +715,8 @@ tetris_html = r"""
     flex: 1 1 0;
     min-width: 0;
     font-family: 'Segoe UI', Tahoma, sans-serif;
-    font-size: 11px;
-    padding: 5px 8px;
+    font-size: 10.5px;
+    padding: 4px 7px;
     border: 1px solid #4886c4;
     border-radius: 5px;
     background: #ffffff;
@@ -713,20 +726,19 @@ tetris_html = r"""
   .sync-action-btn {
     width: auto !important;
     flex: 0 0 auto;
-    padding: 5px 12px !important;
-    font-size: 11px !important;
+    padding: 4px 10px !important;
+    font-size: 10.5px !important;
   }
 
   .leaderboard-box {
-    margin-top: 8px;
+    margin-top: 6px;
     background: rgba(255, 255, 255, 0.82);
     border: 1px solid #6ba4dc;
     border-radius: 5px;
-    padding: 4px 8px;
-    height: 110px;
-    max-height: 110px;
+    padding: 3px 7px;
+    max-height: 92px;
     overflow-y: auto;
-    font-size: 10.5px;
+    font-size: 10px;
   }
 
   .lb-row {
@@ -734,8 +746,8 @@ tetris_html = r"""
     justify-content: space-between;
     align-items: center;
     gap: 6px;
-    padding: 2px 2px;
-    line-height: 1.22;
+    padding: 1.5px 2px;
+    line-height: 1.2;
     border-bottom: 1px solid rgba(120, 170, 220, 0.35);
     color: #092c54;
   }
@@ -745,7 +757,7 @@ tetris_html = r"""
   }
 
   .dialog-footer {
-    padding: 7px 12px;
+    padding: 6px 10px;
     background: linear-gradient(180deg, #d7ebfc 0%, #bddcf9 100%);
     border-top: 1px solid #9fcbf5;
     display: flex;
@@ -755,8 +767,9 @@ tetris_html = r"""
 
   .dialog-btn {
     width: auto;
-    min-width: 105px;
-    font-size: 11.5px;
+    min-width: 96px;
+    font-size: 11px;
+    padding: 4px 10px;
   }
 
   .dialog-btn.hidden {
@@ -764,35 +777,42 @@ tetris_html = r"""
   }
 
   /* =========================================================================
-     COMPACT MOBILE UI (.window.phone-mode)
+     MOBILE LAYOUT (.window.phone-mode)
      ========================================================================= */
   .window.phone-mode .window-body {
     flex-direction: column;
     align-items: center;
-    padding: 8px;
-    gap: 8px;
+    padding: 6px 8px;
+    gap: 6px;
   }
 
   .window.phone-mode .right-columns {
     width: 100%;
     flex-direction: column;
-    gap: 8px;
+    gap: 6px;
   }
 
   .window.phone-mode .side-panel {
     width: 100%;
-    flex-direction: column;
+    flex-direction: row;
     gap: 6px;
+    flex-shrink: 0;
   }
 
   .window.phone-mode .side-stats-stack {
     flex-direction: row;
-    gap: 8px;
+    gap: 6px;
+    width: 100%;
+    flex: 1 1 auto;
   }
 
   .window.phone-mode .side-stats-stack .vista-groupbox {
     flex: 1 1 0;
-    padding: 6px 8px;
+    padding: 4px 7px;
+  }
+
+  .window.phone-mode .stat-value {
+    font-size: 15px;
   }
 
   .window.phone-mode .controls-hint {
@@ -802,108 +822,31 @@ tetris_html = r"""
   .window.phone-mode .controls-and-board-row {
     flex-direction: row;
     align-items: stretch;
-    gap: 8px;
+    gap: 6px;
     width: 100%;
+    flex: 1 1 0;
   }
 
   .window.phone-mode .side-actions {
-    width: 112px;
+    width: 104px;
     flex-shrink: 0;
-    gap: 6px;
+    gap: 4px;
     justify-content: space-between;
   }
 
   .window.phone-mode .vista-btn {
-    font-size: 10.5px;
-    padding: 6px 6px;
+    font-size: 10px;
+    padding: 5px 5px;
   }
 
   .window.phone-mode .win7-right-pane {
     min-width: 0;
-    padding: 6px 8px;
-    gap: 4px;
+    padding: 5px 7px;
+    gap: 3px;
   }
 
   .window.phone-mode .mobile-touch-pad {
     display: flex;
-  }
-
-  /* =========================================================================
-     ULTRA-SHORT DESKTOP (.window.ultra-short) — e.g. 15:4 aspect ratio
-     ========================================================================= */
-  .window.ultra-short .window-body {
-    padding: 6px 10px;
-    gap: 8px;
-  }
-
-  .window.ultra-short .right-columns {
-    gap: 8px;
-  }
-
-  .window.ultra-short .side-panel {
-    width: 150px;
-  }
-
-  .window.ultra-short .side-stats-stack {
-    gap: 5px;
-  }
-
-  .window.ultra-short .vista-groupbox {
-    padding: 4px 8px;
-  }
-
-  .window.ultra-short .vista-groupbox legend {
-    font-size: 8.5px;
-  }
-
-  .window.ultra-short .stat-value {
-    font-size: 15px;
-    line-height: 1.05;
-  }
-
-  .window.ultra-short .best-sub {
-    font-size: 8.5px;
-    margin-top: 1px;
-  }
-
-  .window.ultra-short .controls-hint {
-    font-size: 8.5px;
-    line-height: 1.25;
-    padding-top: 4px;
-    margin-top: 4px;
-  }
-
-  .window.ultra-short .controls-and-board-row {
-    flex-direction: row;
-    gap: 8px;
-  }
-
-  .window.ultra-short .side-actions {
-    width: 132px;
-    gap: 5px;
-    justify-content: center;
-  }
-
-  .window.ultra-short .vista-btn {
-    font-size: 10.5px;
-    padding: 5px 7px;
-  }
-
-  .window.ultra-short .win7-right-pane {
-    padding: 5px 8px;
-    gap: 4px;
-  }
-
-  .window.ultra-short .win7-account-card {
-    padding: 4px 6px;
-  }
-
-  .window.ultra-short .win7-account-badge {
-    font-size: 9.5px;
-  }
-
-  .window.ultra-short .win7-account-detail {
-    font-size: 8.5px;
   }
 </style>
 </head>
@@ -942,7 +885,7 @@ tetris_html = r"""
               <div class="best-sub" id="bestLevelSub">BEST LVL: 1</div>
             </div>
           </div>
-          <div class="controls-hint">
+          <div class="controls-hint" id="controlsHint">
             <strong>CONTROLS:</strong><br>
             ← → / A D : Move<br>
             ↓ / S : Soft Drop<br>
@@ -1198,7 +1141,7 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
   function renderLeaderboardRowsInto(containerEl, rows) {
     if (!containerEl) return;
     if (!rows || rows.length === 0) {
-      containerEl.innerHTML = "<div style='text-align:center;color:#3d6691;padding:6px;'>No cloud scores yet. Finish a game to post!</div>";
+      containerEl.innerHTML = "<div style='text-align:center;color:#3d6691;padding:4px;'>No cloud scores yet. Finish a game to post!</div>";
       return;
     }
     containerEl.innerHTML = rows.slice(0, 10).map(function (r, idx) {
@@ -1519,8 +1462,8 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
   function syncCanvasResolution() {
     const rect = canvas.getBoundingClientRect();
     const dpr = window.devicePixelRatio || 1;
-    const cssW = Math.max(70, Math.round(rect.width || 240));
-    const cssH = Math.max(119, Math.round(rect.height || 408));
+    const cssW = Math.max(50, Math.round(rect.width || 240));
+    const cssH = Math.max(85, Math.round(rect.height || 408));
     const targetW = Math.round(cssW * dpr);
     const targetH = Math.round(cssH * dpr);
     if (canvas.width !== targetW || canvas.height !== targetH) {
@@ -1989,7 +1932,7 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
   });
 
   /* =========================================================================
-     REAL VIEWPORT & ASPECT-RATIO ADAPTER (NO SCALE CLIPPING, NO TINY MOBILE)
+     REAL-TIME VISIBLE RANGE & PROPORTIONAL RESIZE ENGINE
      ========================================================================= */
   const aeroStage = document.getElementById("aeroStage");
   const mainWindow = document.getElementById("mainWindow");
@@ -1998,77 +1941,125 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
   const closeBtn = document.getElementById("closeBtn");
   let isMaximized = false;
 
-  function getViewportBox() {
+  function detectVisibleRange() {
     const vv = window.visualViewport;
-    const w = vv && vv.width ? vv.width : (document.documentElement.clientWidth || window.innerWidth || 800);
-    const h = vv && vv.height ? vv.height : (document.documentElement.clientHeight || window.innerHeight || 600);
-    return { w: Math.max(240, w), h: Math.max(200, h) };
+    let w = document.documentElement.clientWidth || window.innerWidth || 800;
+    let h = document.documentElement.clientHeight || window.innerHeight || 600;
+
+    if (vv && vv.width > 0 && vv.height > 0) {
+      w = Math.min(w, vv.width);
+      h = Math.min(h, vv.height);
+    }
+
+    // Try reading parent/top frame visible bounds when same-origin
+    try {
+      if (window.parent && window.parent !== window && window.parent.document) {
+        const pw = window.parent.visualViewport && window.parent.visualViewport.width
+          ? window.parent.visualViewport.width
+          : (window.parent.document.documentElement.clientWidth || window.parent.innerWidth || w);
+        const ph = window.parent.visualViewport && window.parent.visualViewport.height
+          ? window.parent.visualViewport.height
+          : (window.parent.document.documentElement.clientHeight || window.parent.innerHeight || h);
+
+        if (window.frameElement) {
+          const fRect = window.frameElement.getBoundingClientRect();
+          const visTop = Math.max(fRect.top, 0);
+          const visBottom = Math.min(fRect.bottom, ph);
+          const visLeft = Math.max(fRect.left, 0);
+          const visRight = Math.min(fRect.right, pw);
+          if (visRight - visLeft > 120) w = Math.min(w, visRight - visLeft);
+          if (visBottom - visTop > 100) h = Math.min(h, visBottom - visTop);
+        }
+      }
+    } catch (_) {
+      // Cross-origin frame: fallback to local viewport metrics
+    }
+
+    return {
+      w: Math.max(200, Math.floor(w)),
+      h: Math.max(140, Math.floor(h))
+    };
   }
 
-  function isMobileViewport(box) {
-    const coarsePointer = Boolean(window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
+  function isMobileRange(range) {
+    const coarse = Boolean(window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
     const mobileUA = /Android|iPhone|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent || "");
-    return box.w <= 640 || (coarsePointer && box.w <= 820) || (mobileUA && box.w <= 860);
+    return range.w <= 640 || (coarse && range.w <= 820) || (mobileUA && range.w <= 860);
   }
 
-  function layoutWindowSmartly() {
-    const box = getViewportBox();
-    const mobile = isMobileViewport(box);
-    const pad = mobile ? 12 : 16;
+  function syncLayoutNow() {
+    const range = detectVisibleRange();
+    const mobile = isMobileRange(range);
+    const gap = mobile ? 12 : 16;
 
-    aeroStage.style.padding = pad + "px";
+    aeroStage.style.padding = gap + "px";
+    aeroStage.style.width = range.w + "px";
+    aeroStage.style.height = range.h + "px";
 
-    const availW = Math.max(200, box.w - pad * 2);
-    const availH = Math.max(160, box.h - pad * 2);
+    const maxW = Math.max(180, range.w - gap * 2);
+    const maxH = Math.max(110, range.h - gap * 2);
 
     mainWindow.classList.toggle("phone-mode", mobile);
 
+    if (mainWindow.classList.contains("minimized")) {
+      mainWindow.style.width = mobile ? maxW + "px" : Math.min(maxW, 420) + "px";
+      mainWindow.style.height = "26px";
+      return;
+    }
+
     if (mobile) {
-      mainWindow.classList.remove("ultra-short");
       isMaximized = false;
       maxBtn.innerText = "🗖";
 
-      const winW = availW;
-      const winH = availH;
+      // Mobile expands to near left/right edges while keeping full height + top/bottom gap
+      const winW = maxW;
+      const winH = maxH;
       mainWindow.style.width = winW + "px";
-      mainWindow.style.height = mainWindow.classList.contains("minimized") ? "auto" : winH + "px";
+      mainWindow.style.height = winH + "px";
 
-      // Size canvas to fit comfortably on mobile while leaving room for stats, actions & touch pad
-      const headerH = 26;
-      const touchPadH = 56;
-      const innerH = Math.max(180, winH - headerH - touchPadH - 16);
-      const canvasH = Math.max(115, Math.min(250, Math.floor(innerH * 0.46)));
+      const headerH = 24;
+      const touchPadH = 48;
+      const bodyPadV = 12;
+      const innerH = Math.max(120, winH - headerH - touchPadH - bodyPadV);
+
+      // Give the board a generous share on mobile without starving stats/actions/leaderboard
+      const canvasH = Math.max(96, Math.min(260, Math.floor(innerH * 0.45)));
       const canvasW = Math.round(canvasH * (10 / 17));
       canvas.style.width = canvasW + "px";
       canvas.style.height = canvasH + "px";
     } else {
-      // Desktop: expand near edges while preserving padding; handle ultra-short (e.g., 15:4) cleanly
-      const aspect = availW / Math.max(1, availH);
-      const ultraShort = aspect >= 2.6 || availH < 420;
-      mainWindow.classList.toggle("ultra-short", ultraShort);
+      // Desktop: expand near edges, and scale whole window + board proportionally when height shrinks (e.g. 15:4)
+      const widthRatio = isMaximized ? 0.99 : 0.95;
+      const heightRatio = isMaximized ? 0.99 : 0.95;
 
-      const widthFactor = isMaximized ? 0.99 : (ultraShort ? 0.92 : 0.94);
-      const heightFactor = isMaximized ? 0.99 : (ultraShort ? 0.96 : 0.92);
+      let winW = Math.max(460, Math.min(1180, Math.floor(maxW * widthRatio)));
+      let winH = Math.max(110, Math.floor(maxH * heightRatio));
 
-      const winW = Math.max(520, Math.min(1180, Math.floor(availW * widthFactor)));
-      const winH = Math.max(180, Math.floor(availH * heightFactor));
+      // Hard clamp inside maxW and maxH so top & bottom gaps are ALWAYS preserved
+      winW = Math.min(winW, maxW);
+      winH = Math.min(winH, maxH);
 
       mainWindow.style.width = winW + "px";
-      mainWindow.style.height = mainWindow.classList.contains("minimized") ? "auto" : winH + "px";
+      mainWindow.style.height = winH + "px";
 
-      const headerH = 26;
-      const bodyPadV = ultraShort ? 12 : 20;
-      const bodyPadH = ultraShort ? 20 : 24;
-      const innerH = Math.max(120, winH - headerH - bodyPadV);
+      const headerH = 24;
+      const bodyPadV = 16;
+      const bodyPadH = 20;
+      const innerH = Math.max(70, winH - headerH - bodyPadV);
 
-      // Keep 10:17 canvas aspect ratio strictly inside innerH and a reasonable share of innerW
-      const maxCanvasByH = Math.floor(innerH);
-      const maxCanvasByW = Math.round(Math.min(340, Math.max(140, (winW - bodyPadH) * 0.34)) * 1.7);
-      const canvasH = Math.max(119, Math.min(maxCanvasByH, maxCanvasByW));
+      // Board height scales directly with available innerH, and width follows 10:17 aspect ratio
+      const maxCanvasByW = Math.round(Math.min(340, Math.max(80, (winW - bodyPadH) * 0.34)) * 1.7);
+      const canvasH = Math.max(68, Math.min(innerH, maxCanvasByW));
       const canvasW = Math.round(canvasH * (10 / 17));
 
       canvas.style.width = canvasW + "px";
       canvas.style.height = canvasH + "px";
+
+      // Compact controls hint automatically when vertical space is tight
+      const hintEl = document.getElementById("controlsHint");
+      if (hintEl) {
+        hintEl.style.display = innerH < 240 ? "none" : "";
+      }
     }
 
     draw();
@@ -2076,14 +2067,13 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
 
   minBtn.addEventListener("click", function (e) {
     e.stopPropagation();
-    if (mainWindow.classList.contains("minimized")) {
-      mainWindow.classList.remove("minimized");
-      layoutWindowSmartly();
-      return;
+    mainWindow.classList.toggle("minimized");
+    if (!mainWindow.classList.contains("minimized") && isRunning) {
+      // Keep running
+    } else if (mainWindow.classList.contains("minimized") && isRunning) {
+      setGameRunningState(false, true);
     }
-    if (isRunning) setGameRunningState(false, true);
-    mainWindow.classList.add("minimized");
-    mainWindow.style.height = "auto";
+    syncLayoutNow();
   });
 
   maxBtn.addEventListener("click", function (e) {
@@ -2093,26 +2083,42 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
     }
     isMaximized = !isMaximized;
     maxBtn.innerText = isMaximized ? "❐" : "🗖";
-    layoutWindowSmartly();
+    syncLayoutNow();
   });
 
-  window.addEventListener("resize", layoutWindowSmartly);
+  window.addEventListener("resize", syncLayoutNow);
+  window.addEventListener("scroll", syncLayoutNow);
   window.addEventListener("orientationchange", function () {
-    setTimeout(layoutWindowSmartly, 120);
+    syncLayoutNow();
+    setTimeout(syncLayoutNow, 120);
   });
   if (window.visualViewport) {
-    window.visualViewport.addEventListener("resize", layoutWindowSmartly);
+    window.visualViewport.addEventListener("resize", syncLayoutNow);
+    window.visualViewport.addEventListener("scroll", syncLayoutNow);
   }
   if (typeof ResizeObserver !== "undefined") {
-    new ResizeObserver(layoutWindowSmartly).observe(document.body);
+    new ResizeObserver(syncLayoutNow).observe(document.documentElement);
+    new ResizeObserver(syncLayoutNow).observe(document.body);
   }
+
+  // Smooth real-time tracking while user drags browser edges
+  let lastRangeKey = "";
+  function watchLiveRange() {
+    const r = detectVisibleRange();
+    const key = r.w + "x" + r.h;
+    if (key !== lastRangeKey) {
+      lastRangeKey = key;
+      syncLayoutNow();
+    }
+    requestAnimationFrame(watchLiveRange);
+  }
+  requestAnimationFrame(watchLiveRange);
 
   closeBtn.addEventListener("click", function (e) {
     e.stopPropagation();
     setGameRunningState(false, false);
     mainWindow.classList.remove("minimized");
-    mainWindow.style.height = "";
-    layoutWindowSmartly();
+    syncLayoutNow();
     showPopup(
       "🪟 Exit Tetris?",
       "Closing Tetris will reset your current score and board. Start a fresh session?",
@@ -2193,7 +2199,7 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
           '<button type="button" class="vista-btn sync-action-btn" id="authSubmitBtn">Register</button>' +
         '</div>' +
       '</div>' +
-      '<div id="syncStatusText" style="font-size:9.5px;margin-top:6px;color:#16487d;"></div>' +
+      '<div id="syncStatusText" style="font-size:9.5px;margin-top:5px;color:#16487d;"></div>' +
       '<div class="leaderboard-box" id="lbListBox">Loading Top 10...</div>';
 
     showPopup("🌐 Player Login / Register & Top 10", leadPrompt, "Close", extraHtml);
@@ -2305,11 +2311,11 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
   updateSyncUI();
   syncPrimaryActionLabel();
   refreshRightPaneLeaderboard();
-  layoutWindowSmartly();
+  syncLayoutNow();
 })();
 </script>
 </body>
 </html>
 """
 
-st.components.v1.html(tetris_html, height=760, scrolling=False)
+st.components.v1.html(tetris_html, height=720, scrolling=False)
