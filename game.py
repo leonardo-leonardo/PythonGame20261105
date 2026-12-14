@@ -878,47 +878,53 @@ tetris_html = r"""
   }
 
   /* =========================================================================
-     MOBILE LAYOUT (.window.phone-mode) — BIGGER BOARD, SMALLER LEADERBOARD,
-     GROUPED BUTTONS WITH SMALL GAPS, TOP/BOTTOM GAPS & CLEARANCE
+     MOBILE LAYOUT (.window.phone-mode):
+     - Expanded player board on top
+     - Bottom-left: Scoreboard (SCORE + LEVEL) stacked above buttons
+     - Bottom-right: Account & Top 10 leaderboard
      ========================================================================= */
   .window.phone-mode .window-body {
     flex-direction: column;
     align-items: center;
     padding: 5px 7px;
-    gap: 4px;
+    gap: 5px;
   }
 
   .window.phone-mode .right-columns {
     width: 100%;
-    flex-direction: column;
-    gap: 4px;
-    flex: 0 1 auto;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 6px;
+    flex: 0 0 auto;
   }
 
+  /* Bottom-left column: Scoreboard on top + Buttons below */
   .window.phone-mode .side-panel {
-    width: 100%;
-    flex-direction: row;
-    gap: 5px;
+    width: 118px;
     flex-shrink: 0;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 5px;
   }
 
   .window.phone-mode .side-stats-stack {
-    flex-direction: row;
-    gap: 5px;
+    flex-direction: column;
+    gap: 4px;
     width: 100%;
+    flex: 0 0 auto;
   }
 
   .window.phone-mode .side-stats-stack .vista-groupbox {
-    flex: 1 1 0;
+    width: 100%;
     padding: 2px 6px;
   }
 
   .window.phone-mode .stat-value {
-    font-size: 13px;
+    font-size: 12.5px;
   }
 
   .window.phone-mode .best-sub {
-    font-size: 8px;
+    font-size: 7.5px;
   }
 
   .window.phone-mode .controls-hint {
@@ -926,29 +932,32 @@ tetris_html = r"""
   }
 
   .window.phone-mode .controls-and-board-row {
-    flex-direction: row;
-    align-items: flex-start;
-    gap: 6px;
-    width: 100%;
-    flex: 0 1 auto;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 5px;
+    flex: 1 1 0;
+    min-width: 0;
   }
 
+  /* Place buttons under SCORE + LEVEL in the bottom-left column via DOM re-parenting */
   .window.phone-mode .side-actions {
-    width: 104px;
+    width: 100%;
     flex-shrink: 0;
-    gap: 5px;
+    gap: 4px;
     justify-content: flex-start;
   }
 
   .window.phone-mode .vista-btn {
-    font-size: 9px;
-    padding: 4px 5px;
+    font-size: 8.5px;
+    padding: 3.5px 4px;
   }
 
+  /* Bottom-right column: Leaderboard */
   .window.phone-mode .win7-right-pane {
     min-width: 0;
     flex: 1 1 0;
-    max-height: 145px;
+    max-height: none;
+    height: 100%;
     padding: 4px 6px;
     gap: 2px;
   }
@@ -958,9 +967,9 @@ tetris_html = r"""
   }
 
   .window.phone-mode .win7-glass-list {
-    font-size: 9px;
-    min-height: 18px;
-    max-height: 76px;
+    font-size: 8.5px;
+    min-height: 22px;
+    max-height: none;
   }
 
   .window.phone-mode .mobile-touch-pad {
@@ -2075,8 +2084,25 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
   const aeroStage = document.getElementById("aeroStage");
   const mainWindow = document.getElementById("mainWindow");
   const maxBtn = document.getElementById("maxBtn");
+  const sidePanel = document.getElementById("sidePanel");
+  const sideStatsStack = document.querySelector(".side-stats-stack");
+  const sideActions = document.getElementById("sideActions");
+  const controlsAndBoardRow = document.getElementById("controlsAndBoardRow");
   let isExpanded = false;
   let liveResizeTimer = null;
+
+  function syncMobileSlotPlacement(mobile) {
+    if (!sidePanel || !sideStatsStack || !sideActions || !controlsAndBoardRow) return;
+    if (mobile) {
+      if (sideActions.parentNode !== sidePanel) {
+        sidePanel.appendChild(sideActions);
+      }
+    } else {
+      if (sideActions.parentNode !== controlsAndBoardRow) {
+        controlsAndBoardRow.insertBefore(sideActions, controlsAndBoardRow.firstChild);
+      }
+    }
+  }
 
   function getViewportSize() {
     const vv = window.visualViewport;
@@ -2102,6 +2128,8 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
     const vp = getViewportSize();
     const mobile = isMobileDevice(vp);
     const outerGap = mobile ? 14 : 16;
+
+    syncMobileSlotPlacement(mobile);
 
     if (mobile) {
       aeroStage.style.padding = "24px 14px 18px 14px";
@@ -2137,8 +2165,8 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
       const bodyPadV = 10;
       const innerH = Math.max(96, winH - headerH - touchPadH - bodyPadV);
 
-      // Bigger Tetris board on mobile while keeping leaderboard compact
-      const canvasH = Math.max(96, Math.min(238, Math.floor(innerH * 0.45)));
+      // Expanded player board on mobile
+      const canvasH = Math.max(120, Math.min(285, Math.floor(innerH * 0.56)));
       const canvasW = Math.round(canvasH * (10 / 17));
       canvas.style.width = canvasW + "px";
       canvas.style.height = canvasH + "px";
