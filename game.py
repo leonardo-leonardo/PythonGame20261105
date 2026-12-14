@@ -62,17 +62,13 @@ tetris_html = r"""
   }
 
   .aero-stage {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
+    position: relative;
     width: 100%;
     height: 100%;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 10px;
+    padding: 8px;
     overflow: hidden;
   }
 
@@ -116,7 +112,7 @@ tetris_html = r"""
     -webkit-backdrop-filter: blur(25px);
     border: 1px solid rgba(255, 255, 255, 0.95);
     border-radius: 7px;
-    box-shadow: 0 16px 42px rgba(0, 0, 0, 0.92),
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.9),
                 inset 0 1px 0 rgba(255, 255, 255, 0.95),
                 0 0 0 1px rgba(30, 90, 160, 0.65);
     display: flex;
@@ -124,8 +120,8 @@ tetris_html = r"""
     position: relative;
     overflow: hidden;
     flex-shrink: 0;
-    transition: width 0.18s cubic-bezier(0.22, 1, 0.36, 1),
-                height 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: width 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+                height 0.16s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .window.resizing-live {
@@ -206,12 +202,12 @@ tetris_html = r"""
      VERTICAL PORTRAIT AERO LAYOUT (Matching Computer Science 9 Final Term (2))
      ========================================================================= */
   .window-body {
-    padding: 8px 10px 6px 10px;
+    padding: 7px 10px 6px 10px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
+    gap: 7px;
     background: linear-gradient(135deg, rgba(238, 246, 254, 0.86) 0%, rgba(205, 228, 250, 0.78) 100%);
     position: relative;
     flex: 1 1 0;
@@ -642,7 +638,7 @@ tetris_html = r"""
   .mobile-touch-pad {
     display: flex;
     width: 100%;
-    padding: 7px 18px 8px 18px;
+    padding: 6px 16px 7px 16px;
     background: linear-gradient(180deg, rgba(226, 241, 255, 0.92) 0%, rgba(190, 220, 250, 0.94) 100%);
     border-top: 1px solid rgba(112, 162, 214, 0.55);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92);
@@ -665,8 +661,8 @@ tetris_html = r"""
 
   .aero-circle-btn {
     position: relative;
-    width: 44px;
-    height: 44px;
+    width: 42px;
+    height: 42px;
     border-radius: 50%;
     background: radial-gradient(circle at 42% 24%, #b5e9ff 0%, #2499f5 46%, #0a54ba 86%, #053273 100%);
     border: 1.5px solid #1562bd;
@@ -702,8 +698,8 @@ tetris_html = r"""
   .aero-circle-btn svg {
     position: relative;
     z-index: 2;
-    width: 19px;
-    height: 19px;
+    width: 18px;
+    height: 18px;
     filter: drop-shadow(0 1px 1px rgba(4, 24, 58, 0.7));
     transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
   }
@@ -2011,7 +2007,7 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
   });
 
   /* =========================================================================
-     REAL-TIME ADAPTIVE VIEWPORT FITTER (Guaranteed Top Titlebar Visibility)
+     REAL-TIME ADAPTIVE VIEWPORT FITTER (Zero Top Clipping)
      ========================================================================= */
   const aeroStage = document.getElementById("aeroStage");
   const mainWindow = document.getElementById("mainWindow");
@@ -2022,16 +2018,16 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
   let liveResizeTimer = null;
 
   function getViewportSize() {
-    const stageRect = aeroStage ? aeroStage.getBoundingClientRect() : null;
-    const rawW = stageRect && stageRect.width > 0
-      ? stageRect.width
+    const rect = aeroStage ? aeroStage.getBoundingClientRect() : null;
+    const w = rect && rect.width > 0
+      ? rect.width
       : (window.innerWidth || document.documentElement.clientWidth || 420);
-    const rawH = stageRect && stageRect.height > 0
-      ? stageRect.height
+    const h = rect && rect.height > 0
+      ? rect.height
       : (window.innerHeight || document.documentElement.clientHeight || 720);
     return {
-      w: Math.max(240, Math.floor(rawW)),
-      h: Math.max(240, Math.floor(rawH))
+      w: Math.max(240, Math.floor(w)),
+      h: Math.max(220, Math.floor(h))
     };
   }
 
@@ -2042,13 +2038,13 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
 
     const vp = getViewportSize();
     const isNarrow = vp.w < 520;
-    const padV = isNarrow ? 8 : 12;
-    const padH = isNarrow ? 6 : 12;
+    const padV = isNarrow ? 6 : 10;
+    const padH = isNarrow ? 6 : 10;
 
     aeroStage.style.padding = padV + "px " + padH + "px";
 
     const availW = Math.max(220, vp.w - padH * 2);
-    const availH = Math.max(200, vp.h - padV * 2);
+    const availH = Math.max(180, vp.h - padV * 2);
 
     if (mainWindow.classList.contains("minimized")) {
       mainWindow.style.width = Math.min(availW, 420) + "px";
@@ -2060,27 +2056,25 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
     }
 
     const targetMaxW = isExpanded ? 540 : 428;
-    const targetMaxH = isExpanded ? availH : Math.min(availH, 740);
-
     const winW = Math.max(260, Math.min(availW, targetMaxW));
-    const winH = Math.max(220, Math.min(availH, targetMaxH));
+    const winH = Math.max(200, availH);
 
-    const compactH = winH < 580;
+    const compactH = winH < 600;
     mainWindow.classList.toggle("compact-height", compactH);
 
     mainWindow.style.width = winW + "px";
     mainWindow.style.height = winH + "px";
 
     const headerH = 26;
-    const touchPadH = compactH ? 44 : 58;
-    const bodyPadV = compactH ? 10 : 16;
-    const middleMinH = compactH ? 155 : 210;
+    const touchPadH = compactH ? 42 : 54;
+    const bodyPadV = compactH ? 9 : 13;
+    const middleMinH = compactH ? 155 : 215;
 
-    const innerH = Math.max(100, winH - headerH - touchPadH - bodyPadV);
-    const maxCanvasHByHeight = Math.max(76, innerH - middleMinH);
-    const maxCanvasHByWidth = Math.round((winW - 24) * 0.56 * 1.7);
+    const innerH = Math.max(90, winH - headerH - touchPadH - bodyPadV);
+    const maxCanvasHByHeight = Math.max(68, innerH - middleMinH);
+    const maxCanvasHByWidth = Math.round((winW - 24) * 0.54 * 1.7);
 
-    const canvasH = Math.max(76, Math.min(maxCanvasHByHeight, maxCanvasHByWidth));
+    const canvasH = Math.max(68, Math.min(maxCanvasHByHeight, maxCanvasHByWidth));
     const canvasW = Math.round(canvasH * (10 / 17));
 
     canvas.style.width = canvasW + "px";
@@ -2116,6 +2110,10 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
     showPopup("🪟 Exit Tetris", "Reset the board and start a fresh game?", "Reset Game", "", "Cancel");
   });
 
+  if (typeof ResizeObserver !== "undefined" && aeroStage) {
+    const ro = new ResizeObserver(function () { applyLayout(true); });
+    ro.observe(aeroStage);
+  }
   window.addEventListener("resize", function () { applyLayout(true); });
   window.addEventListener("orientationchange", function () {
     applyLayout(true);
