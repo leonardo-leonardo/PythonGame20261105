@@ -63,11 +63,16 @@ tetris_html = r"""
 
   .aero-stage {
     position: fixed;
-    inset: 0;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 12px;
+    padding: 10px;
     overflow: hidden;
   }
 
@@ -148,6 +153,7 @@ tetris_html = r"""
     user-select: none;
     flex-shrink: 0;
     height: 26px;
+    min-height: 26px;
   }
 
   .window-title {
@@ -198,7 +204,6 @@ tetris_html = r"""
 
   /* =========================================================================
      VERTICAL PORTRAIT AERO LAYOUT (Matching Computer Science 9 Final Term (2))
-     Top: Centered Board | Middle: Left Stats+Buttons & Right Account/Top 10 | Bottom: Touch Orbs
      ========================================================================= */
   .window-body {
     padding: 8px 10px 6px 10px;
@@ -633,7 +638,7 @@ tetris_html = r"""
     transform: translateY(0);
   }
 
-  /* Bottom Aero Orb Touch Bar (Always visible, matching Computer Science 9 Final Term (2)) */
+  /* Bottom Aero Orb Controls Bar */
   .mobile-touch-pad {
     display: flex;
     width: 100%;
@@ -2006,7 +2011,7 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
   });
 
   /* =========================================================================
-     REAL-TIME ADAPTIVE VIEWPORT FITTER (Portrait Aero Card Layout)
+     REAL-TIME ADAPTIVE VIEWPORT FITTER (Guaranteed Top Titlebar Visibility)
      ========================================================================= */
   const aeroStage = document.getElementById("aeroStage");
   const mainWindow = document.getElementById("mainWindow");
@@ -2017,11 +2022,16 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
   let liveResizeTimer = null;
 
   function getViewportSize() {
-    const innerW = window.innerWidth || document.documentElement.clientWidth || 420;
-    const innerH = window.innerHeight || document.documentElement.clientHeight || 720;
+    const stageRect = aeroStage ? aeroStage.getBoundingClientRect() : null;
+    const rawW = stageRect && stageRect.width > 0
+      ? stageRect.width
+      : (window.innerWidth || document.documentElement.clientWidth || 420);
+    const rawH = stageRect && stageRect.height > 0
+      ? stageRect.height
+      : (window.innerHeight || document.documentElement.clientHeight || 720);
     return {
-      w: Math.max(240, Math.floor(innerW)),
-      h: Math.max(260, Math.floor(innerH))
+      w: Math.max(240, Math.floor(rawW)),
+      h: Math.max(240, Math.floor(rawH))
     };
   }
 
@@ -2032,12 +2042,13 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
 
     const vp = getViewportSize();
     const isNarrow = vp.w < 520;
-    const outerGap = isNarrow ? 6 : 12;
+    const padV = isNarrow ? 8 : 12;
+    const padH = isNarrow ? 6 : 12;
 
-    aeroStage.style.padding = outerGap + "px";
+    aeroStage.style.padding = padV + "px " + padH + "px";
 
-    const availW = Math.max(220, vp.w - outerGap * 2);
-    const availH = Math.max(240, vp.h - outerGap * 2);
+    const availW = Math.max(220, vp.w - padH * 2);
+    const availH = Math.max(200, vp.h - padV * 2);
 
     if (mainWindow.classList.contains("minimized")) {
       mainWindow.style.width = Math.min(availW, 420) + "px";
@@ -2052,24 +2063,24 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
     const targetMaxH = isExpanded ? availH : Math.min(availH, 740);
 
     const winW = Math.max(260, Math.min(availW, targetMaxW));
-    const winH = Math.max(280, Math.min(availH, targetMaxH));
+    const winH = Math.max(220, Math.min(availH, targetMaxH));
 
-    const compactH = winH < 560;
+    const compactH = winH < 580;
     mainWindow.classList.toggle("compact-height", compactH);
 
     mainWindow.style.width = winW + "px";
     mainWindow.style.height = winH + "px";
 
     const headerH = 26;
-    const touchPadH = compactH ? 44 : 60;
+    const touchPadH = compactH ? 44 : 58;
     const bodyPadV = compactH ? 10 : 16;
     const middleMinH = compactH ? 155 : 210;
 
-    const innerH = Math.max(120, winH - headerH - touchPadH - bodyPadV);
-    const maxCanvasHByHeight = Math.max(96, innerH - middleMinH);
+    const innerH = Math.max(100, winH - headerH - touchPadH - bodyPadV);
+    const maxCanvasHByHeight = Math.max(76, innerH - middleMinH);
     const maxCanvasHByWidth = Math.round((winW - 24) * 0.56 * 1.7);
 
-    const canvasH = Math.max(96, Math.min(maxCanvasHByHeight, maxCanvasHByWidth));
+    const canvasH = Math.max(76, Math.min(maxCanvasHByHeight, maxCanvasHByWidth));
     const canvasW = Math.round(canvasH * (10 / 17));
 
     canvas.style.width = canvasW + "px";
