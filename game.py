@@ -183,27 +183,10 @@ tetris_html = r"""
     font-size: 9px;
     font-family: 'Segoe UI', sans-serif;
     color: #0b2542;
-    cursor: pointer;
+    cursor: default;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
     user-select: none;
     flex-shrink: 0;
-    transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1),
-                box-shadow 0.12s ease,
-                background 0.14s ease,
-                border-color 0.14s ease;
-  }
-
-  .vista-ctrl-btn:hover {
-    background: linear-gradient(to bottom, #fffdf0 0%, #fff2ad 45%, #ffcf24 48%, #f59c00 86%, #ffe078 100%);
-    border-color: #d48800;
-    color: #071324;
-  }
-
-  .vista-ctrl-btn:active {
-    background: linear-gradient(to bottom, #ffe678 0%, #f5b800 48%, #d98200 86%, #f09c00 100%);
-    border-color: #b56b00;
-    color: #071324;
-    transform: scale(0.92, 0.88);
   }
 
   .window-body {
@@ -895,7 +878,8 @@ tetris_html = r"""
   }
 
   /* =========================================================================
-     MOBILE LAYOUT (.window.phone-mode) — SLIGHTLY SMALLER + TOP/BOTTOM GAPS
+     MOBILE LAYOUT (.window.phone-mode) — BIGGER BOARD, SMALLER LEADERBOARD,
+     GROUPED BUTTONS WITH SMALL GAPS, TOP/BOTTOM GAPS & CLEARANCE
      ========================================================================= */
   .window.phone-mode .window-body {
     flex-direction: column;
@@ -908,6 +892,7 @@ tetris_html = r"""
     width: 100%;
     flex-direction: column;
     gap: 4px;
+    flex: 0 1 auto;
   }
 
   .window.phone-mode .side-panel {
@@ -942,37 +927,40 @@ tetris_html = r"""
 
   .window.phone-mode .controls-and-board-row {
     flex-direction: row;
-    align-items: stretch;
-    gap: 5px;
+    align-items: flex-start;
+    gap: 6px;
     width: 100%;
-    flex: 1 1 0;
+    flex: 0 1 auto;
   }
 
   .window.phone-mode .side-actions {
-    width: 96px;
+    width: 104px;
     flex-shrink: 0;
-    gap: 3px;
-    justify-content: space-between;
+    gap: 5px;
+    justify-content: flex-start;
   }
 
   .window.phone-mode .vista-btn {
     font-size: 9px;
-    padding: 4px 4px;
+    padding: 4px 5px;
   }
 
   .window.phone-mode .win7-right-pane {
     min-width: 0;
+    flex: 1 1 0;
+    max-height: 145px;
     padding: 4px 6px;
     gap: 2px;
   }
 
   .window.phone-mode .win7-account-card {
-    padding: 3px 5px;
+    padding: 2px 5px;
   }
 
   .window.phone-mode .win7-glass-list {
     font-size: 9px;
     min-height: 18px;
+    max-height: 76px;
   }
 
   .window.phone-mode .mobile-touch-pad {
@@ -2082,13 +2070,11 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
   });
 
   /* =========================================================================
-     VIEWPORT FITTER, EXPAND TOGGLE & REAL-TIME RESIZE SCALING
+     VIEWPORT FITTER & REAL-TIME RESIZE SCALING
      ========================================================================= */
   const aeroStage = document.getElementById("aeroStage");
   const mainWindow = document.getElementById("mainWindow");
-  const minBtn = document.getElementById("minBtn");
   const maxBtn = document.getElementById("maxBtn");
-  const closeBtn = document.getElementById("closeBtn");
   let isExpanded = false;
   let liveResizeTimer = null;
 
@@ -2141,7 +2127,6 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
       isExpanded = false;
       maxBtn.innerText = "🗖";
 
-      // Slightly smaller mobile pane overall with clean top & bottom gaps
       const winW = Math.max(160, availW - 10);
       const winH = Math.max(200, availH - 44);
       mainWindow.style.width = winW + "px";
@@ -2152,7 +2137,8 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
       const bodyPadV = 10;
       const innerH = Math.max(96, winH - headerH - touchPadH - bodyPadV);
 
-      const canvasH = Math.max(68, Math.min(156, Math.floor(innerH * 0.32)));
+      // Bigger Tetris board on mobile while keeping leaderboard compact
+      const canvasH = Math.max(96, Math.min(238, Math.floor(innerH * 0.45)));
       const canvasW = Math.round(canvasH * (10 / 17));
       canvas.style.width = canvasW + "px";
       canvas.style.height = canvasH + "px";
@@ -2196,25 +2182,6 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
     }
   }
 
-  minBtn.addEventListener("click", function (e) {
-    e.stopPropagation();
-    mainWindow.classList.toggle("minimized");
-    if (mainWindow.classList.contains("minimized") && isRunning) {
-      setGameRunningState(false, true);
-    }
-    applyLayout(false);
-  });
-
-  maxBtn.addEventListener("click", function (e) {
-    e.stopPropagation();
-    if (mainWindow.classList.contains("minimized")) {
-      mainWindow.classList.remove("minimized");
-    }
-    isExpanded = !isExpanded;
-    maxBtn.innerText = isExpanded ? "❐" : "🗖";
-    applyLayout(false);
-  });
-
   window.addEventListener("resize", function () { applyLayout(true); });
   window.addEventListener("orientationchange", function () {
     applyLayout(true);
@@ -2224,18 +2191,6 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
     window.visualViewport.addEventListener("resize", function () { applyLayout(true); });
     window.visualViewport.addEventListener("scroll", function () { applyLayout(true); });
   }
-
-  closeBtn.addEventListener("click", function (e) {
-    e.stopPropagation();
-    setGameRunningState(false, false);
-    mainWindow.classList.remove("minimized");
-    applyLayout(false);
-    showPopup(
-      "🪟 Exit Tetris?",
-      "Closing Tetris will reset your current score and board. Start a fresh session?",
-      "Reset Board"
-    );
-  });
 
   document.addEventListener("keydown", function (event) {
     const activeTag = document.activeElement && document.activeElement.tagName
