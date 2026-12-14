@@ -52,12 +52,12 @@ tetris_html = r"""
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: flex-start;
+    justify-content: center;
     height: 100dvh;
     max-height: 100dvh;
     width: 100vw;
     margin: 0;
-    padding: 2px 4px 0 4px;
+    padding: 0;
     overflow: hidden;
     outline: none;
     -webkit-font-smoothing: antialiased;
@@ -134,21 +134,19 @@ tetris_html = r"""
     backdrop-filter: blur(25px);
     -webkit-backdrop-filter: blur(25px);
     border: 1px solid rgba(255, 255, 255, 0.95);
-    border-radius: 4px 4px 3px 3px;
+    border-radius: 5px 5px 4px 4px;
     box-shadow: 0 18px 45px rgba(0, 0, 0, 0.92),
                 inset 0 1px 0 rgba(255, 255, 255, 0.95),
                 0 0 0 1px rgba(30, 90, 160, 0.65);
     width: 728px;
-    max-width: 98vw;
     display: flex;
     flex-direction: column;
     position: relative;
     overflow: hidden;
     flex-shrink: 0;
     transform: scale(var(--aero-scale));
-    transform-origin: top center;
+    transform-origin: center center;
     transition: width 0.2s cubic-bezier(0.22, 1, 0.36, 1),
-                max-width 0.2s cubic-bezier(0.22, 1, 0.36, 1),
                 transform 0.14s cubic-bezier(0.22, 1, 0.36, 1),
                 opacity 0.2s ease,
                 box-shadow 0.2s ease;
@@ -163,8 +161,8 @@ tetris_html = r"""
   }
 
   @keyframes aeroExpand {
-    0% { transform: scale(calc(var(--aero-scale) * 0.95)); }
-    55% { transform: scale(calc(var(--aero-scale) * 1.02)); }
+    0% { transform: scale(calc(var(--aero-scale) * 0.96)); }
+    55% { transform: scale(calc(var(--aero-scale) * 1.015)); }
     100% { transform: scale(var(--aero-scale)); }
   }
 
@@ -174,8 +172,7 @@ tetris_html = r"""
   }
 
   .window.maximized {
-    width: 930px;
-    max-width: 97vw;
+    width: 860px;
     box-shadow: 0 24px 65px rgba(0, 0, 0, 0.95),
                 inset 0 1px 0 rgba(255, 255, 255, 0.95),
                 0 0 0 1px rgba(30, 90, 160, 0.75);
@@ -269,8 +266,8 @@ tetris_html = r"""
   }
 
   .window.maximized .window-body {
-    padding: 14px 20px;
-    gap: 18px;
+    padding: 12px 16px;
+    gap: 14px;
   }
 
   .aero-toast-stack {
@@ -333,8 +330,8 @@ tetris_html = r"""
   }
 
   .window.maximized canvas {
-    width: 300px;
-    height: 510px;
+    width: 286px;
+    height: 486px;
   }
 
   .side-panel {
@@ -346,7 +343,7 @@ tetris_html = r"""
   }
 
   .window.maximized .side-panel {
-    width: 214px;
+    width: 210px;
   }
 
   .side-actions {
@@ -810,8 +807,8 @@ tetris_html = r"""
 
   .aero-circle-btn {
     position: relative;
-    width: 36px;
-    height: 36px;
+    width: 38px;
+    height: 38px;
     border-radius: 50%;
     background: radial-gradient(circle at 42% 24%, #b5e9ff 0%, #2499f5 46%, #0a54ba 86%, #053273 100%);
     border: 1.5px solid #1562bd;
@@ -847,8 +844,8 @@ tetris_html = r"""
   .aero-circle-btn svg {
     position: relative;
     z-index: 2;
-    width: 16px;
-    height: 16px;
+    width: 17px;
+    height: 17px;
     filter: drop-shadow(0 1px 1px rgba(4, 24, 58, 0.7));
     transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
   }
@@ -881,7 +878,7 @@ tetris_html = r"""
 
   .dpad-group, .action-group {
     display: flex;
-    gap: 6px;
+    gap: 8px;
   }
 
   /* Vista Dialog Popup Modal */
@@ -1052,59 +1049,57 @@ tetris_html = r"""
 
   /* =========================================================================
      COMPACT MOBILE UI (.window.phone-mode)
+     - Expands to near edges with clean padding
      - Leaderboard positioned side-by-side next to START / LOGIN / HELP
-     - Tight top spacing so lower content stays visible on short viewports
      ========================================================================= */
   .window.phone-mode,
   .window.phone-mode.maximized {
-    width: 344px;
-    max-width: calc(100vw - 6px);
+    width: 348px;
   }
 
   .window.phone-mode .window-header {
-    padding: 3px 6px;
-    font-size: 9.5px;
+    padding: 4px 7px;
+    font-size: 10px;
   }
 
   .window.phone-mode .window-body,
   .window.phone-mode.maximized .window-body {
     flex-direction: column;
     align-items: center;
-    padding: 4px 5px 5px 5px;
-    gap: 4px;
+    padding: 5px 6px 6px 6px;
+    gap: 5px;
   }
 
   .window.phone-mode canvas,
   .window.phone-mode.maximized canvas {
-    width: 140px;
-    height: 238px;
+    width: 144px;
+    height: 245px;
   }
 
   .window.phone-mode .right-columns,
   .window.phone-mode.maximized .right-columns {
     width: 100%;
     flex-direction: column;
-    gap: 4px;
+    gap: 5px;
   }
 
-  /* Row 1 of right-columns: SCORE & LEVEL stacked cleanly */
   .window.phone-mode .side-panel,
   .window.phone-mode.maximized .side-panel {
     width: 100%;
     flex-direction: column;
     align-items: stretch;
-    gap: 3px;
+    gap: 4px;
   }
 
   .window.phone-mode .side-panel > div:first-child {
     display: flex;
     flex-direction: column;
-    gap: 3px;
+    gap: 4px;
   }
 
   .window.phone-mode .vista-groupbox {
     margin-bottom: 0;
-    padding: 2px 6px;
+    padding: 2px 7px;
     border-radius: 4px;
     box-shadow:
       0 2px 4px rgba(12, 46, 88, 0.16),
@@ -1112,46 +1107,45 @@ tetris_html = r"""
   }
 
   .window.phone-mode .vista-groupbox legend {
-    font-size: 7px;
-    line-height: 1;
+    font-size: 7.5px;
+    line-height: 1.05;
     margin-bottom: 0;
     letter-spacing: 0.3px;
   }
 
   .window.phone-mode .stat-value,
   .window.phone-mode.maximized .stat-value {
-    font-size: 11px;
-    line-height: 1.05;
+    font-size: 12px;
+    line-height: 1.08;
   }
 
   .window.phone-mode .best-sub,
   .window.phone-mode.maximized .best-sub {
-    font-size: 7px;
+    font-size: 7.5px;
     margin-top: 0;
-    line-height: 1.05;
+    line-height: 1.08;
   }
 
-  /* Row 2 of right-columns: Buttons on left + Leaderboard beside them */
   .window.phone-mode .controls-and-board-row {
     display: flex;
     flex-direction: row;
     align-items: stretch;
-    gap: 5px;
+    gap: 6px;
     width: 100%;
   }
 
   .window.phone-mode .side-actions {
-    width: 96px;
+    width: 100px;
     flex-shrink: 0;
-    gap: 3px;
+    gap: 4px;
     margin-top: 0;
     justify-content: space-between;
   }
 
   .window.phone-mode .vista-btn,
   .window.phone-mode.maximized .vista-btn {
-    font-size: 8.5px;
-    padding: 3.5px 5px;
+    font-size: 9px;
+    padding: 4px 6px;
     border-radius: 3px;
   }
 
@@ -1163,33 +1157,33 @@ tetris_html = r"""
   .window.phone-mode .win7-right-pane {
     flex: 1 1 0;
     min-width: 0;
-    gap: 2px;
-    padding: 3px 5px;
+    gap: 3px;
+    padding: 4px 6px;
     border-radius: 5px;
   }
 
   .window.phone-mode .win7-pane-header {
-    font-size: 8px;
+    font-size: 8.5px;
     padding-bottom: 2px;
   }
 
   .window.phone-mode .win7-account-card {
-    padding: 2px 5px;
+    padding: 3px 6px;
     gap: 4px;
   }
 
   .window.phone-mode .win7-account-badge {
-    font-size: 8px;
+    font-size: 8.5px;
   }
 
   .window.phone-mode .win7-account-detail {
-    font-size: 7px;
-    line-height: 1.1;
+    font-size: 7.5px;
+    line-height: 1.15;
   }
 
   .window.phone-mode .win7-verified-shield {
-    width: 16px;
-    height: 19px;
+    width: 17px;
+    height: 20px;
   }
 
   .window.phone-mode .win7-board-title {
@@ -1199,15 +1193,15 @@ tetris_html = r"""
 
   .window.phone-mode .win7-glass-list,
   .window.phone-mode.maximized .win7-glass-list {
-    height: 54px;
-    max-height: 54px;
-    font-size: 7.5px;
-    padding: 2px 4px;
+    height: 58px;
+    max-height: 58px;
+    font-size: 8px;
+    padding: 2px 5px;
   }
 
   .window.phone-mode .mobile-touch-pad {
     display: flex;
-    padding: 3px 6px;
+    padding: 4px 8px;
   }
 
   .window.phone-mode .dialog-box,
@@ -2344,15 +2338,15 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
       return;
     }
 
-    let baseW = 140;
-    if (availW < 340) baseW = 118;
-    else if (availW < 380) baseW = 132;
+    let baseW = 144;
+    if (availW < 340) baseW = 122;
+    else if (availW < 380) baseW = 136;
 
     if (availH < 520) {
-      baseW = Math.min(baseW, Math.max(84, Math.floor(availH * 0.19)));
+      baseW = Math.min(baseW, Math.max(88, Math.floor(availH * 0.2)));
     }
 
-    baseW = Math.max(84, Math.min(146, baseW));
+    baseW = Math.max(88, Math.min(150, baseW));
     const baseH = Math.round(baseW * 1.7);
     canvas.style.width = baseW + "px";
     canvas.style.height = baseH + "px";
@@ -2364,21 +2358,26 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
     const rawW = vvWidth || window.innerWidth || 728;
     const rawH = vvHeight || window.innerHeight || 540;
 
-    const availW = Math.max(160, rawW - 8);
-    const availH = Math.max(150, rawH - 6);
+    const isPhone = mainWindow.classList.contains("phone-mode");
+    const edgePadX = isPhone ? 10 : 14;
+    const edgePadY = isPhone ? 10 : 14;
+
+    const availW = Math.max(140, rawW - edgePadX * 2);
+    const availH = Math.max(140, rawH - edgePadY * 2);
 
     applyMobileCanvasLimits(availW, availH);
 
     const prevTransform = mainWindow.style.transform;
     mainWindow.style.transform = "scale(1)";
     const rect = mainWindow.getBoundingClientRect();
-    const natW = rect.width || mainWindow.offsetWidth || (mainWindow.classList.contains("phone-mode") ? 344 : 728);
-    const natH = rect.height || mainWindow.offsetHeight || (mainWindow.classList.contains("phone-mode") ? 460 : 515);
+    const natW = rect.width || mainWindow.offsetWidth || (isPhone ? 348 : 728);
+    const natH = rect.height || mainWindow.offsetHeight || (isPhone ? 460 : 515);
     mainWindow.style.transform = prevTransform;
 
     const ratioW = availW / natW;
     const ratioH = availH / natH;
-    const scale = Math.max(0.25, Math.min(1, ratioW, ratioH));
+    // Expand up to near the viewport edges on both mobile and desktop while preserving padding
+    const scale = Math.max(0.25, Math.min(ratioW, ratioH));
     const rounded = Number(scale.toFixed(4));
 
     mainWindow.style.setProperty("--aero-scale", String(rounded));
