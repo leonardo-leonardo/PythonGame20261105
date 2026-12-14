@@ -22,7 +22,9 @@ st.markdown(
     }
     iframe {
         background: #000000 !important;
-        width: 100% !important;
+        width: 100vw !important;
+        height: 100dvh !important;
+        max-height: 100dvh !important;
         border: none !important;
         display: block !important;
     }
@@ -51,8 +53,9 @@ tetris_html = r"""
     font-family: 'Segoe UI', Tahoma, sans-serif;
     margin: 0;
     padding: 0;
-    width: 100%;
-    height: 100%;
+    width: 100vw;
+    height: 100dvh;
+    max-height: 100dvh;
     overflow: hidden;
     outline: none;
     -webkit-font-smoothing: antialiased;
@@ -60,19 +63,15 @@ tetris_html = r"""
   }
 
   .aero-stage {
-    position: relative;
+    position: fixed;
+    inset: 0;
     width: 100%;
     height: 100%;
-    min-height: 100%;
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 14px;
     overflow: hidden;
-  }
-
-  .aero-stage.phone-stage {
-    align-items: flex-start;
   }
 
   /* Windows Aero Scrollbar Styling */
@@ -879,50 +878,47 @@ tetris_html = r"""
   }
 
   /* =========================================================================
-     MOBILE LAYOUT (.window.phone-mode)
+     MOBILE LAYOUT (.window.phone-mode) — BIGGER BOARD, SMALLER LEADERBOARD,
+     GROUPED BUTTONS WITH SMALL GAPS, TOP/BOTTOM GAPS & CLEARANCE
      ========================================================================= */
   .window.phone-mode .window-body {
     flex-direction: column;
     align-items: center;
-    padding: 4px 6px;
+    padding: 5px 7px;
     gap: 4px;
   }
 
   .window.phone-mode .right-columns {
     width: 100%;
-    flex-direction: row;
-    align-items: stretch;
-    gap: 5px;
-    flex: 1 1 auto;
-    min-height: 0;
+    flex-direction: column;
+    gap: 4px;
+    flex: 0 1 auto;
   }
 
   .window.phone-mode .side-panel {
-    width: 112px;
+    width: 100%;
+    flex-direction: row;
+    gap: 5px;
     flex-shrink: 0;
-    flex-direction: column;
-    justify-content: flex-start;
-    gap: 4px;
   }
 
   .window.phone-mode .side-stats-stack {
-    flex-direction: column;
-    gap: 3px;
+    flex-direction: row;
+    gap: 5px;
     width: 100%;
-    flex: 0 0 auto;
   }
 
   .window.phone-mode .side-stats-stack .vista-groupbox {
-    width: 100%;
-    padding: 2px 5px;
+    flex: 1 1 0;
+    padding: 2px 6px;
   }
 
   .window.phone-mode .stat-value {
-    font-size: 12px;
+    font-size: 13px;
   }
 
   .window.phone-mode .best-sub {
-    font-size: 7.5px;
+    font-size: 8px;
   }
 
   .window.phone-mode .controls-hint {
@@ -930,49 +926,50 @@ tetris_html = r"""
   }
 
   .window.phone-mode .controls-and-board-row {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 4px;
-    flex: 1 1 0;
-    min-width: 0;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 6px;
+    width: 100%;
+    flex: 0 1 auto;
   }
 
   .window.phone-mode .side-actions {
-    width: 100%;
+    width: 104px;
     flex-shrink: 0;
-    gap: 3.5px;
+    gap: 5px;
     justify-content: flex-start;
   }
 
   .window.phone-mode .vista-btn {
-    font-size: 8.5px;
-    padding: 3px 4px;
+    font-size: 9px;
+    padding: 4px 5px;
   }
 
   .window.phone-mode .win7-right-pane {
     min-width: 0;
     flex: 1 1 0;
-    max-height: none;
-    height: 100%;
-    padding: 4px 5px;
+    max-height: 145px;
+    padding: 4px 6px;
     gap: 2px;
   }
 
   .window.phone-mode .win7-account-card {
-    padding: 2px 4px;
+    padding: 2px 5px;
   }
 
   .window.phone-mode .win7-glass-list {
-    font-size: 8.5px;
-    min-height: 20px;
-    max-height: none;
+    font-size: 9px;
+    min-height: 18px;
+    max-height: 76px;
   }
 
   .window.phone-mode .mobile-touch-pad {
     display: flex;
-    padding: 4px 8px;
+    padding: 4px 132px 4px 8px;
     gap: 6px;
-    flex-shrink: 0;
+    position: sticky;
+    bottom: 0;
+    z-index: 20;
   }
 
   .window.phone-mode .dpad-group,
@@ -981,13 +978,13 @@ tetris_html = r"""
   }
 
   .window.phone-mode .aero-circle-btn {
-    width: 32px;
-    height: 32px;
+    width: 34px;
+    height: 34px;
   }
 
   .window.phone-mode .aero-circle-btn svg {
-    width: 14px;
-    height: 14px;
+    width: 15px;
+    height: 15px;
   }
 </style>
 </head>
@@ -2078,36 +2075,16 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
   const aeroStage = document.getElementById("aeroStage");
   const mainWindow = document.getElementById("mainWindow");
   const maxBtn = document.getElementById("maxBtn");
-  const sidePanel = document.getElementById("sidePanel");
-  const sideStatsStack = document.querySelector(".side-stats-stack");
-  const sideActions = document.getElementById("sideActions");
-  const controlsAndBoardRow = document.getElementById("controlsAndBoardRow");
   let isExpanded = false;
   let liveResizeTimer = null;
 
-  function syncMobileSlotPlacement(mobile) {
-    if (!sidePanel || !sideStatsStack || !sideActions || !controlsAndBoardRow) return;
-    if (mobile) {
-      if (sideActions.parentNode !== sidePanel) {
-        sidePanel.appendChild(sideActions);
-      }
-    } else {
-      if (sideActions.parentNode !== controlsAndBoardRow) {
-        controlsAndBoardRow.insertBefore(sideActions, controlsAndBoardRow.firstChild);
-      }
-    }
-  }
-
   function getViewportSize() {
-    const stageW = aeroStage && aeroStage.clientWidth ? aeroStage.clientWidth : 0;
-    const stageH = aeroStage && aeroStage.clientHeight ? aeroStage.clientHeight : 0;
-    const innerW = window.innerWidth || document.documentElement.clientWidth || 800;
-    const innerH = window.innerHeight || document.documentElement.clientHeight || 600;
-    const w = stageW > 0 ? Math.min(stageW, innerW || stageW) : innerW;
-    const h = stageH > 0 ? Math.min(stageH, innerH || stageH) : innerH;
+    const vv = window.visualViewport;
+    const w = vv && vv.width ? vv.width : (window.innerWidth || document.documentElement.clientWidth || 800);
+    const h = vv && vv.height ? vv.height : (window.innerHeight || document.documentElement.clientHeight || 600);
     return {
       w: Math.max(220, Math.floor(w)),
-      h: Math.max(160, Math.floor(h))
+      h: Math.max(120, Math.floor(h))
     };
   }
 
@@ -2124,14 +2101,16 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
 
     const vp = getViewportSize();
     const mobile = isMobileDevice(vp);
-    const outerGap = mobile ? 6 : 16;
+    const outerGap = mobile ? 14 : 16;
 
-    syncMobileSlotPlacement(mobile);
-    aeroStage.classList.toggle("phone-stage", mobile);
-    aeroStage.style.padding = outerGap + "px";
+    if (mobile) {
+      aeroStage.style.padding = "24px 14px 18px 14px";
+    } else {
+      aeroStage.style.padding = outerGap + "px";
+    }
 
-    const availW = Math.max(180, vp.w - outerGap * 2);
-    const availH = Math.max(120, vp.h - outerGap * 2);
+    const availW = mobile ? Math.max(180, vp.w - 28) : Math.max(180, vp.w - outerGap * 2);
+    const availH = mobile ? Math.max(96, vp.h - 42) : Math.max(96, vp.h - outerGap * 2);
 
     mainWindow.classList.toggle("phone-mode", mobile);
 
@@ -2148,21 +2127,23 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
       isExpanded = false;
       maxBtn.innerText = "🗖";
 
-      const winW = availW;
-      const winH = availH;
+      const winW = Math.max(160, availW - 10);
+      const winH = Math.max(200, availH - 44);
       mainWindow.style.width = winW + "px";
       mainWindow.style.height = winH + "px";
 
       const headerH = 24;
-      const touchPadH = 40;
-      const bodyPadV = 8;
-      const innerH = Math.max(100, winH - headerH - touchPadH - bodyPadV);
+      const touchPadH = 42;
+      const bodyPadV = 10;
+      const innerH = Math.max(96, winH - headerH - touchPadH - bodyPadV);
 
-      const canvasH = Math.max(115, Math.min(240, Math.floor(innerH * 0.5)));
+      // Bigger Tetris board on mobile while keeping leaderboard compact
+      const canvasH = Math.max(96, Math.min(238, Math.floor(innerH * 0.45)));
       const canvasW = Math.round(canvasH * (10 / 17));
       canvas.style.width = canvasW + "px";
       canvas.style.height = canvasH + "px";
     } else {
+      // Desktop — UNTOUCHED
       const wFactor = isExpanded ? 0.97 : 0.76;
       const hFactor = isExpanded ? 0.97 : 0.80;
       const maxInitialW = isExpanded ? 1240 : 760;
@@ -2407,4 +2388,4 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
 </html>
 """
 
-st.components.v1.html(tetris_html, height=640, scrolling=False)
+st.components.v1.html(tetris_html, height=720, scrolling=False)
