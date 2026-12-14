@@ -65,10 +65,14 @@ tetris_html = r"""
     height: 100%;
     min-height: 100%;
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     justify-content: center;
-    padding: 12px;
+    padding: 14px;
     overflow: hidden;
+  }
+
+  .aero-stage.phone-stage {
+    align-items: flex-start;
   }
 
   /* Windows Aero Scrollbar Styling */
@@ -2123,6 +2127,7 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
     const outerGap = mobile ? 6 : 16;
 
     syncMobileSlotPlacement(mobile);
+    aeroStage.classList.toggle("phone-stage", mobile);
     aeroStage.style.padding = outerGap + "px";
 
     const availW = Math.max(180, vp.w - outerGap * 2);
