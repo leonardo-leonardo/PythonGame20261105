@@ -538,7 +538,6 @@ tetris_html = r"""
     overflow: hidden;
   }
 
-  /* Restored Full Aero Button Styles */
   .vista-btn {
     position: relative;
     background: linear-gradient(180deg, #c6e8ff 0%, #86cbfc 46%, #459cf0 86%, #74bffa 100%);
@@ -653,7 +652,6 @@ tetris_html = r"""
     transform: translateY(0);
   }
 
-  /* Restored Mobile Touch Controls Bar & Aero Orbs */
   .mobile-touch-pad {
     display: none;
     width: 100%;
@@ -897,41 +895,45 @@ tetris_html = r"""
   }
 
   /* =========================================================================
-     MOBILE LAYOUT (.window.phone-mode)
+     MOBILE LAYOUT (.window.phone-mode) — COMPACT HEIGHT SO NOTHING CLIPS
      ========================================================================= */
   .window.phone-mode .window-body {
     flex-direction: column;
     align-items: center;
-    padding: 6px 8px;
-    gap: 5px;
+    padding: 5px 7px;
+    gap: 4px;
   }
 
   .window.phone-mode .right-columns {
     width: 100%;
     flex-direction: column;
-    gap: 5px;
+    gap: 4px;
   }
 
   .window.phone-mode .side-panel {
     width: 100%;
-    flex-direction: column;
-    gap: 4px;
+    flex-direction: row;
+    gap: 5px;
     flex-shrink: 0;
   }
 
   .window.phone-mode .side-stats-stack {
     flex-direction: row;
-    gap: 6px;
+    gap: 5px;
     width: 100%;
   }
 
   .window.phone-mode .side-stats-stack .vista-groupbox {
     flex: 1 1 0;
-    padding: 3px 7px;
+    padding: 2px 6px;
   }
 
   .window.phone-mode .stat-value {
-    font-size: 14px;
+    font-size: 13px;
+  }
+
+  .window.phone-mode .best-sub {
+    font-size: 8px;
   }
 
   .window.phone-mode .controls-hint {
@@ -941,21 +943,21 @@ tetris_html = r"""
   .window.phone-mode .controls-and-board-row {
     flex-direction: row;
     align-items: stretch;
-    gap: 6px;
+    gap: 5px;
     width: 100%;
     flex: 1 1 0;
   }
 
   .window.phone-mode .side-actions {
-    width: 104px;
+    width: 102px;
     flex-shrink: 0;
-    gap: 4px;
+    gap: 3px;
     justify-content: space-between;
   }
 
   .window.phone-mode .vista-btn {
     font-size: 9.5px;
-    padding: 4px 5px;
+    padding: 4px 4px;
   }
 
   .window.phone-mode .win7-right-pane {
@@ -964,8 +966,26 @@ tetris_html = r"""
     gap: 2px;
   }
 
+  .window.phone-mode .win7-account-card {
+    padding: 3px 5px;
+  }
+
+  .window.phone-mode .win7-glass-list {
+    font-size: 9px;
+    min-height: 18px;
+  }
+
   .window.phone-mode .mobile-touch-pad {
     display: flex;
+    padding: 4px 8px;
+    position: sticky;
+    bottom: 0;
+    z-index: 20;
+  }
+
+  .window.phone-mode .aero-circle-btn {
+    width: 36px;
+    height: 36px;
   }
 </style>
 </head>
@@ -2051,7 +2071,7 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
   });
 
   /* =========================================================================
-     CENTERED VIEWPORT FITTER, EXPAND TOGGLE & REAL-TIME RESIZE SCALING
+     VIEWPORT FITTER, EXPAND TOGGLE & REAL-TIME RESIZE SCALING
      ========================================================================= */
   const aeroStage = document.getElementById("aeroStage");
   const mainWindow = document.getElementById("mainWindow");
@@ -2113,16 +2133,17 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
       mainWindow.style.height = winH + "px";
 
       const headerH = 24;
-      const touchPadH = 50;
-      const bodyPadV = 12;
-      const innerH = Math.max(100, winH - headerH - touchPadH - bodyPadV);
+      const touchPadH = 46;
+      const bodyPadV = 10;
+      const innerH = Math.max(110, winH - headerH - touchPadH - bodyPadV);
 
-      const canvasH = Math.max(88, Math.min(250, Math.floor(innerH * 0.44)));
+      // Keep board compact on mobile so stats, buttons, leaderboard & touch orbs fit cleanly
+      const canvasH = Math.max(76, Math.min(185, Math.floor(innerH * 0.36)));
       const canvasW = Math.round(canvasH * (10 / 17));
       canvas.style.width = canvasW + "px";
       canvas.style.height = canvasH + "px";
     } else {
-      // Desktop: initial window is smaller (~76%, max 760px) so clicking expand visibly grows to ~97%
+      // Desktop — UNTOUCHED
       const wFactor = isExpanded ? 0.97 : 0.76;
       const hFactor = isExpanded ? 0.97 : 0.80;
       const maxInitialW = isExpanded ? 1240 : 760;
@@ -2138,7 +2159,6 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
       const bodyPadH = 20;
       const innerH = Math.max(60, winH - headerH - bodyPadV);
 
-      // Proportional 10:17 board sizing so shrinking height shrinks the entire board without slicing bottom
       const maxCanvasByW = Math.round(Math.min(340, Math.max(70, (winW - bodyPadH) * 0.34)) * 1.7);
       const canvasH = Math.max(60, Math.min(innerH, maxCanvasByW));
       const canvasW = Math.round(canvasH * (10 / 17));
