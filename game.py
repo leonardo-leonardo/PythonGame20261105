@@ -895,7 +895,7 @@ tetris_html = r"""
   }
 
   /* =========================================================================
-     MOBILE LAYOUT (.window.phone-mode) — COMPACT HEIGHT SO NOTHING CLIPS
+     MOBILE LAYOUT (.window.phone-mode) — TOP/BOTTOM GAPS & CLEARANCE
      ========================================================================= */
   .window.phone-mode .window-body {
     flex-direction: column;
@@ -977,15 +977,26 @@ tetris_html = r"""
 
   .window.phone-mode .mobile-touch-pad {
     display: flex;
-    padding: 4px 8px;
+    padding: 4px 132px 4px 8px;
+    gap: 6px;
     position: sticky;
     bottom: 0;
     z-index: 20;
   }
 
+  .window.phone-mode .dpad-group,
+  .window.phone-mode .action-group {
+    gap: 5px;
+  }
+
   .window.phone-mode .aero-circle-btn {
-    width: 36px;
-    height: 36px;
+    width: 34px;
+    height: 34px;
+  }
+
+  .window.phone-mode .aero-circle-btn svg {
+    width: 15px;
+    height: 15px;
   }
 </style>
 </head>
@@ -2104,7 +2115,7 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
 
     const vp = getViewportSize();
     const mobile = isMobileDevice(vp);
-    const outerGap = mobile ? 10 : 16;
+    const outerGap = mobile ? 14 : 16;
 
     aeroStage.style.padding = outerGap + "px";
 
@@ -2126,19 +2137,19 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
       isExpanded = false;
       maxBtn.innerText = "🗖";
 
-      // Mobile expands near left/right edges while staying cleanly inside top & bottom gaps
+      // Preserve a visible gap at top & bottom on mobile
       const winW = availW;
-      const winH = availH;
+      const winH = Math.max(220, availH - 22);
       mainWindow.style.width = winW + "px";
       mainWindow.style.height = winH + "px";
 
       const headerH = 24;
-      const touchPadH = 46;
+      const touchPadH = 44;
       const bodyPadV = 10;
-      const innerH = Math.max(110, winH - headerH - touchPadH - bodyPadV);
+      const innerH = Math.max(100, winH - headerH - touchPadH - bodyPadV);
 
       // Keep board compact on mobile so stats, buttons, leaderboard & touch orbs fit cleanly
-      const canvasH = Math.max(76, Math.min(185, Math.floor(innerH * 0.36)));
+      const canvasH = Math.max(72, Math.min(170, Math.floor(innerH * 0.34)));
       const canvasW = Math.round(canvasH * (10 / 17));
       canvas.style.width = canvasW + "px";
       canvas.style.height = canvasH + "px";
