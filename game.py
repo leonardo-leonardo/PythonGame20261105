@@ -1,7 +1,9 @@
 import streamlit as st
 
 st.set_page_config(
-    page_title="Windows Vista Aero Tetris", page_icon="🪟", layout="wide"
+    page_title="Windows Vista Aero Tetris",
+    page_icon="https://raw.githubusercontent.com/leonardo-leonardo/PythonGame20261105/refs/heads/main/Tetris%20Game.png",
+    layout="wide",
 )
 
 st.markdown(
@@ -131,8 +133,7 @@ tetris_html = r"""
     transition: none !important;
   }
 
-  .window.minimized .window-body,
-  .window.minimized .mobile-touch-pad {
+  .window.minimized .window-body {
     display: none !important;
   }
 
@@ -162,6 +163,13 @@ tetris_html = r"""
     overflow: hidden;
     text-overflow: ellipsis;
     flex: 1 1 auto;
+  }
+
+  .window-title-icon {
+    width: 14px;
+    height: 14px;
+    object-fit: contain;
+    flex-shrink: 0;
   }
 
   .window-controls {
@@ -635,98 +643,6 @@ tetris_html = r"""
     transform: translateY(0);
   }
 
-  .mobile-touch-pad {
-    display: none;
-    width: 100%;
-    padding: 5px 10px;
-    background: linear-gradient(180deg, rgba(238, 248, 255, 0.96) 0%, rgba(196, 224, 252, 0.94) 100%);
-    border-top: 1px solid rgba(112, 162, 214, 0.85);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    flex-shrink: 0;
-  }
-
-  @keyframes playfulProHover {
-    0% { transform: translateY(-0.5px) scale(1.01); }
-    100% { transform: translateY(-1px) scale(1.02); }
-  }
-
-  @keyframes playfulProTap {
-    0% { transform: translateY(1.5px) scale(0.97); }
-    55% { transform: translateY(-0.5px) scale(1.02); }
-    100% { transform: translateY(0) scale(1); }
-  }
-
-  .aero-circle-btn {
-    position: relative;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 42% 24%, #b5e9ff 0%, #2499f5 46%, #0a54ba 86%, #053273 100%);
-    border: 1.5px solid #1562bd;
-    box-shadow: 0 4px 8px rgba(7, 42, 92, 0.3),
-                inset 0 2px 3px rgba(255, 255, 255, 0.92),
-                inset 0 -2px 4px rgba(4, 26, 70, 0.55);
-    color: white;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    user-select: none;
-    -webkit-tap-highlight-color: transparent;
-    transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1),
-                box-shadow 0.12s ease,
-                background 0.14s ease,
-                border-color 0.14s ease;
-    overflow: hidden;
-  }
-
-  .aero-circle-btn::before {
-    content: "";
-    position: absolute;
-    top: 3px;
-    left: 20%;
-    width: 60%;
-    height: 31%;
-    border-radius: 50%;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.46) 0%, rgba(255, 255, 255, 0.04) 100%);
-    pointer-events: none;
-  }
-
-  .aero-circle-btn svg {
-    position: relative;
-    z-index: 2;
-    width: 17px;
-    height: 17px;
-    filter: drop-shadow(0 1px 1px rgba(4, 24, 58, 0.7));
-    transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .aero-circle-btn:hover {
-    background: radial-gradient(circle at 42% 24%, #d6f5ff 0%, #38b0ff 46%, #0d67db 86%, #073f8f 100%);
-    border-color: #1977de;
-    animation: playfulProHover 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  }
-
-  .aero-circle-btn:active {
-    transform: translateY(1.5px) scale(0.96);
-    background: radial-gradient(circle at 42% 24%, #7ed4ff 0%, #1474d6 50%, #073c8c 88%, #042254 100%);
-    border-color: #0e4da1;
-    box-shadow: 0 2px 6px rgba(4, 22, 54, 0.38),
-                inset 0 2px 6px rgba(2, 18, 46, 0.65);
-  }
-
-  .aero-circle-btn.orb-bounce {
-    animation: playfulProTap 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .dpad-group, .action-group {
-    display: flex;
-    gap: 8px;
-  }
-
   /* Vista Dialog Popup Modal */
   .modal-overlay {
     position: absolute;
@@ -876,116 +792,6 @@ tetris_html = r"""
   .dialog-btn.hidden {
     display: none;
   }
-
-  /* =========================================================================
-     MOBILE LAYOUT (.window.phone-mode) — BIGGER BOARD, SMALLER LEADERBOARD,
-     GROUPED BUTTONS WITH SMALL GAPS, TOP/BOTTOM GAPS & CLEARANCE
-     ========================================================================= */
-  .window.phone-mode .window-body {
-    flex-direction: column;
-    align-items: center;
-    padding: 5px 7px;
-    gap: 4px;
-  }
-
-  .window.phone-mode .right-columns {
-    width: 100%;
-    flex-direction: column;
-    gap: 4px;
-    flex: 0 1 auto;
-  }
-
-  .window.phone-mode .side-panel {
-    width: 100%;
-    flex-direction: row;
-    gap: 5px;
-    flex-shrink: 0;
-  }
-
-  .window.phone-mode .side-stats-stack {
-    flex-direction: row;
-    gap: 5px;
-    width: 100%;
-  }
-
-  .window.phone-mode .side-stats-stack .vista-groupbox {
-    flex: 1 1 0;
-    padding: 2px 6px;
-  }
-
-  .window.phone-mode .stat-value {
-    font-size: 13px;
-  }
-
-  .window.phone-mode .best-sub {
-    font-size: 8px;
-  }
-
-  .window.phone-mode .controls-hint {
-    display: none;
-  }
-
-  .window.phone-mode .controls-and-board-row {
-    flex-direction: row;
-    align-items: flex-start;
-    gap: 6px;
-    width: 100%;
-    flex: 0 1 auto;
-  }
-
-  .window.phone-mode .side-actions {
-    width: 104px;
-    flex-shrink: 0;
-    gap: 5px;
-    justify-content: flex-start;
-  }
-
-  .window.phone-mode .vista-btn {
-    font-size: 9px;
-    padding: 4px 5px;
-  }
-
-  .window.phone-mode .win7-right-pane {
-    min-width: 0;
-    flex: 1 1 0;
-    max-height: 145px;
-    padding: 4px 6px;
-    gap: 2px;
-  }
-
-  .window.phone-mode .win7-account-card {
-    padding: 2px 5px;
-  }
-
-  .window.phone-mode .win7-glass-list {
-    font-size: 9px;
-    min-height: 18px;
-    max-height: 76px;
-  }
-
-  .window.phone-mode .mobile-touch-pad {
-    display: flex;
-    padding: 4px 132px 4px 8px;
-    gap: 6px;
-    position: sticky;
-    bottom: 0;
-    z-index: 20;
-  }
-
-  .window.phone-mode .dpad-group,
-  .window.phone-mode .action-group {
-    gap: 5px;
-  }
-
-  .window.phone-mode .aero-circle-btn {
-    width: 34px;
-    height: 34px;
-  }
-
-  .window.phone-mode .aero-circle-btn svg {
-    width: 15px;
-    height: 15px;
-  }
 </style>
 </head>
 <body>
@@ -996,7 +802,7 @@ tetris_html = r"""
   <div class="window" id="mainWindow">
     <div class="window-header">
       <div class="window-title">
-        <span>🪟</span> Tetris - Windows Vista Aero Edition
+        <img class="window-title-icon" src="https://raw.githubusercontent.com/leonardo-leonardo/PythonGame20261105/refs/heads/main/Tetris%20Game.png" alt=""> Tetris - Windows Vista Aero Edition
       </div>
       <div class="window-controls">
         <div class="vista-ctrl-btn" id="minBtn" title="Minimize">🗕</div>
@@ -1113,45 +919,6 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
             <button type="button" class="vista-btn dialog-btn hidden" id="popupCancelBtn">Cancel</button>
           </div>
         </div>
-      </div>
-    </div>
-
-    <!-- Mobile Touch Controls Bar -->
-    <div class="mobile-touch-pad" id="mobileTouchPad">
-      <div class="dpad-group">
-        <button type="button" class="aero-circle-btn" id="btnLeft" title="Move Left">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="19" y1="12" x2="6" y2="12"></line>
-            <polyline points="12 6 6 12 12 18"></polyline>
-          </svg>
-        </button>
-        <button type="button" class="aero-circle-btn" id="btnRight" title="Move Right">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="5" y1="12" x2="18" y2="12"></line>
-            <polyline points="12 6 18 12 12 18"></polyline>
-          </svg>
-        </button>
-      </div>
-      <div class="action-group">
-        <button type="button" class="aero-circle-btn" id="btnRotate" title="Rotate">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 12a9 9 0 1 1-3-6.7L21 8"></path>
-            <polyline points="21 3 21 8 16 8"></polyline>
-          </svg>
-        </button>
-        <button type="button" class="aero-circle-btn" id="btnDown" title="Soft Drop">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="12" y1="5" x2="12" y2="18"></line>
-            <polyline points="6 12 12 18 18 12"></polyline>
-          </svg>
-        </button>
-        <button type="button" class="aero-circle-btn" id="btnDrop" title="Hard Drop">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="12" y1="4" x2="12" y2="15"></line>
-            <polyline points="7 10 12 15 17 10"></polyline>
-            <line x1="6" y1="19" x2="18" y2="19"></line>
-          </svg>
-        </button>
       </div>
     </div>
   </div>
@@ -1556,8 +1323,7 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
     await upsertProfileToSupabase(finalScore, finalLevel);
     if (!isSupabaseConfigured() || finalScore === 0) return false;
 
-    const isPhoneNow = document.getElementById("mainWindow").classList.contains("phone-mode");
-    const deviceLabel = isPhoneNow ? "Mobile" : "Desktop";
+    const deviceLabel = "Desktop";
     try {
       const res = await fetch(SUPABASE_URL + "/rest/v1/leaderboard", {
         method: "POST",
@@ -2088,34 +1854,21 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
     };
   }
 
-  function isMobileDevice(vp) {
-    const coarse = Boolean(window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
-    const mobileUA = /Android|iPhone|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent || "");
-    return vp.w <= 640 || (coarse && vp.w <= 820) || (mobileUA && vp.w <= 860);
-  }
-
   function applyLayout(instant) {
     if (instant) {
       mainWindow.classList.add("resizing-live");
     }
 
     const vp = getViewportSize();
-    const mobile = isMobileDevice(vp);
-    const outerGap = mobile ? 14 : 16;
+    const outerGap = 16;
 
-    if (mobile) {
-      aeroStage.style.padding = "24px 14px 18px 14px";
-    } else {
-      aeroStage.style.padding = outerGap + "px";
-    }
+    aeroStage.style.padding = outerGap + "px";
 
-    const availW = mobile ? Math.max(180, vp.w - 28) : Math.max(180, vp.w - outerGap * 2);
-    const availH = mobile ? Math.max(96, vp.h - 42) : Math.max(96, vp.h - outerGap * 2);
-
-    mainWindow.classList.toggle("phone-mode", mobile);
+    const availW = Math.max(180, vp.w - outerGap * 2);
+    const availH = Math.max(96, vp.h - outerGap * 2);
 
     if (mainWindow.classList.contains("minimized")) {
-      mainWindow.style.width = mobile ? availW + "px" : Math.min(availW, 400) + "px";
+      mainWindow.style.width = Math.min(availW, 400) + "px";
       mainWindow.style.height = "26px";
       if (instant) {
         requestAnimationFrame(function () { mainWindow.classList.remove("resizing-live"); });
@@ -2123,53 +1876,32 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
       return;
     }
 
-    if (mobile) {
-      isExpanded = false;
-      maxBtn.innerText = "🗖";
+    // Desktop — UNTOUCHED
+    const wFactor = isExpanded ? 0.97 : 0.76;
+    const hFactor = isExpanded ? 0.97 : 0.80;
+    const maxInitialW = isExpanded ? 1240 : 760;
 
-      const winW = Math.max(160, availW - 10);
-      const winH = Math.max(200, availH - 44);
-      mainWindow.style.width = winW + "px";
-      mainWindow.style.height = winH + "px";
+    const winW = Math.max(420, Math.min(availW, maxInitialW, Math.floor(availW * wFactor)));
+    const winH = Math.max(96, Math.min(availH, Math.floor(availH * hFactor)));
 
-      const headerH = 24;
-      const touchPadH = 42;
-      const bodyPadV = 10;
-      const innerH = Math.max(96, winH - headerH - touchPadH - bodyPadV);
+    mainWindow.style.width = winW + "px";
+    mainWindow.style.height = winH + "px";
 
-      // Bigger Tetris board on mobile while keeping leaderboard compact
-      const canvasH = Math.max(96, Math.min(238, Math.floor(innerH * 0.45)));
-      const canvasW = Math.round(canvasH * (10 / 17));
-      canvas.style.width = canvasW + "px";
-      canvas.style.height = canvasH + "px";
-    } else {
-      // Desktop — UNTOUCHED
-      const wFactor = isExpanded ? 0.97 : 0.76;
-      const hFactor = isExpanded ? 0.97 : 0.80;
-      const maxInitialW = isExpanded ? 1240 : 760;
+    const headerH = 24;
+    const bodyPadV = 16;
+    const bodyPadH = 20;
+    const innerH = Math.max(60, winH - headerH - bodyPadV);
 
-      const winW = Math.max(420, Math.min(availW, maxInitialW, Math.floor(availW * wFactor)));
-      const winH = Math.max(96, Math.min(availH, Math.floor(availH * hFactor)));
+    const maxCanvasByW = Math.round(Math.min(340, Math.max(70, (winW - bodyPadH) * 0.34)) * 1.7);
+    const canvasH = Math.max(60, Math.min(innerH, maxCanvasByW));
+    const canvasW = Math.round(canvasH * (10 / 17));
 
-      mainWindow.style.width = winW + "px";
-      mainWindow.style.height = winH + "px";
+    canvas.style.width = canvasW + "px";
+    canvas.style.height = canvasH + "px";
 
-      const headerH = 24;
-      const bodyPadV = 16;
-      const bodyPadH = 20;
-      const innerH = Math.max(60, winH - headerH - bodyPadV);
-
-      const maxCanvasByW = Math.round(Math.min(340, Math.max(70, (winW - bodyPadH) * 0.34)) * 1.7);
-      const canvasH = Math.max(60, Math.min(innerH, maxCanvasByW));
-      const canvasW = Math.round(canvasH * (10 / 17));
-
-      canvas.style.width = canvasW + "px";
-      canvas.style.height = canvasH + "px";
-
-      const hintEl = document.getElementById("controlsHint");
-      if (hintEl) {
-        hintEl.style.display = innerH < 235 ? "none" : "";
-      }
+    const hintEl = document.getElementById("controlsHint");
+    if (hintEl) {
+      hintEl.style.display = innerH < 235 ? "none" : "";
     }
 
     draw();
@@ -2210,25 +1942,6 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
     else if (event.key === "ArrowUp" || event.key === "w" || event.key === "W") playerRotate(1);
     else if (event.key === " ") hardDrop();
   });
-
-  function bindPlayfulOrb(id, actionFn) {
-    const el = document.getElementById(id);
-    if (!el) return;
-    el.addEventListener("click", function (e) {
-      e.preventDefault();
-      el.classList.remove("orb-bounce");
-      void el.offsetWidth;
-      el.classList.add("orb-bounce");
-      setTimeout(function () { el.classList.remove("orb-bounce"); }, 220);
-      if (isRunning) actionFn();
-    });
-  }
-
-  bindPlayfulOrb("btnLeft", function () { playerMove(-1); });
-  bindPlayfulOrb("btnRight", function () { playerMove(1); });
-  bindPlayfulOrb("btnRotate", function () { playerRotate(1); });
-  bindPlayfulOrb("btnDown", function () { playerDrop(); });
-  bindPlayfulOrb("btnDrop", function () { hardDrop(); });
 
   startBtn.addEventListener("click", function () {
     canvas.focus();
