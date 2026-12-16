@@ -67,12 +67,13 @@ tetris_html = r"""
   .aero-stage {
     position: fixed;
     inset: 0;
-    width: 100%;
-    height: 100%;
+    width: 100vw;
+    height: 100dvh;
+    background: #000000;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 12px;
+    padding: 8px;
     overflow: hidden;
   }
 
@@ -85,8 +86,8 @@ tetris_html = r"""
 
   .win7-glass-list::-webkit-scrollbar,
   .leaderboard-box::-webkit-scrollbar {
-    width: 10px;
-    height: 10px;
+    width: 8px;
+    height: 8px;
   }
 
   .win7-glass-list::-webkit-scrollbar-track,
@@ -111,12 +112,12 @@ tetris_html = r"""
 
   /* Windows Vista Aero Glass Window Frame */
   .window {
-    background: linear-gradient(135deg, rgba(230, 242, 255, 0.96) 0%, rgba(195, 222, 250, 0.92) 100%);
+    background: linear-gradient(135deg, rgba(230, 242, 255, 0.97) 0%, rgba(195, 222, 250, 0.93) 100%);
     backdrop-filter: blur(25px);
     -webkit-backdrop-filter: blur(25px);
     border: 1px solid rgba(255, 255, 255, 0.95);
     border-radius: 6px;
-    box-shadow: 0 16px 42px rgba(0, 0, 0, 0.92),
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.92),
                 inset 0 1px 0 rgba(255, 255, 255, 0.95),
                 0 0 0 1px rgba(30, 90, 160, 0.65);
     display: flex;
@@ -124,9 +125,9 @@ tetris_html = r"""
     position: relative;
     overflow: hidden;
     flex-shrink: 0;
-    transition: width 0.2s cubic-bezier(0.22, 1, 0.36, 1),
-                height 0.2s cubic-bezier(0.22, 1, 0.36, 1),
-                box-shadow 0.2s ease;
+    transition: width 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+                height 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.18s ease;
   }
 
   .window.resizing-live {
@@ -140,7 +141,7 @@ tetris_html = r"""
 
   .window-header {
     background: linear-gradient(to bottom, #e6f2fc 0%, #c6e0f8 50%, #98c5f0 100%);
-    padding: 4px 8px;
+    padding: 3px 8px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -199,11 +200,11 @@ tetris_html = r"""
   }
 
   .window-body {
-    padding: 8px 10px 6px 10px;
+    padding: 6px 8px;
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    background: linear-gradient(135deg, rgba(238, 246, 254, 0.86) 0%, rgba(205, 228, 250, 0.76) 100%);
+    gap: 6px;
+    background: linear-gradient(135deg, rgba(238, 246, 254, 0.88) 0%, rgba(205, 228, 250, 0.78) 100%);
     align-items: center;
     justify-content: flex-start;
     position: relative;
@@ -251,7 +252,7 @@ tetris_html = r"""
     border-radius: 5px;
     flex-shrink: 0;
     box-shadow:
-      0 6px 14px rgba(6, 26, 56, 0.35),
+      0 5px 12px rgba(6, 26, 56, 0.35),
       0 0 0 1px rgba(255, 255, 255, 0.88),
       inset 0 0 14px rgba(0, 0, 0, 0.75);
   }
@@ -261,7 +262,7 @@ tetris_html = r"""
     flex-direction: row;
     width: 100%;
     flex: 1 1 0;
-    gap: 8px;
+    gap: 7px;
     min-width: 0;
     min-height: 0;
     align-items: stretch;
@@ -271,8 +272,8 @@ tetris_html = r"""
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
-    gap: 5px;
-    width: 138px;
+    gap: 4px;
+    width: 132px;
     flex-shrink: 0;
     min-height: 0;
     overflow: hidden;
@@ -281,7 +282,7 @@ tetris_html = r"""
   .side-stats-stack {
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    gap: 4px;
     min-height: 0;
     flex-shrink: 0;
   }
@@ -290,7 +291,7 @@ tetris_html = r"""
     display: flex;
     flex-direction: column;
     flex: 1 1 0;
-    gap: 5px;
+    gap: 4px;
     min-width: 0;
     min-height: 0;
     overflow: hidden;
@@ -312,15 +313,15 @@ tetris_html = r"""
     gap: 4px;
     background: linear-gradient(
       165deg,
-      rgba(222, 239, 255, 0.9) 0%,
-      rgba(176, 212, 248, 0.76) 45%,
-      rgba(132, 184, 238, 0.82) 100%
+      rgba(222, 239, 255, 0.92) 0%,
+      rgba(176, 212, 248, 0.78) 45%,
+      rgba(132, 184, 238, 0.84) 100%
     );
     border: 1px solid rgba(255, 255, 255, 0.92);
     border-radius: 6px;
     padding: 5px 7px;
     box-shadow:
-      0 6px 16px rgba(7, 34, 72, 0.22),
+      0 5px 14px rgba(7, 34, 72, 0.22),
       0 0 0 1px rgba(42, 108, 178, 0.38),
       inset 0 1.5px 0 rgba(255, 255, 255, 0.96);
     position: relative;
@@ -379,8 +380,8 @@ tetris_html = r"""
   }
 
   .win7-verified-shield {
-    width: 22px;
-    height: 25px;
+    width: 20px;
+    height: 23px;
     flex-shrink: 0;
     display: inline-flex;
     align-items: center;
@@ -397,7 +398,7 @@ tetris_html = r"""
   }
 
   .win7-account-detail {
-    font-size: 9px;
+    font-size: 8.5px;
     color: #16406d;
     line-height: 1.2;
     white-space: nowrap;
@@ -429,7 +430,7 @@ tetris_html = r"""
     box-shadow: 0 0 0 1px rgba(45, 112, 182, 0.22), inset 0 1px 4px rgba(10, 42, 82, 0.18);
     overflow-y: auto;
     flex: 1 1 0;
-    min-height: 24px;
+    min-height: 20px;
     font-size: 9.5px;
   }
 
@@ -437,8 +438,8 @@ tetris_html = r"""
     background: linear-gradient(to bottom, #f4faff 0%, #cbe5fc 55%, #9ecaf7 100%);
     border: 1px solid #3576b8;
     border-radius: 5px;
-    padding: 4px 7px;
-    box-shadow: 0 3px 8px rgba(12, 46, 88, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+    padding: 3px 6px;
+    box-shadow: 0 2px 6px rgba(12, 46, 88, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.96);
     position: relative;
     flex-shrink: 0;
   }
@@ -500,7 +501,7 @@ tetris_html = r"""
   }
 
   .stat-value {
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 700;
     color: #092c54;
     text-align: center;
@@ -510,7 +511,7 @@ tetris_html = r"""
   }
 
   .best-sub {
-    font-size: 8px;
+    font-size: 7.5px;
     color: #16487d;
     text-align: center;
     margin-top: 1px;
@@ -526,7 +527,7 @@ tetris_html = r"""
     border: 1px solid #246bb8;
     border-radius: 3px;
     box-shadow:
-      0 4px 10px rgba(8, 38, 82, 0.2),
+      0 3px 8px rgba(8, 38, 82, 0.2),
       0 1px 2px rgba(15, 72, 138, 0.14),
       inset 0 1px 0 rgba(255, 255, 255, 0.88);
     color: #06182e;
@@ -637,14 +638,15 @@ tetris_html = r"""
   .mobile-touch-pad {
     display: flex;
     width: 100%;
-    padding: 6px 14px 8px 14px;
+    padding: 5px 12px 6px 12px;
     background: linear-gradient(180deg, rgba(238, 248, 255, 0.96) 0%, rgba(196, 224, 252, 0.94) 100%);
     border-top: 1px solid rgba(112, 162, 214, 0.85);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
     justify-content: space-between;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     flex-shrink: 0;
+    height: 54px;
   }
 
   @keyframes playfulProHover {
@@ -660,12 +662,12 @@ tetris_html = r"""
 
   .aero-circle-btn {
     position: relative;
-    width: 44px;
-    height: 44px;
+    width: 40px;
+    height: 40px;
     border-radius: 50%;
     background: radial-gradient(circle at 42% 24%, #b5e9ff 0%, #2499f5 46%, #0a54ba 86%, #053273 100%);
     border: 1.5px solid #1562bd;
-    box-shadow: 0 4px 8px rgba(7, 42, 92, 0.3),
+    box-shadow: 0 3px 7px rgba(7, 42, 92, 0.3),
                 inset 0 2px 3px rgba(255, 255, 255, 0.92),
                 inset 0 -2px 4px rgba(4, 26, 70, 0.55);
     color: white;
@@ -680,6 +682,7 @@ tetris_html = r"""
                 background 0.14s ease,
                 border-color 0.14s ease;
     overflow: hidden;
+    flex-shrink: 0;
   }
 
   .aero-circle-btn::before {
@@ -697,8 +700,8 @@ tetris_html = r"""
   .aero-circle-btn svg {
     position: relative;
     z-index: 2;
-    width: 18px;
-    height: 18px;
+    width: 17px;
+    height: 17px;
     filter: drop-shadow(0 1px 1px rgba(4, 24, 58, 0.7));
     transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
   }
@@ -723,7 +726,7 @@ tetris_html = r"""
 
   .dpad-group, .action-group {
     display: flex;
-    gap: 10px;
+    gap: 8px;
   }
 
   /* Vista Dialog Popup Modal */
@@ -883,7 +886,7 @@ tetris_html = r"""
 
 <div class="aero-stage" id="aeroStage">
   <div class="window" id="mainWindow">
-    <div class="window-header">
+    <div class="window-header" id="windowHeader">
       <div class="window-title">
         <img class="window-title-icon" src="https://raw.githubusercontent.com/leonardo-leonardo/PythonGame20261105/refs/heads/main/Tetris%20Game.png" alt=""> Tetris - Windows Vista Aero Edition
       </div>
@@ -898,7 +901,7 @@ tetris_html = r"""
       <div class="aero-toast-stack" id="aeroToastStack" aria-live="polite"></div>
 
       <canvas id="tetris" width="240" height="408" tabindex="1"></canvas>
-      <div class="right-columns">
+      <div class="right-columns" id="rightColumns">
         <div class="side-panel" id="sidePanel">
           <div class="side-stats-stack">
             <div class="vista-groupbox" id="scoreBox">
@@ -1950,7 +1953,7 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
   });
 
   /* =========================================================================
-     VIEWPORT FITTER & REAL-TIME RESIZE SCALING (SCREENSHOT LAYOUT)
+     SMART VIEWPORT FITTER (NO HEADER/ORB CLIPPING ON ANY ASPECT RATIO)
      ========================================================================= */
   const aeroStage = document.getElementById("aeroStage");
   const mainWindow = document.getElementById("mainWindow");
@@ -1960,11 +1963,11 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
 
   function getViewportSize() {
     const vv = window.visualViewport;
-    const w = vv && vv.width ? vv.width : (window.innerWidth || document.documentElement.clientWidth || 800);
-    const h = vv && vv.height ? vv.height : (window.innerHeight || document.documentElement.clientHeight || 600);
+    const w = vv && vv.width ? vv.width : (window.innerWidth || document.documentElement.clientWidth || 430);
+    const h = vv && vv.height ? vv.height : (window.innerHeight || document.documentElement.clientHeight || 720);
     return {
       w: Math.max(220, Math.floor(w)),
-      h: Math.max(120, Math.floor(h))
+      h: Math.max(160, Math.floor(h))
     };
   }
 
@@ -1974,11 +1977,11 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
     }
 
     const vp = getViewportSize();
-    const outerGap = 12;
+    const outerGap = vp.w < 500 ? 4 : 10;
     aeroStage.style.padding = outerGap + "px";
 
     const availW = Math.max(200, vp.w - outerGap * 2);
-    const availH = Math.max(120, vp.h - outerGap * 2);
+    const availH = Math.max(140, vp.h - outerGap * 2);
 
     if (mainWindow.classList.contains("minimized")) {
       mainWindow.style.width = Math.min(availW, 400) + "px";
@@ -1989,23 +1992,38 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
       return;
     }
 
-    const winW = Math.max(300, Math.min(availW, isExpanded ? 640 : 450));
-    const winH = Math.max(240, availH);
+    const winW = Math.max(280, Math.min(availW, isExpanded ? 680 : 450));
+    const winH = availH;
 
     mainWindow.style.width = winW + "px";
     mainWindow.style.height = winH + "px";
 
     const headerH = 24;
-    const touchPadH = 58;
-    const bodyPadV = 14;
-    const bodyGap = 8;
-    const innerH = Math.max(140, winH - headerH - touchPadH - bodyPadV);
+    const touchPadH = 54;
+    const bodyPadV = 12;
+    const bodyGap = 6;
+    const innerH = Math.max(120, winH - headerH - touchPadH - bodyPadV);
 
-    const canvasH = Math.max(96, Math.min(340, Math.floor((innerH - bodyGap) * 0.54)));
+    // Reserve at least 165px for the lower panel (stats + actions + leaderboard) so nothing gets squished or clipped
+    const minLowerPanelH = Math.min(185, Math.max(120, Math.floor(innerH * 0.44)));
+    const maxCanvasByH = Math.max(76, innerH - bodyGap - minLowerPanelH);
+    const canvasH = Math.min(310, Math.floor(innerH * 0.52), maxCanvasByH);
     const canvasW = Math.round(canvasH * (10 / 17));
 
     canvas.style.width = canvasW + "px";
     canvas.style.height = canvasH + "px";
+
+    const sidePanel = document.getElementById("sidePanel");
+    if (sidePanel) {
+      sidePanel.style.width = winW < 360 ? "112px" : "132px";
+    }
+
+    const orbs = document.querySelectorAll(".aero-circle-btn");
+    const orbSize = winH < 520 ? 34 : 40;
+    orbs.forEach(function (btn) {
+      btn.style.width = orbSize + "px";
+      btn.style.height = orbSize + "px";
+    });
 
     draw();
 
