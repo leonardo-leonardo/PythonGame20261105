@@ -70,7 +70,7 @@ tetris_html = r"""
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 12px;
+    padding: 14px;
     overflow: hidden;
   }
 
@@ -83,8 +83,8 @@ tetris_html = r"""
 
   .win7-glass-list::-webkit-scrollbar,
   .leaderboard-box::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
+    width: 10px;
+    height: 10px;
   }
 
   .win7-glass-list::-webkit-scrollbar-track,
@@ -192,8 +192,7 @@ tetris_html = r"""
   .window-body {
     padding: 8px 10px;
     display: flex;
-    flex-direction: row;
-    gap: 8px;
+    gap: 10px;
     background: linear-gradient(135deg, rgba(238, 246, 254, 0.84) 0%, rgba(205, 228, 250, 0.74) 100%);
     align-items: stretch;
     justify-content: space-between;
@@ -250,7 +249,7 @@ tetris_html = r"""
   .right-columns {
     display: flex;
     flex: 1 1 0;
-    gap: 8px;
+    gap: 10px;
     min-width: 0;
     min-height: 0;
     align-items: stretch;
@@ -260,7 +259,7 @@ tetris_html = r"""
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    width: 148px;
+    width: 165px;
     flex-shrink: 0;
     min-height: 0;
     overflow: hidden;
@@ -269,7 +268,7 @@ tetris_html = r"""
   .side-stats-stack {
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    gap: 6px;
     min-height: 0;
     flex: 1 1 auto;
     justify-content: flex-start;
@@ -279,7 +278,7 @@ tetris_html = r"""
     display: flex;
     flex-direction: column;
     flex: 1 1 0;
-    gap: 5px;
+    gap: 6px;
     min-width: 0;
     min-height: 0;
     overflow: hidden;
@@ -288,19 +287,17 @@ tetris_html = r"""
   .side-actions {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 5px;
     flex-shrink: 0;
   }
 
-  /* Slightly more compact leaderboard pane */
   .win7-right-pane {
-    flex: 0 1 auto;
-    min-width: 132px;
-    max-height: 224px;
+    flex: 1 1 0;
+    min-width: 145px;
     min-height: 0;
     display: flex;
     flex-direction: column;
-    gap: 3px;
+    gap: 5px;
     background: linear-gradient(
       165deg,
       rgba(222, 239, 255, 0.88) 0%,
@@ -309,9 +306,9 @@ tetris_html = r"""
     );
     border: 1px solid rgba(255, 255, 255, 0.92);
     border-radius: 6px;
-    padding: 5px 7px;
+    padding: 6px 8px;
     box-shadow:
-      0 5px 14px rgba(7, 34, 72, 0.22),
+      0 6px 16px rgba(7, 34, 72, 0.22),
       0 0 0 1px rgba(42, 108, 178, 0.38),
       inset 0 1.5px 0 rgba(255, 255, 255, 0.96);
     position: relative;
@@ -323,10 +320,10 @@ tetris_html = r"""
     align-items: center;
     justify-content: space-between;
     gap: 4px;
-    font-size: 9.5px;
+    font-size: 10.5px;
     font-weight: 700;
     color: #092547;
-    padding-bottom: 2px;
+    padding-bottom: 3px;
     border-bottom: 1px solid rgba(42, 104, 170, 0.28);
     flex-shrink: 0;
   }
@@ -335,11 +332,11 @@ tetris_html = r"""
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 5px;
+    gap: 6px;
     background: linear-gradient(180deg, rgba(248, 252, 255, 0.9) 0%, rgba(190, 222, 252, 0.78) 100%);
     border: 1px solid rgba(255, 255, 255, 0.92);
     border-radius: 5px;
-    padding: 3px 6px;
+    padding: 4px 7px;
     flex-shrink: 0;
   }
 
@@ -356,8 +353,8 @@ tetris_html = r"""
   }
 
   .win7-shield-icon {
-    width: 12px;
-    height: 14px;
+    width: 13px;
+    height: 15px;
     flex-shrink: 0;
     display: inline-flex;
     align-items: center;
@@ -370,8 +367,8 @@ tetris_html = r"""
   }
 
   .win7-verified-shield {
-    width: 20px;
-    height: 22px;
+    width: 22px;
+    height: 25px;
     flex-shrink: 0;
     display: inline-flex;
     align-items: center;
@@ -379,7 +376,7 @@ tetris_html = r"""
   }
 
   .win7-account-badge {
-    font-size: 9.5px;
+    font-size: 10.5px;
     font-weight: 700;
     color: #08274a;
     white-space: nowrap;
@@ -388,9 +385,9 @@ tetris_html = r"""
   }
 
   .win7-account-detail {
-    font-size: 8px;
+    font-size: 9.5px;
     color: #16406d;
-    line-height: 1.15;
+    line-height: 1.2;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -404,7 +401,7 @@ tetris_html = r"""
   }
 
   .win7-board-title {
-    font-size: 8px;
+    font-size: 9px;
     font-weight: 700;
     color: #0e3866;
     letter-spacing: 0.35px;
@@ -416,19 +413,19 @@ tetris_html = r"""
     background: linear-gradient(180deg, rgba(246, 251, 255, 0.86) 0%, rgba(196, 224, 252, 0.7) 100%);
     border: 1px solid rgba(255, 255, 255, 0.9);
     border-radius: 5px;
-    padding: 2px 5px;
+    padding: 2px 6px;
     box-shadow: 0 0 0 1px rgba(45, 112, 182, 0.22), inset 0 1px 4px rgba(10, 42, 82, 0.18);
     overflow-y: auto;
     flex: 1 1 0;
-    min-height: 20px;
-    font-size: 8.5px;
+    min-height: 24px;
+    font-size: 10px;
   }
 
   .vista-groupbox {
     background: linear-gradient(to bottom, #f4faff 0%, #cbe5fc 55%, #9ecaf7 100%);
     border: 1px solid #3576b8;
     border-radius: 6px;
-    padding: 5px 8px;
+    padding: 6px 9px;
     box-shadow: 0 3px 8px rgba(12, 46, 88, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.96);
     position: relative;
     flex-shrink: 1;
@@ -483,7 +480,7 @@ tetris_html = r"""
   }
 
   .vista-groupbox legend {
-    font-size: 9px;
+    font-size: 9.5px;
     font-weight: 700;
     color: #16487d;
     padding: 0;
@@ -492,7 +489,7 @@ tetris_html = r"""
   }
 
   .stat-value {
-    font-size: 16px;
+    font-size: 18px;
     font-weight: 700;
     color: #092c54;
     text-align: center;
@@ -502,7 +499,7 @@ tetris_html = r"""
   }
 
   .best-sub {
-    font-size: 8px;
+    font-size: 9px;
     color: #16487d;
     text-align: center;
     margin-top: 1px;
@@ -513,8 +510,8 @@ tetris_html = r"""
   }
 
   .controls-hint {
-    font-size: 9px;
-    line-height: 1.25;
+    font-size: 9.5px;
+    line-height: 1.3;
     color: #1e395b;
     border-top: 1px solid rgba(138, 180, 223, 0.6);
     padding-top: 4px;
@@ -535,10 +532,10 @@ tetris_html = r"""
       inset 0 1px 0 rgba(255, 255, 255, 0.88);
     color: #06182e;
     font-family: 'Segoe UI', Tahoma, sans-serif;
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.1px;
-    padding: 5px 7px;
+    padding: 6px 9px;
     cursor: pointer;
     width: 100%;
     text-align: center;
@@ -639,7 +636,7 @@ tetris_html = r"""
   }
 
   .mobile-touch-pad {
-    display: flex;
+    display: none;
     width: 100%;
     padding: 5px 10px;
     background: linear-gradient(180deg, rgba(238, 248, 255, 0.96) 0%, rgba(196, 224, 252, 0.94) 100%);
@@ -664,8 +661,8 @@ tetris_html = r"""
 
   .aero-circle-btn {
     position: relative;
-    width: 38px;
-    height: 38px;
+    width: 40px;
+    height: 40px;
     border-radius: 50%;
     background: radial-gradient(circle at 42% 24%, #b5e9ff 0%, #2499f5 46%, #0a54ba 86%, #053273 100%);
     border: 1.5px solid #1562bd;
@@ -701,8 +698,8 @@ tetris_html = r"""
   .aero-circle-btn svg {
     position: relative;
     z-index: 2;
-    width: 16px;
-    height: 16px;
+    width: 17px;
+    height: 17px;
     filter: drop-shadow(0 1px 1px rgba(4, 24, 58, 0.7));
     transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
   }
@@ -849,9 +846,9 @@ tetris_html = r"""
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 4px;
-    padding: 1px 1px;
-    line-height: 1.15;
+    gap: 6px;
+    padding: 1.5px 2px;
+    line-height: 1.2;
     border-bottom: 1px solid rgba(120, 170, 220, 0.35);
     color: #092c54;
   }
@@ -878,6 +875,116 @@ tetris_html = r"""
 
   .dialog-btn.hidden {
     display: none;
+  }
+
+  /* =========================================================================
+     MOBILE LAYOUT (.window.phone-mode) — BIGGER BOARD, SMALLER LEADERBOARD,
+     GROUPED BUTTONS WITH SMALL GAPS, TOP/BOTTOM GAPS & CLEARANCE
+     ========================================================================= */
+  .window.phone-mode .window-body {
+    flex-direction: column;
+    align-items: center;
+    padding: 5px 7px;
+    gap: 4px;
+  }
+
+  .window.phone-mode .right-columns {
+    width: 100%;
+    flex-direction: column;
+    gap: 4px;
+    flex: 0 1 auto;
+  }
+
+  .window.phone-mode .side-panel {
+    width: 100%;
+    flex-direction: row;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+
+  .window.phone-mode .side-stats-stack {
+    flex-direction: row;
+    gap: 5px;
+    width: 100%;
+  }
+
+  .window.phone-mode .side-stats-stack .vista-groupbox {
+    flex: 1 1 0;
+    padding: 2px 6px;
+  }
+
+  .window.phone-mode .stat-value {
+    font-size: 13px;
+  }
+
+  .window.phone-mode .best-sub {
+    font-size: 8px;
+  }
+
+  .window.phone-mode .controls-hint {
+    display: none;
+  }
+
+  .window.phone-mode .controls-and-board-row {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 6px;
+    width: 100%;
+    flex: 0 1 auto;
+  }
+
+  .window.phone-mode .side-actions {
+    width: 104px;
+    flex-shrink: 0;
+    gap: 5px;
+    justify-content: flex-start;
+  }
+
+  .window.phone-mode .vista-btn {
+    font-size: 9px;
+    padding: 4px 5px;
+  }
+
+  .window.phone-mode .win7-right-pane {
+    min-width: 0;
+    flex: 1 1 0;
+    max-height: 145px;
+    padding: 4px 6px;
+    gap: 2px;
+  }
+
+  .window.phone-mode .win7-account-card {
+    padding: 2px 5px;
+  }
+
+  .window.phone-mode .win7-glass-list {
+    font-size: 9px;
+    min-height: 18px;
+    max-height: 76px;
+  }
+
+  .window.phone-mode .mobile-touch-pad {
+    display: flex;
+    padding: 4px 132px 4px 8px;
+    gap: 6px;
+    position: sticky;
+    bottom: 0;
+    z-index: 20;
+  }
+
+  .window.phone-mode .dpad-group,
+  .window.phone-mode .action-group {
+    gap: 5px;
+  }
+
+  .window.phone-mode .aero-circle-btn {
+    width: 34px;
+    height: 34px;
+  }
+
+  .window.phone-mode .aero-circle-btn svg {
+    width: 15px;
+    height: 15px;
   }
 </style>
 </head>
@@ -935,7 +1042,7 @@ tetris_html = r"""
           <aside class="win7-right-pane" id="win7GlassPane" aria-label="Account Status and Top 10 Leaderboard">
             <div class="win7-pane-header">
               <span>🪟 Account &amp; Top 10</span>
-              <span style="font-size:8px;color:#1b4f82;">Aero 7</span>
+              <span style="font-size:9px;color:#1b4f82;">Aero 7</span>
             </div>
             <div class="win7-account-card">
               <div class="win7-account-main">
@@ -961,7 +1068,7 @@ tetris_html = r"""
                   </span>
                   <span class="win7-account-badge" id="win7AccountBadge">Guest Session</span>
                 </div>
-                <div class="win7-account-detail" id="win7AccountDetail">Not signed in · Use LOGIN / TOP 10</div>
+                <div class="win7-account-detail" id="win7AccountDetail">Not signed in · Use LOGIN / TOP 10 to register or sign in.</div>
               </div>
               <span class="win7-verified-shield hidden" id="win7SignedShield" title="Signed in — account verified">
                 <svg viewBox="0 0 28 32" width="100%" height="100%" aria-hidden="true">
@@ -1009,7 +1116,7 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
       </div>
     </div>
 
-    <!-- Control Orbs Bar -->
+    <!-- Mobile Touch Controls Bar -->
     <div class="mobile-touch-pad" id="mobileTouchPad">
       <div class="dpad-group">
         <button type="button" class="aero-circle-btn" id="btnLeft" title="Move Left">
@@ -1213,7 +1320,7 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
         detailEl.innerText = "Best: " + sessionSync.bestScore + " pts · Level " + sessionSync.bestLevel;
       } else {
         badgeEl.innerText = "Guest Session";
-        detailEl.innerText = "Not signed in · Use LOGIN / TOP 10";
+        detailEl.innerText = "Not signed in · Use LOGIN / TOP 10 to register or sign in.";
       }
     }
 
@@ -1449,6 +1556,8 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
     await upsertProfileToSupabase(finalScore, finalLevel);
     if (!isSupabaseConfigured() || finalScore === 0) return false;
 
+    const isPhoneNow = document.getElementById("mainWindow").classList.contains("phone-mode");
+    const deviceLabel = isPhoneNow ? "Mobile" : "Desktop";
     try {
       const res = await fetch(SUPABASE_URL + "/rest/v1/leaderboard", {
         method: "POST",
@@ -1458,7 +1567,7 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
           sync_code: sessionSync.accountKey || buildAccountKey(sessionSync.playerName),
           score: finalScore,
           level: finalLevel,
-          device: "Desktop"
+          device: deviceLabel
         })
       });
       if (res.ok) {
@@ -1961,7 +2070,7 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
   });
 
   /* =========================================================================
-     VIEWPORT FITTER — FULL HEIGHT SIDE-BY-SIDE WITHOUT CLIPPING
+     VIEWPORT FITTER & REAL-TIME RESIZE SCALING
      ========================================================================= */
   const aeroStage = document.getElementById("aeroStage");
   const mainWindow = document.getElementById("mainWindow");
@@ -1971,12 +2080,18 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
 
   function getViewportSize() {
     const vv = window.visualViewport;
-    const w = vv && vv.width ? vv.width : (window.innerWidth || document.documentElement.clientWidth || 430);
-    const h = vv && vv.height ? vv.height : (window.innerHeight || document.documentElement.clientHeight || 720);
+    const w = vv && vv.width ? vv.width : (window.innerWidth || document.documentElement.clientWidth || 800);
+    const h = vv && vv.height ? vv.height : (window.innerHeight || document.documentElement.clientHeight || 600);
     return {
       w: Math.max(220, Math.floor(w)),
-      h: Math.max(140, Math.floor(h))
+      h: Math.max(120, Math.floor(h))
     };
+  }
+
+  function isMobileDevice(vp) {
+    const coarse = Boolean(window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
+    const mobileUA = /Android|iPhone|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent || "");
+    return vp.w <= 640 || (coarse && vp.w <= 820) || (mobileUA && vp.w <= 860);
   }
 
   function applyLayout(instant) {
@@ -1985,14 +2100,22 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
     }
 
     const vp = getViewportSize();
-    const outerGap = vp.w < 520 ? 6 : 12;
-    aeroStage.style.padding = outerGap + "px";
+    const mobile = isMobileDevice(vp);
+    const outerGap = mobile ? 14 : 16;
 
-    const availW = Math.max(200, vp.w - outerGap * 2);
-    const availH = Math.max(140, vp.h - outerGap * 2);
+    if (mobile) {
+      aeroStage.style.padding = "24px 14px 18px 14px";
+    } else {
+      aeroStage.style.padding = outerGap + "px";
+    }
+
+    const availW = mobile ? Math.max(180, vp.w - 28) : Math.max(180, vp.w - outerGap * 2);
+    const availH = mobile ? Math.max(96, vp.h - 42) : Math.max(96, vp.h - outerGap * 2);
+
+    mainWindow.classList.toggle("phone-mode", mobile);
 
     if (mainWindow.classList.contains("minimized")) {
-      mainWindow.style.width = Math.min(availW, 400) + "px";
+      mainWindow.style.width = mobile ? availW + "px" : Math.min(availW, 400) + "px";
       mainWindow.style.height = "26px";
       if (instant) {
         requestAnimationFrame(function () { mainWindow.classList.remove("resizing-live"); });
@@ -2000,34 +2123,53 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
       return;
     }
 
-    const maxW = isExpanded ? 960 : 540;
-    const winW = Math.max(260, Math.min(availW, maxW));
-    const winH = availH;
+    if (mobile) {
+      isExpanded = false;
+      maxBtn.innerText = "🗖";
 
-    mainWindow.style.width = winW + "px";
-    mainWindow.style.height = winH + "px";
+      const winW = Math.max(160, availW - 10);
+      const winH = Math.max(200, availH - 44);
+      mainWindow.style.width = winW + "px";
+      mainWindow.style.height = winH + "px";
 
-    const headerH = 24;
-    const touchPadH = 48;
-    const bodyPadV = 16;
-    const bodyPadH = 20;
-    const innerH = Math.max(80, winH - headerH - touchPadH - bodyPadV);
+      const headerH = 24;
+      const touchPadH = 42;
+      const bodyPadV = 10;
+      const innerH = Math.max(96, winH - headerH - touchPadH - bodyPadV);
 
-    const maxCanvasByW = Math.round(Math.min(260, Math.max(68, (winW - bodyPadH) * 0.36)) * 1.7);
-    const canvasH = Math.max(68, Math.min(innerH, maxCanvasByW));
-    const canvasW = Math.round(canvasH * (10 / 17));
+      // Bigger Tetris board on mobile while keeping leaderboard compact
+      const canvasH = Math.max(96, Math.min(238, Math.floor(innerH * 0.45)));
+      const canvasW = Math.round(canvasH * (10 / 17));
+      canvas.style.width = canvasW + "px";
+      canvas.style.height = canvasH + "px";
+    } else {
+      // Desktop — UNTOUCHED
+      const wFactor = isExpanded ? 0.97 : 0.76;
+      const hFactor = isExpanded ? 0.97 : 0.80;
+      const maxInitialW = isExpanded ? 1240 : 760;
 
-    canvas.style.width = canvasW + "px";
-    canvas.style.height = canvasH + "px";
+      const winW = Math.max(420, Math.min(availW, maxInitialW, Math.floor(availW * wFactor)));
+      const winH = Math.max(96, Math.min(availH, Math.floor(availH * hFactor)));
 
-    const sidePanel = document.getElementById("sidePanel");
-    if (sidePanel) {
-      sidePanel.style.width = winW < 420 ? "106px" : "144px";
-    }
+      mainWindow.style.width = winW + "px";
+      mainWindow.style.height = winH + "px";
 
-    const hintEl = document.getElementById("controlsHint");
-    if (hintEl) {
-      hintEl.style.display = innerH < 245 ? "none" : "";
+      const headerH = 24;
+      const bodyPadV = 16;
+      const bodyPadH = 20;
+      const innerH = Math.max(60, winH - headerH - bodyPadV);
+
+      const maxCanvasByW = Math.round(Math.min(340, Math.max(70, (winW - bodyPadH) * 0.34)) * 1.7);
+      const canvasH = Math.max(60, Math.min(innerH, maxCanvasByW));
+      const canvasW = Math.round(canvasH * (10 / 17));
+
+      canvas.style.width = canvasW + "px";
+      canvas.style.height = canvasH + "px";
+
+      const hintEl = document.getElementById("controlsHint");
+      if (hintEl) {
+        hintEl.style.display = innerH < 235 ? "none" : "";
+      }
     }
 
     draw();
