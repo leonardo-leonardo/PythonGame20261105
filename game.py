@@ -1,9 +1,7 @@
 import streamlit as st
 
 st.set_page_config(
-    page_title="Windows Vista Aero Tetris",
-    page_icon="https://raw.githubusercontent.com/leonardo-leonardo/PythonGame20261105/refs/heads/main/Tetris%20Game.png",
-    layout="wide",
+    page_title="Windows Vista Aero Tetris", page_icon="🪟", layout="wide"
 )
 
 st.markdown(
@@ -67,13 +65,12 @@ tetris_html = r"""
   .aero-stage {
     position: fixed;
     inset: 0;
-    width: 100vw;
-    height: 100dvh;
-    background: #000000;
+    width: 100%;
+    height: 100%;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 8px;
+    padding: 12px;
     overflow: hidden;
   }
 
@@ -112,12 +109,12 @@ tetris_html = r"""
 
   /* Windows Vista Aero Glass Window Frame */
   .window {
-    background: linear-gradient(135deg, rgba(230, 242, 255, 0.97) 0%, rgba(195, 222, 250, 0.93) 100%);
+    background: linear-gradient(135deg, rgba(230, 242, 255, 0.95) 0%, rgba(195, 222, 250, 0.9) 100%);
     backdrop-filter: blur(25px);
     -webkit-backdrop-filter: blur(25px);
     border: 1px solid rgba(255, 255, 255, 0.95);
     border-radius: 6px;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.92),
+    box-shadow: 0 16px 42px rgba(0, 0, 0, 0.92),
                 inset 0 1px 0 rgba(255, 255, 255, 0.95),
                 0 0 0 1px rgba(30, 90, 160, 0.65);
     display: flex;
@@ -125,9 +122,9 @@ tetris_html = r"""
     position: relative;
     overflow: hidden;
     flex-shrink: 0;
-    transition: width 0.18s cubic-bezier(0.22, 1, 0.36, 1),
-                height 0.18s cubic-bezier(0.22, 1, 0.36, 1),
-                box-shadow 0.18s ease;
+    transition: width 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                height 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.2s ease;
   }
 
   .window.resizing-live {
@@ -141,7 +138,7 @@ tetris_html = r"""
 
   .window-header {
     background: linear-gradient(to bottom, #e6f2fc 0%, #c6e0f8 50%, #98c5f0 100%);
-    padding: 3px 8px;
+    padding: 4px 8px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -165,13 +162,6 @@ tetris_html = r"""
     overflow: hidden;
     text-overflow: ellipsis;
     flex: 1 1 auto;
-  }
-
-  .window-title-icon {
-    width: 14px;
-    height: 14px;
-    object-fit: contain;
-    flex-shrink: 0;
   }
 
   .window-controls {
@@ -200,13 +190,13 @@ tetris_html = r"""
   }
 
   .window-body {
-    padding: 6px 8px;
+    padding: 8px 10px;
     display: flex;
-    flex-direction: column;
-    gap: 6px;
-    background: linear-gradient(135deg, rgba(238, 246, 254, 0.88) 0%, rgba(205, 228, 250, 0.78) 100%);
-    align-items: center;
-    justify-content: flex-start;
+    flex-direction: row;
+    gap: 8px;
+    background: linear-gradient(135deg, rgba(238, 246, 254, 0.84) 0%, rgba(205, 228, 250, 0.74) 100%);
+    align-items: stretch;
+    justify-content: space-between;
     position: relative;
     flex: 1 1 0;
     min-height: 0;
@@ -252,17 +242,15 @@ tetris_html = r"""
     border-radius: 5px;
     flex-shrink: 0;
     box-shadow:
-      0 5px 12px rgba(6, 26, 56, 0.35),
+      0 6px 14px rgba(6, 26, 56, 0.35),
       0 0 0 1px rgba(255, 255, 255, 0.88),
       inset 0 0 14px rgba(0, 0, 0, 0.75);
   }
 
   .right-columns {
     display: flex;
-    flex-direction: row;
-    width: 100%;
     flex: 1 1 0;
-    gap: 7px;
+    gap: 8px;
     min-width: 0;
     min-height: 0;
     align-items: stretch;
@@ -271,9 +259,8 @@ tetris_html = r"""
   .side-panel {
     display: flex;
     flex-direction: column;
-    justify-content: flex-start;
-    gap: 4px;
-    width: 132px;
+    justify-content: space-between;
+    width: 148px;
     flex-shrink: 0;
     min-height: 0;
     overflow: hidden;
@@ -282,16 +269,17 @@ tetris_html = r"""
   .side-stats-stack {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 5px;
     min-height: 0;
-    flex-shrink: 0;
+    flex: 1 1 auto;
+    justify-content: flex-start;
   }
 
   .controls-and-board-row {
     display: flex;
     flex-direction: column;
     flex: 1 1 0;
-    gap: 4px;
+    gap: 5px;
     min-width: 0;
     min-height: 0;
     overflow: hidden;
@@ -304,18 +292,20 @@ tetris_html = r"""
     flex-shrink: 0;
   }
 
+  /* Slightly more compact leaderboard pane */
   .win7-right-pane {
-    flex: 1 1 0;
-    min-width: 0;
+    flex: 0 1 auto;
+    min-width: 132px;
+    max-height: 224px;
     min-height: 0;
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 3px;
     background: linear-gradient(
       165deg,
-      rgba(222, 239, 255, 0.92) 0%,
-      rgba(176, 212, 248, 0.78) 45%,
-      rgba(132, 184, 238, 0.84) 100%
+      rgba(222, 239, 255, 0.88) 0%,
+      rgba(176, 212, 248, 0.74) 45%,
+      rgba(132, 184, 238, 0.8) 100%
     );
     border: 1px solid rgba(255, 255, 255, 0.92);
     border-radius: 6px;
@@ -333,7 +323,7 @@ tetris_html = r"""
     align-items: center;
     justify-content: space-between;
     gap: 4px;
-    font-size: 10px;
+    font-size: 9.5px;
     font-weight: 700;
     color: #092547;
     padding-bottom: 2px;
@@ -345,8 +335,8 @@ tetris_html = r"""
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 6px;
-    background: linear-gradient(180deg, rgba(248, 252, 255, 0.92) 0%, rgba(190, 222, 252, 0.8) 100%);
+    gap: 5px;
+    background: linear-gradient(180deg, rgba(248, 252, 255, 0.9) 0%, rgba(190, 222, 252, 0.78) 100%);
     border: 1px solid rgba(255, 255, 255, 0.92);
     border-radius: 5px;
     padding: 3px 6px;
@@ -366,8 +356,8 @@ tetris_html = r"""
   }
 
   .win7-shield-icon {
-    width: 13px;
-    height: 15px;
+    width: 12px;
+    height: 14px;
     flex-shrink: 0;
     display: inline-flex;
     align-items: center;
@@ -381,7 +371,7 @@ tetris_html = r"""
 
   .win7-verified-shield {
     width: 20px;
-    height: 23px;
+    height: 22px;
     flex-shrink: 0;
     display: inline-flex;
     align-items: center;
@@ -389,7 +379,7 @@ tetris_html = r"""
   }
 
   .win7-account-badge {
-    font-size: 10px;
+    font-size: 9.5px;
     font-weight: 700;
     color: #08274a;
     white-space: nowrap;
@@ -398,9 +388,9 @@ tetris_html = r"""
   }
 
   .win7-account-detail {
-    font-size: 8.5px;
+    font-size: 8px;
     color: #16406d;
-    line-height: 1.2;
+    line-height: 1.15;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -414,7 +404,7 @@ tetris_html = r"""
   }
 
   .win7-board-title {
-    font-size: 8.5px;
+    font-size: 8px;
     font-weight: 700;
     color: #0e3866;
     letter-spacing: 0.35px;
@@ -423,25 +413,26 @@ tetris_html = r"""
   }
 
   .win7-glass-list {
-    background: linear-gradient(180deg, rgba(246, 251, 255, 0.88) 0%, rgba(196, 224, 252, 0.72) 100%);
+    background: linear-gradient(180deg, rgba(246, 251, 255, 0.86) 0%, rgba(196, 224, 252, 0.7) 100%);
     border: 1px solid rgba(255, 255, 255, 0.9);
     border-radius: 5px;
-    padding: 2px 6px;
+    padding: 2px 5px;
     box-shadow: 0 0 0 1px rgba(45, 112, 182, 0.22), inset 0 1px 4px rgba(10, 42, 82, 0.18);
     overflow-y: auto;
     flex: 1 1 0;
     min-height: 20px;
-    font-size: 9.5px;
+    font-size: 8.5px;
   }
 
   .vista-groupbox {
     background: linear-gradient(to bottom, #f4faff 0%, #cbe5fc 55%, #9ecaf7 100%);
     border: 1px solid #3576b8;
-    border-radius: 5px;
-    padding: 3px 6px;
-    box-shadow: 0 2px 6px rgba(12, 46, 88, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+    border-radius: 6px;
+    padding: 5px 8px;
+    box-shadow: 0 3px 8px rgba(12, 46, 88, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.96);
     position: relative;
-    flex-shrink: 0;
+    flex-shrink: 1;
+    min-height: 0;
   }
 
   @keyframes aeroBluePop {
@@ -492,16 +483,16 @@ tetris_html = r"""
   }
 
   .vista-groupbox legend {
-    font-size: 8.5px;
+    font-size: 9px;
     font-weight: 700;
     color: #16487d;
     padding: 0;
-    margin-bottom: 0;
+    margin-bottom: 1px;
     letter-spacing: 0.4px;
   }
 
   .stat-value {
-    font-size: 14px;
+    font-size: 16px;
     font-weight: 700;
     color: #092c54;
     text-align: center;
@@ -511,7 +502,7 @@ tetris_html = r"""
   }
 
   .best-sub {
-    font-size: 7.5px;
+    font-size: 8px;
     color: #16487d;
     text-align: center;
     margin-top: 1px;
@@ -521,13 +512,25 @@ tetris_html = r"""
     text-overflow: ellipsis;
   }
 
+  .controls-hint {
+    font-size: 9px;
+    line-height: 1.25;
+    color: #1e395b;
+    border-top: 1px solid rgba(138, 180, 223, 0.6);
+    padding-top: 4px;
+    margin-top: 4px;
+    flex-shrink: 1;
+    min-height: 0;
+    overflow: hidden;
+  }
+
   .vista-btn {
     position: relative;
     background: linear-gradient(180deg, #c6e8ff 0%, #86cbfc 46%, #459cf0 86%, #74bffa 100%);
     border: 1px solid #246bb8;
     border-radius: 3px;
     box-shadow:
-      0 3px 8px rgba(8, 38, 82, 0.2),
+      0 4px 10px rgba(8, 38, 82, 0.2),
       0 1px 2px rgba(15, 72, 138, 0.14),
       inset 0 1px 0 rgba(255, 255, 255, 0.88);
     color: #06182e;
@@ -535,7 +538,7 @@ tetris_html = r"""
     font-size: 10px;
     font-weight: 600;
     letter-spacing: 0.1px;
-    padding: 4px 6px;
+    padding: 5px 7px;
     cursor: pointer;
     width: 100%;
     text-align: center;
@@ -638,7 +641,7 @@ tetris_html = r"""
   .mobile-touch-pad {
     display: flex;
     width: 100%;
-    padding: 5px 12px 6px 12px;
+    padding: 5px 10px;
     background: linear-gradient(180deg, rgba(238, 248, 255, 0.96) 0%, rgba(196, 224, 252, 0.94) 100%);
     border-top: 1px solid rgba(112, 162, 214, 0.85);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
@@ -646,7 +649,6 @@ tetris_html = r"""
     align-items: center;
     gap: 8px;
     flex-shrink: 0;
-    height: 54px;
   }
 
   @keyframes playfulProHover {
@@ -662,12 +664,12 @@ tetris_html = r"""
 
   .aero-circle-btn {
     position: relative;
-    width: 40px;
-    height: 40px;
+    width: 38px;
+    height: 38px;
     border-radius: 50%;
     background: radial-gradient(circle at 42% 24%, #b5e9ff 0%, #2499f5 46%, #0a54ba 86%, #053273 100%);
     border: 1.5px solid #1562bd;
-    box-shadow: 0 3px 7px rgba(7, 42, 92, 0.3),
+    box-shadow: 0 4px 8px rgba(7, 42, 92, 0.3),
                 inset 0 2px 3px rgba(255, 255, 255, 0.92),
                 inset 0 -2px 4px rgba(4, 26, 70, 0.55);
     color: white;
@@ -682,7 +684,6 @@ tetris_html = r"""
                 background 0.14s ease,
                 border-color 0.14s ease;
     overflow: hidden;
-    flex-shrink: 0;
   }
 
   .aero-circle-btn::before {
@@ -700,8 +701,8 @@ tetris_html = r"""
   .aero-circle-btn svg {
     position: relative;
     z-index: 2;
-    width: 17px;
-    height: 17px;
+    width: 16px;
+    height: 16px;
     filter: drop-shadow(0 1px 1px rgba(4, 24, 58, 0.7));
     transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
   }
@@ -848,9 +849,9 @@ tetris_html = r"""
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 6px;
-    padding: 1.5px 2px;
-    line-height: 1.2;
+    gap: 4px;
+    padding: 1px 1px;
+    line-height: 1.15;
     border-bottom: 1px solid rgba(120, 170, 220, 0.35);
     color: #092c54;
   }
@@ -886,9 +887,9 @@ tetris_html = r"""
 
 <div class="aero-stage" id="aeroStage">
   <div class="window" id="mainWindow">
-    <div class="window-header" id="windowHeader">
+    <div class="window-header">
       <div class="window-title">
-        <img class="window-title-icon" src="https://raw.githubusercontent.com/leonardo-leonardo/PythonGame20261105/refs/heads/main/Tetris%20Game.png" alt=""> Tetris - Windows Vista Aero Edition
+        <span>🪟</span> Tetris - Windows Vista Aero Edition
       </div>
       <div class="window-controls">
         <div class="vista-ctrl-btn" id="minBtn" title="Minimize">🗕</div>
@@ -901,7 +902,7 @@ tetris_html = r"""
       <div class="aero-toast-stack" id="aeroToastStack" aria-live="polite"></div>
 
       <canvas id="tetris" width="240" height="408" tabindex="1"></canvas>
-      <div class="right-columns" id="rightColumns">
+      <div class="right-columns">
         <div class="side-panel" id="sidePanel">
           <div class="side-stats-stack">
             <div class="vista-groupbox" id="scoreBox">
@@ -915,18 +916,26 @@ tetris_html = r"""
               <div class="best-sub" id="bestLevelSub">BEST LVL: 1</div>
             </div>
           </div>
+          <div class="controls-hint" id="controlsHint">
+            <strong>CONTROLS:</strong><br>
+            ← → / A D : Move<br>
+            ↓ / S : Soft Drop<br>
+            ↑ / W : Rotate<br>
+            Space : Hard Drop
+          </div>
+        </div>
+
+        <div class="controls-and-board-row" id="controlsAndBoardRow">
           <div class="side-actions" id="sideActions">
             <button type="button" class="vista-btn" id="startBtn">😊 START</button>
             <button type="button" class="vista-btn login-remind-glow" id="syncBoardBtn">🌐 LOGIN / TOP 10</button>
             <button type="button" class="vista-btn" id="helpBtn">❓ HELP</button>
           </div>
-        </div>
 
-        <div class="controls-and-board-row" id="controlsAndBoardRow">
           <aside class="win7-right-pane" id="win7GlassPane" aria-label="Account Status and Top 10 Leaderboard">
             <div class="win7-pane-header">
               <span>🪟 Account &amp; Top 10</span>
-              <span style="font-size:8.5px;color:#1b4f82;">Aero 7</span>
+              <span style="font-size:8px;color:#1b4f82;">Aero 7</span>
             </div>
             <div class="win7-account-card">
               <div class="win7-account-main">
@@ -952,7 +961,7 @@ tetris_html = r"""
                   </span>
                   <span class="win7-account-badge" id="win7AccountBadge">Guest Session</span>
                 </div>
-                <div class="win7-account-detail" id="win7AccountDetail">Not signed in · Use LOGIN / TOP 10 to register or sign in.</div>
+                <div class="win7-account-detail" id="win7AccountDetail">Not signed in · Use LOGIN / TOP 10</div>
               </div>
               <span class="win7-verified-shield hidden" id="win7SignedShield" title="Signed in — account verified">
                 <svg viewBox="0 0 28 32" width="100%" height="100%" aria-hidden="true">
@@ -1204,7 +1213,7 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
         detailEl.innerText = "Best: " + sessionSync.bestScore + " pts · Level " + sessionSync.bestLevel;
       } else {
         badgeEl.innerText = "Guest Session";
-        detailEl.innerText = "Not signed in · Use LOGIN / TOP 10 to register or sign in.";
+        detailEl.innerText = "Not signed in · Use LOGIN / TOP 10";
       }
     }
 
@@ -1440,7 +1449,6 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
     await upsertProfileToSupabase(finalScore, finalLevel);
     if (!isSupabaseConfigured() || finalScore === 0) return false;
 
-    const deviceLabel = "Desktop";
     try {
       const res = await fetch(SUPABASE_URL + "/rest/v1/leaderboard", {
         method: "POST",
@@ -1450,7 +1458,7 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
           sync_code: sessionSync.accountKey || buildAccountKey(sessionSync.playerName),
           score: finalScore,
           level: finalLevel,
-          device: deviceLabel
+          device: "Desktop"
         })
       });
       if (res.ok) {
@@ -1953,7 +1961,7 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
   });
 
   /* =========================================================================
-     SMART VIEWPORT FITTER (NO HEADER/ORB CLIPPING ON ANY ASPECT RATIO)
+     VIEWPORT FITTER — FULL HEIGHT SIDE-BY-SIDE WITHOUT CLIPPING
      ========================================================================= */
   const aeroStage = document.getElementById("aeroStage");
   const mainWindow = document.getElementById("mainWindow");
@@ -1967,7 +1975,7 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
     const h = vv && vv.height ? vv.height : (window.innerHeight || document.documentElement.clientHeight || 720);
     return {
       w: Math.max(220, Math.floor(w)),
-      h: Math.max(160, Math.floor(h))
+      h: Math.max(140, Math.floor(h))
     };
   }
 
@@ -1977,7 +1985,7 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
     }
 
     const vp = getViewportSize();
-    const outerGap = vp.w < 500 ? 4 : 10;
+    const outerGap = vp.w < 520 ? 6 : 12;
     aeroStage.style.padding = outerGap + "px";
 
     const availW = Math.max(200, vp.w - outerGap * 2);
@@ -1992,22 +2000,21 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
       return;
     }
 
-    const winW = Math.max(280, Math.min(availW, isExpanded ? 680 : 450));
+    const maxW = isExpanded ? 960 : 540;
+    const winW = Math.max(260, Math.min(availW, maxW));
     const winH = availH;
 
     mainWindow.style.width = winW + "px";
     mainWindow.style.height = winH + "px";
 
     const headerH = 24;
-    const touchPadH = 54;
-    const bodyPadV = 12;
-    const bodyGap = 6;
-    const innerH = Math.max(120, winH - headerH - touchPadH - bodyPadV);
+    const touchPadH = 48;
+    const bodyPadV = 16;
+    const bodyPadH = 20;
+    const innerH = Math.max(80, winH - headerH - touchPadH - bodyPadV);
 
-    // Reserve at least 165px for the lower panel (stats + actions + leaderboard) so nothing gets squished or clipped
-    const minLowerPanelH = Math.min(185, Math.max(120, Math.floor(innerH * 0.44)));
-    const maxCanvasByH = Math.max(76, innerH - bodyGap - minLowerPanelH);
-    const canvasH = Math.min(310, Math.floor(innerH * 0.52), maxCanvasByH);
+    const maxCanvasByW = Math.round(Math.min(260, Math.max(68, (winW - bodyPadH) * 0.36)) * 1.7);
+    const canvasH = Math.max(68, Math.min(innerH, maxCanvasByW));
     const canvasW = Math.round(canvasH * (10 / 17));
 
     canvas.style.width = canvasW + "px";
@@ -2015,15 +2022,13 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
 
     const sidePanel = document.getElementById("sidePanel");
     if (sidePanel) {
-      sidePanel.style.width = winW < 360 ? "112px" : "132px";
+      sidePanel.style.width = winW < 420 ? "106px" : "144px";
     }
 
-    const orbs = document.querySelectorAll(".aero-circle-btn");
-    const orbSize = winH < 520 ? 34 : 40;
-    orbs.forEach(function (btn) {
-      btn.style.width = orbSize + "px";
-      btn.style.height = orbSize + "px";
-    });
+    const hintEl = document.getElementById("controlsHint");
+    if (hintEl) {
+      hintEl.style.display = innerH < 245 ? "none" : "";
+    }
 
     draw();
 
