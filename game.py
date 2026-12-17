@@ -81,7 +81,7 @@ combined_html = r"""
     justify-content: center;
     width: 100vw;
     height: 100dvh;
-    padding: 8px;
+    padding: 6px;
     background: radial-gradient(ellipse at 25% 15%, rgba(45, 125, 210, 0.35) 0%, transparent 55%),
                 radial-gradient(ellipse at 80% 85%, rgba(20, 145, 185, 0.25) 0%, transparent 50%),
                 radial-gradient(ellipse at 50% 35%, #173559 0%, #0b1a30 58%, #040a14 100%);
@@ -1086,8 +1086,8 @@ combined_html = r"""
     box-shadow: 0 25px 60px rgba(0, 5, 15, 0.85),
                 inset 0 1px 0 rgba(255, 255, 255, 0.95),
                 0 0 0 1px rgba(30, 90, 160, 0.65);
-    width: 374px;
-    max-width: 98vw;
+    width: 360px;
+    max-width: 97vw;
     position: relative;
     overflow: hidden;
     transform-origin: center center;
@@ -1132,7 +1132,7 @@ combined_html = r"""
 
   #mobileModeContainer .window-header {
     background: linear-gradient(to bottom, #e6f2fc 0%, #c6e0f8 50%, #98c5f0 100%);
-    padding: 6px 10px;
+    padding: 5px 8px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -1157,10 +1157,10 @@ combined_html = r"""
   }
 
   #mobileModeContainer .window-body {
-    padding: 8px 9px;
+    padding: 6px 8px;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 6px;
     background: linear-gradient(135deg, rgba(238, 246, 254, 0.82) 0%, rgba(205, 228, 250, 0.72) 100%);
     align-items: center;
     justify-content: center;
@@ -1218,8 +1218,8 @@ combined_html = r"""
     background-color: #051326;
     border: 2px solid #2b6fb3;
     border-radius: 5px;
-    width: 176px;
-    height: 299px;
+    width: 156px;
+    height: 265px;
     flex-shrink: 0;
     box-shadow:
       0 10px 20px rgba(6, 26, 56, 0.35),
@@ -1229,16 +1229,16 @@ combined_html = r"""
   }
 
   #mobileModeContainer .window.maximized canvas {
-    width: 200px;
-    height: 340px;
+    width: 180px;
+    height: 306px;
   }
 
   #mobileModeContainer .side-panel {
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
-    gap: 5px;
-    width: 126px;
+    gap: 4px;
+    width: 122px;
     flex-shrink: 0;
   }
 
@@ -1246,7 +1246,7 @@ combined_html = r"""
     display: flex;
     flex-direction: column;
     width: 100%;
-    gap: 4px;
+    gap: 3.5px;
     margin-top: 0;
   }
 
@@ -1255,7 +1255,7 @@ combined_html = r"""
     min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    gap: 4px;
     background: linear-gradient(
       165deg,
       rgba(222, 239, 255, 0.86) 0%,
@@ -1266,7 +1266,7 @@ combined_html = r"""
     -webkit-backdrop-filter: blur(22px) saturate(155%);
     border: 1px solid rgba(255, 255, 255, 0.92);
     border-radius: 7px;
-    padding: 6px 7px;
+    padding: 5px 6px;
     box-shadow:
       0 9px 22px rgba(7, 34, 72, 0.24),
       0 0 0 1px rgba(42, 108, 178, 0.38),
@@ -1281,10 +1281,10 @@ combined_html = r"""
     align-items: center;
     justify-content: space-between;
     gap: 4px;
-    font-size: 9.5px;
+    font-size: 9px;
     font-weight: 700;
     color: #092547;
-    padding-bottom: 3px;
+    padding-bottom: 2px;
     border-bottom: 1px solid rgba(42, 104, 170, 0.28);
     text-shadow: none;
     position: relative;
@@ -1304,7 +1304,7 @@ combined_html = r"""
     );
     border: 1px solid rgba(255, 255, 255, 0.92);
     border-radius: 5px;
-    padding: 5px 6px;
+    padding: 4px 5px;
     box-shadow:
       0 3px 8px rgba(8, 38, 76, 0.16),
       0 0 0 1px rgba(45, 112, 182, 0.24),
@@ -1322,7 +1322,7 @@ combined_html = r"""
     display: flex;
     align-items: center;
     gap: 4px;
-    margin-bottom: 2px;
+    margin-bottom: 1px;
   }
 
   #mobileModeContainer .win7-shield-icon {
@@ -1351,16 +1351,16 @@ combined_html = r"""
   }
 
   #mobileModeContainer .win7-account-badge {
-    font-size: 9.5px;
+    font-size: 9px;
     font-weight: 700;
     color: #08274a;
     word-break: break-word;
   }
 
   #mobileModeContainer .win7-account-detail {
-    font-size: 8.5px;
+    font-size: 8px;
     color: #16406d;
-    line-height: 1.2;
+    line-height: 1.15;
   }
 
   #mobileModeContainer .win7-board-section {
@@ -1373,7 +1373,7 @@ combined_html = r"""
   }
 
   #mobileModeContainer .win7-board-title {
-    font-size: 8.5px;
+    font-size: 8px;
     font-weight: 700;
     color: #0e3866;
     letter-spacing: 0.4px;
@@ -1389,24 +1389,24 @@ combined_html = r"""
     );
     border: 1px solid rgba(255, 255, 255, 0.9);
     border-radius: 5px;
-    padding: 3px 4px;
+    padding: 2px 4px;
     box-shadow:
       0 0 0 1px rgba(45, 112, 182, 0.22),
       inset 0 1px 4px rgba(10, 42, 82, 0.18);
     overflow-y: auto;
-    max-height: 136px;
-    font-size: 8.5px;
+    max-height: 112px;
+    font-size: 8px;
   }
 
   #mobileModeContainer .vista-groupbox {
     background: linear-gradient(to bottom, #f2f9ff 0%, #cde6fc 55%, #a3cef8 100%);
     border: 1px solid #3576b8;
     border-radius: 6px;
-    padding: 4px 6px;
+    padding: 3.5px 5px;
     box-shadow:
       0 5px 10px rgba(12, 46, 88, 0.22),
       inset 0 1px 0 rgba(255, 255, 255, 0.95);
-    margin-bottom: 4px;
+    margin-bottom: 3.5px;
     position: relative;
     overflow: visible;
   }
@@ -1461,26 +1461,26 @@ combined_html = r"""
   }
 
   #mobileModeContainer .vista-groupbox legend {
-    font-size: 8px;
+    font-size: 7.5px;
     font-weight: 700;
     color: #16487d;
     padding: 0;
-    margin-bottom: 1px;
+    margin-bottom: 0;
     letter-spacing: 0.5px;
   }
 
   #mobileModeContainer .stat-value {
-    font-size: 14.5px;
+    font-size: 13.5px;
     font-weight: 700;
     color: #092c54;
     text-align: center;
     margin: 0;
-    line-height: 1.15;
+    line-height: 1.1;
     display: block;
   }
 
   #mobileModeContainer .best-sub {
-    font-size: 7.8px;
+    font-size: 7.5px;
     color: #16487d;
     text-align: center;
     margin-top: 1px;
@@ -1503,10 +1503,10 @@ combined_html = r"""
       inset 0 1px 0 rgba(255, 255, 255, 0.88);
     color: #06182e;
     font-family: 'Segoe UI', Tahoma, sans-serif;
-    font-size: 9.5px;
+    font-size: 9px;
     font-weight: 600;
     letter-spacing: -0.1px;
-    padding: 4.5px 4px;
+    padding: 4px 4px;
     cursor: pointer;
     width: 100%;
     text-align: center;
@@ -1522,8 +1522,8 @@ combined_html = r"""
 
   #mobileModeContainer #m_syncBoardBtn,
   #mobileModeContainer #m_switchModeBtn {
-    font-size: 9px;
-    padding: 4.5px 3px;
+    font-size: 8.5px;
+    padding: 4px 3px;
     letter-spacing: -0.25px;
   }
 
@@ -1610,13 +1610,13 @@ combined_html = r"""
   #mobileModeContainer .mobile-touch-pad {
     display: flex;
     width: 100%;
-    padding: 11px 14px 14px 14px;
+    padding: 7px 10px 8px 10px;
     background: linear-gradient(180deg, rgba(238, 248, 255, 0.95) 0%, rgba(204, 229, 252, 0.9) 55%, rgba(182, 214, 247, 0.95) 100%);
     border-top: 1px solid rgba(112, 162, 214, 0.85);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
     justify-content: space-around;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
   }
 
   @keyframes mPlayfulProHover {
@@ -1632,8 +1632,8 @@ combined_html = r"""
 
   #mobileModeContainer .aero-circle-btn {
     position: relative;
-    width: 50px;
-    height: 50px;
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
     background: radial-gradient(circle at 42% 24%, #b5e9ff 0%, #2499f5 46%, #0a54ba 86%, #053273 100%);
     border: 1.5px solid #1562bd;
@@ -1669,8 +1669,8 @@ combined_html = r"""
   #mobileModeContainer .aero-circle-btn svg {
     position: relative;
     z-index: 2;
-    width: 22px;
-    height: 22px;
+    width: 20px;
+    height: 20px;
     filter: drop-shadow(0 1px 1px rgba(4, 24, 58, 0.7));
     transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
   }
@@ -1696,7 +1696,7 @@ combined_html = r"""
   #mobileModeContainer .dpad-group,
   #mobileModeContainer .action-group {
     display: flex;
-    gap: 10px;
+    gap: 8px;
   }
 
   #mobileModeContainer .modal-overlay {
@@ -2243,6 +2243,7 @@ combined_html = r"""
   const localAccountVault = {};
   let cachedLeaderboardRows = [];
   let currentUiMode = "desktop";
+  let userManuallySwitchedMode = false;
 
   function isSupabaseConfigured() {
     return Boolean(SUPABASE_KEY && SUPABASE_KEY.indexOf("PASTE_YOUR_PUBLISHABLE_KEY_HERE") === -1);
@@ -3199,31 +3200,50 @@ combined_html = r"""
     const maxBtn = el("maxBtn");
     const closeBtn = el("closeBtn");
 
-    function triggerAnim(className, duration) {
-      mainWindow.classList.remove("expanding", "minimizing");
-      void mainWindow.offsetWidth;
-      mainWindow.classList.add(className);
-      setTimeout(function () {
-        mainWindow.classList.remove(className);
-      }, duration || 260);
-    }
-
     let uiScale = 1;
     let liveResizeTimer = null;
-
-    function applyUiScale() {
-      mainWindow.style.transformOrigin = "center center";
-      mainWindow.style.transform = "scale(" + uiScale.toFixed(2) + ")";
-    }
 
     function getViewportSize() {
       const vv = window.visualViewport;
       const w = vv && vv.width ? vv.width : (window.innerWidth || document.documentElement.clientWidth || 800);
-      const h = vv && vv.height ? vv.height : (window.innerHeight || document.documentElement.clientHeight || 600);
+      let h = vv && vv.height ? vv.height : (window.innerHeight || document.documentElement.clientHeight || 600);
+      try {
+        if (window.parent && window.parent !== window && window.parent.visualViewport && window.parent.visualViewport.height) {
+          h = Math.min(h, window.parent.visualViewport.height);
+        } else if (window.parent && window.parent !== window && window.parent.innerHeight) {
+          h = Math.min(h, window.parent.innerHeight);
+        }
+      } catch (_) {}
       return {
         w: Math.max(220, Math.floor(w)),
         h: Math.max(120, Math.floor(h))
       };
+    }
+
+    function getMaxAllowedScale() {
+      const vp = getViewportSize();
+      const prevTransform = mainWindow.style.transform;
+      mainWindow.style.transform = "none";
+      const rect = mainWindow.getBoundingClientRect();
+      mainWindow.style.transform = prevTransform;
+
+      if (!rect.width || !rect.height) return 1.15;
+      const marginW = isMobile ? 20 : 16;
+      const marginH = isMobile ? 36 : 16;
+      const safeW = Math.max(200, vp.w - marginW);
+      const safeH = Math.max(120, vp.h - marginH);
+      const maxByW = safeW / rect.width;
+      const maxByH = safeH / rect.height;
+      return Math.max(0.65, Math.min(1.15, Number(Math.min(maxByW, maxByH).toFixed(2))));
+    }
+
+    function applyUiScale() {
+      const maxAllowed = getMaxAllowedScale();
+      if (uiScale > maxAllowed) {
+        uiScale = maxAllowed;
+      }
+      mainWindow.style.transformOrigin = "center center";
+      mainWindow.style.transform = "scale(" + uiScale.toFixed(2) + ")";
     }
 
     function applyLayout(instant) {
@@ -3288,7 +3308,14 @@ combined_html = r"""
 
     maxBtn.addEventListener("click", function (e) {
       e.stopPropagation();
-      uiScale = Math.min(1.15, Number((uiScale + 0.08).toFixed(2)));
+      const maxAllowed = getMaxAllowedScale();
+      if (uiScale >= maxAllowed - 0.01) {
+        uiScale = maxAllowed;
+        applyUiScale();
+        showNonBlockingToast("MAX UI Size: " + Math.round(uiScale * 100) + "% (Fits screen!)");
+        return;
+      }
+      uiScale = Math.min(maxAllowed, Number((uiScale + 0.08).toFixed(2)));
       applyUiScale();
       showNonBlockingToast("🔍 UI Size: " + Math.round(uiScale * 100) + "%");
     });
@@ -3444,7 +3471,7 @@ combined_html = r"""
 
     if (switchModeBtn) {
       switchModeBtn.addEventListener("click", function () {
-        setUiMode(cfg.modeName === "desktop" ? "mobile" : "desktop");
+        setUiMode(cfg.modeName === "desktop" ? "mobile" : "desktop", true);
       });
     }
 
@@ -3545,8 +3572,26 @@ combined_html = r"""
     fetchLeaderboardFromSupabase(10).then(renderAllLeaderboards);
   }
 
-  function setUiMode(nextMode) {
-    currentUiMode = nextMode === "mobile" ? "mobile" : "desktop";
+  function detectPreferredMode() {
+    const vpWidth = window.visualViewport && window.visualViewport.width
+      ? window.visualViewport.width
+      : (window.innerWidth || document.documentElement.clientWidth || 1024);
+    const isTouchPhoneUA = /Android|webOS|iPhone|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent || "");
+    if (vpWidth <= 820 || (isTouchPhoneUA && vpWidth <= 960)) {
+      return "mobile";
+    }
+    return "desktop";
+  }
+
+  function setUiMode(nextMode, isManual) {
+    if (isManual) {
+      userManuallySwitchedMode = true;
+    }
+    const targetMode = nextMode === "mobile" ? "mobile" : "desktop";
+    if (targetMode === currentUiMode && document.body.classList.contains("ui-mode-" + targetMode)) {
+      return;
+    }
+    currentUiMode = targetMode;
     desktopGame.pauseIfRunning();
     mobileGame.pauseIfRunning();
 
@@ -3563,27 +3608,22 @@ combined_html = r"""
     }
   }
 
-  window.addEventListener("resize", function () {
+  function syncScreenAwareness() {
+    if (!userManuallySwitchedMode) {
+      setUiMode(detectPreferredMode(), false);
+    }
     desktopGame.applyLayout(true);
     mobileGame.applyLayout(false);
-  });
+  }
+
+  window.addEventListener("resize", syncScreenAwareness);
   window.addEventListener("orientationchange", function () {
-    desktopGame.applyLayout(true);
-    mobileGame.applyLayout(false);
-    setTimeout(function () {
-      desktopGame.applyLayout(true);
-      mobileGame.applyLayout(false);
-    }, 120);
+    syncScreenAwareness();
+    setTimeout(syncScreenAwareness, 120);
   });
   if (window.visualViewport) {
-    window.visualViewport.addEventListener("resize", function () {
-      desktopGame.applyLayout(true);
-      mobileGame.applyLayout(false);
-    });
-    window.visualViewport.addEventListener("scroll", function () {
-      desktopGame.applyLayout(true);
-      mobileGame.applyLayout(false);
-    });
+    window.visualViewport.addEventListener("resize", syncScreenAwareness);
+    window.visualViewport.addEventListener("scroll", syncScreenAwareness);
   }
 
   document.addEventListener("keydown", function (event) {
@@ -3608,6 +3648,7 @@ combined_html = r"""
   desktopGame.syncPrimaryActionLabel();
   mobileGame.syncPrimaryActionLabel();
   refreshAllLeaderboards();
+  setUiMode(detectPreferredMode(), false);
   desktopGame.applyLayout(false);
   mobileGame.applyLayout(false);
 })();
