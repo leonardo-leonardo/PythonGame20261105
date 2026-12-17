@@ -1912,14 +1912,14 @@ combined_html = r"""
           <div class="controls-and-board-row" id="d_controlsAndBoardRow">
             <div class="side-actions" id="d_sideActions">
               <button type="button" class="vista-btn" id="d_startBtn">😊 START</button>
-              <button type="button" class="vista-btn login-remind-glow" id="d_syncBoardBtn">🌐 LOGIN / TOP 10</button>
+              <button type="button" class="vista-btn login-remind-glow" id="d_syncBoardBtn">🌐 LOGIN / ALL SCORES</button>
               <button type="button" class="vista-btn" id="d_helpBtn">❓ HELP</button>
               <button type="button" class="vista-btn" id="d_switchModeBtn">📱 MOBILE MODE</button>
             </div>
 
-            <aside class="win7-right-pane" id="d_win7GlassPane" aria-label="Account Status and Top 10 Leaderboard">
+            <aside class="win7-right-pane" id="d_win7GlassPane" aria-label="Account Status and All Player Scores Leaderboard">
               <div class="win7-pane-header">
-                <span>🪟 Account &amp; Top 10</span>
+                <span>🪟 Account &amp; All Scores</span>
                 <span style="font-size:9px;color:#1b4f82;">Aero 7</span>
               </div>
               <div class="win7-account-card">
@@ -1946,7 +1946,7 @@ combined_html = r"""
                     </span>
                     <span class="win7-account-badge" id="d_win7AccountBadge">Guest Session</span>
                   </div>
-                  <div class="win7-account-detail" id="d_win7AccountDetail">Not signed in · Use LOGIN / TOP 10 to register or sign in.</div>
+                  <div class="win7-account-detail" id="d_win7AccountDetail">Not signed in · Use LOGIN / ALL SCORES to register or sign in.</div>
                 </div>
                 <span class="win7-verified-shield hidden" id="d_win7SignedShield" title="Signed in — account verified">
                   <svg viewBox="0 0 28 32" width="100%" height="100%" aria-hidden="true">
@@ -1969,8 +1969,8 @@ combined_html = r"""
                 </span>
               </div>
               <div class="win7-board-section">
-                <div class="win7-board-title">TOP 10 LEADERBOARD</div>
-                <div class="win7-glass-list" id="d_win7LeaderboardList">Loading Top 10...</div>
+                <div class="win7-board-title">ALL PLAYER SCORES</div>
+                <div class="win7-glass-list" id="d_win7LeaderboardList">Loading all scores...</div>
               </div>
             </aside>
           </div>
@@ -2085,7 +2085,7 @@ combined_html = r"""
             </div>
             <div class="side-actions">
               <button type="button" class="vista-btn" id="m_startBtn">😊 START</button>
-              <button type="button" class="vista-btn login-remind-glow" id="m_syncBoardBtn">🌐 LOGIN / TOP 10</button>
+              <button type="button" class="vista-btn login-remind-glow" id="m_syncBoardBtn">🌐 LOGIN / ALL SCORES</button>
               <button type="button" class="vista-btn" id="m_helpBtn">❓ HELP</button>
               <button type="button" class="vista-btn" id="m_switchModeBtn">🖥️ DESKTOP MODE</button>
             </div>
@@ -2099,9 +2099,9 @@ combined_html = r"""
           </div>
         </div>
 
-        <aside class="win7-right-pane" id="m_win7GlassPane" aria-label="Account Status and Top 10 Leaderboard">
+        <aside class="win7-right-pane" id="m_win7GlassPane" aria-label="Account Status and All Player Scores Leaderboard">
           <div class="win7-pane-header">
-            <span>🪟 Account &amp; Top 10</span>
+            <span>🪟 Account &amp; All Scores</span>
             <span style="font-size:9px;color:#1b4f82;">Aero 7</span>
           </div>
           <div class="win7-account-card">
@@ -2128,7 +2128,7 @@ combined_html = r"""
                 </span>
                 <span class="win7-account-badge" id="m_win7AccountBadge">Guest Session</span>
               </div>
-              <div class="win7-account-detail" id="m_win7AccountDetail">Not signed in · Use LOGIN / TOP 10 to register or sign in.</div>
+              <div class="win7-account-detail" id="m_win7AccountDetail">Not signed in · Use LOGIN / ALL SCORES to register or sign in.</div>
             </div>
             <span class="win7-verified-shield hidden" id="m_win7SignedShield" title="Signed in — account verified">
               <svg viewBox="0 0 28 32" width="100%" height="100%" aria-hidden="true">
@@ -2156,8 +2156,8 @@ combined_html = r"""
             </span>
           </div>
           <div class="win7-board-section">
-            <div class="win7-board-title">TOP 10 LEADERBOARD</div>
-            <div class="win7-glass-list" id="m_win7LeaderboardList">Loading Top 10...</div>
+            <div class="win7-board-title">ALL PLAYER SCORES</div>
+            <div class="win7-glass-list" id="m_win7LeaderboardList">Loading all scores...</div>
           </div>
         </aside>
       </div>
@@ -2273,7 +2273,7 @@ combined_html = r"""
       return "Account: Signed in as " + sessionSync.playerName +
         "\nBest: " + sessionSync.bestScore + " pts · Level " + sessionSync.bestLevel;
     }
-    return "Account: Not signed in (Guest)\nClick LOGIN / TOP 10 to register or sign in";
+    return "Account: Not signed in (Guest)\nClick LOGIN / ALL SCORES to register or sign in";
   }
 
   function renderLeaderboardRowsInto(containerEl, rows, emptyMsg) {
@@ -2297,15 +2297,18 @@ combined_html = r"""
   }
 
   async function fetchLeaderboardFromSupabase(limit) {
-    const lim = limit || 10;
     if (!isSupabaseConfigured()) return [];
     try {
-      const url = SUPABASE_URL + "/rest/v1/leaderboard?select=id,player_name,score,level,device&order=score.desc,level.desc,created_at.desc&limit=" + lim;
+      const limPart = typeof limit === "number" && limit > 0 ? "&limit=" + limit : "";
+      const url = SUPABASE_URL + "/rest/v1/leaderboard?select=id,player_name,score,level,device&order=score.desc,level.desc,created_at.desc" + limPart;
       const res = await fetch(url, { headers: sbHeaders });
       if (!res.ok) return cachedLeaderboardRows || [];
       const rows = await res.json();
-      cachedLeaderboardRows = Array.isArray(rows) ? rows : [];
-      return cachedLeaderboardRows;
+      const list = Array.isArray(rows) ? rows : [];
+      if (!(typeof limit === "number" && limit > 0)) {
+        cachedLeaderboardRows = list;
+      }
+      return list;
     } catch (_) {
       return cachedLeaderboardRows || [];
     }
@@ -2382,7 +2385,7 @@ combined_html = r"""
           detailEl.innerText = "Best: " + sessionSync.bestScore + " pts · Level " + sessionSync.bestLevel;
         } else {
           badgeEl.innerText = "Guest Session";
-          detailEl.innerText = "Not signed in · Use LOGIN / TOP 10 to register or sign in.";
+          detailEl.innerText = "Not signed in · Use LOGIN / ALL SCORES to register or sign in.";
         }
       }
 
@@ -2433,7 +2436,7 @@ combined_html = r"""
     })();
 
     async function refreshRightPaneLeaderboard() {
-      const rows = await fetchLeaderboardFromSupabase(10);
+      const rows = await fetchLeaderboardFromSupabase();
       renderLeaderboardRowsInto(el("win7LeaderboardList"), rows, isMobile ? "No scores yet." : "No cloud scores yet. Finish a game to post!");
       return rows;
     }
@@ -2926,9 +2929,10 @@ combined_html = r"""
       if (scoreVal <= 0) return;
 
       if (cachedLeaderboardRows && cachedLeaderboardRows.length > 0) {
+        const top10Rows = cachedLeaderboardRows.slice(0, 10);
         const currentNameLower = (sessionSync.playerName || "").trim().toLowerCase();
-        for (let i = 0; i < cachedLeaderboardRows.length; i++) {
-          const entry = cachedLeaderboardRows[i];
+        for (let i = 0; i < top10Rows.length; i++) {
+          const entry = top10Rows[i];
           const entryName = String(entry.player_name || "Player");
           const entryScore = Number(entry.score) || 0;
           const entryKey = (entry.id != null ? String(entry.id) : entryName.toLowerCase() + "_" + entryScore);
@@ -2936,7 +2940,7 @@ combined_html = r"""
 
           if (!isSelf && scoreVal > entryScore && !passedPlayerKeysThisRun[entryKey]) {
             passedPlayerKeysThisRun[entryKey] = true;
-            showNonBlockingToast("🏆 Passed " + entryName + " (" + entryScore + " pts) on Top 10!");
+            showNonBlockingToast("🏆 Passed #" + (i + 1) + " " + entryName + " (" + entryScore + " pts) on Top 10!");
           }
         }
       }
@@ -3392,9 +3396,9 @@ combined_html = r"""
           '</div>' +
         '</div>' +
         '<div id="' + pfx + 'syncStatusText" style="font-size:9.5px;margin-top:5px;color:#16487d;"></div>' +
-        '<div class="leaderboard-box" id="' + pfx + 'lbListBox">Loading Top 10...</div>';
+        '<div class="leaderboard-box" id="' + pfx + 'lbListBox">Loading all scores...</div>';
 
-      showPopup("🌐 Player Login / Register & Top 10", leadPrompt, "Close", extraHtml);
+      showPopup("🌐 Player Login / Register & All Scores", leadPrompt, "Close", extraHtml);
 
       const regBtn = document.getElementById(pfx + "tabRegisterBtn");
       const logBtn = document.getElementById(pfx + "tabLoginBtn");
@@ -3451,10 +3455,10 @@ combined_html = r"""
           : await loginPlayerAccount(nameVal, passVal);
 
         statusEl.innerText = res.message;
-        renderRows(await fetchLeaderboardFromSupabase(10));
+        renderRows(await fetchLeaderboardFromSupabase());
       });
 
-      fetchLeaderboardFromSupabase(10).then(renderRows);
+      fetchLeaderboardFromSupabase().then(renderRows);
     }
 
     syncBoardBtn.addEventListener("click", openAccountAndLeaderboardModal);
@@ -3464,7 +3468,7 @@ combined_html = r"""
       setGameRunningState(false, wasRunning);
       showPopup(
         "📖 How to Play Tetris",
-        "1. Position and rotate falling blocks to form complete horizontal lines.\n2. Completed lines clear instantly and award points.\n3. Survive every 30 seconds to earn +30 bonus points!\n4. Every 500 points increases level and speed.\n5. Use − / □ in the title bar to shrink or grow the UI, and Register/Log In under LOGIN / TOP 10 to save progress.",
+        "1. Position and rotate falling blocks to form complete horizontal lines.\n2. Completed lines clear instantly and award points.\n3. Survive every 30 seconds to earn +30 bonus points!\n4. Every 500 points increases level and speed.\n5. Use − / □ in the title bar to shrink or grow the UI, and Register/Log In under LOGIN / ALL SCORES to save progress.",
         "Got it!"
       );
     });
@@ -3569,7 +3573,7 @@ combined_html = r"""
   }
 
   function refreshAllLeaderboards() {
-    fetchLeaderboardFromSupabase(10).then(renderAllLeaderboards);
+    fetchLeaderboardFromSupabase().then(renderAllLeaderboards);
   }
 
   function detectPreferredMode() {
