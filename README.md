@@ -1,2 +1,2 @@
-# PythonGame20261105
-<img width="612" height="1074" alt="image" src="https://github.com/user-attachments/assets/770dee6c-f7b7-4c16-8cd7-b61328ec048a" />
+<img width="1503" height="1141" alt="image" src="https://github.com/user-attachments/assets/bb54cc1d-ae28-4898-86d8-1e516edb9fcc" />
+<img width="547" height="883" alt="image" src="https://github.com/user-attachments/assets/3b576912-1ea9-42c6-bb5a-4a982a4c72dc" />
