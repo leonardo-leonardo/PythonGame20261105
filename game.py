@@ -150,6 +150,7 @@ combined_html = r"""
     flex-shrink: 0;
     transition: width 0.2s cubic-bezier(0.22, 1, 0.36, 1),
                 height 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
                 box-shadow 0.2s ease;
   }
 
@@ -216,10 +217,27 @@ combined_html = r"""
     font-size: 9px;
     font-family: 'Segoe UI', sans-serif;
     color: #0b2542;
-    cursor: default;
+    cursor: pointer;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
     user-select: none;
     flex-shrink: 0;
+    transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1),
+                box-shadow 0.12s ease,
+                background 0.14s ease,
+                border-color 0.14s ease;
+  }
+
+  #desktopModeContainer .vista-ctrl-btn:hover {
+    background: linear-gradient(to bottom, #fffdf0 0%, #fff2ad 45%, #ffcf24 48%, #f59c00 86%, #ffe078 100%);
+    border-color: #d48800;
+    color: #071324;
+  }
+
+  #desktopModeContainer .vista-ctrl-btn:active {
+    background: linear-gradient(to bottom, #ffe678 0%, #f5b800 48%, #d98200 86%, #f09c00 100%);
+    border-color: #b56b00;
+    color: #071324;
+    transform: scale(0.92, 0.88);
   }
 
   #desktopModeContainer .window-body {
@@ -961,7 +979,7 @@ combined_html = r"""
     transform-origin: center center;
     transition: width 0.26s cubic-bezier(0.22, 1, 0.36, 1),
                 max-width 0.26s cubic-bezier(0.22, 1, 0.36, 1),
-                transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
                 opacity 0.2s ease,
                 box-shadow 0.24s ease;
   }
@@ -1777,8 +1795,8 @@ combined_html = r"""
           <img class="window-title-icon" src="https://raw.githubusercontent.com/leonardo-leonardo/PythonGame20261105/refs/heads/main/Tetris%20Game.png" alt=""> Tetris - Windows Vista Aero Edition
         </div>
         <div class="window-controls">
-          <div class="vista-ctrl-btn" id="d_minBtn" title="Minimize">🗕</div>
-          <div class="vista-ctrl-btn" id="d_maxBtn" title="Maximize">🗖</div>
+          <div class="vista-ctrl-btn" id="d_minBtn" title="Shrink UI">🗕</div>
+          <div class="vista-ctrl-btn" id="d_maxBtn" title="Grow UI">🗖</div>
           <div class="vista-ctrl-btn close" id="d_closeBtn" title="Close">✕</div>
         </div>
       </div>
@@ -1947,8 +1965,8 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
         <span>🪟</span> Tetris - Windows Vista Aero Edition
       </div>
       <div class="window-controls">
-        <div class="vista-ctrl-btn" id="m_minBtn" title="Minimize">🗕</div>
-        <div class="vista-ctrl-btn" id="m_maxBtn" title="Maximize">🗖</div>
+        <div class="vista-ctrl-btn" id="m_minBtn" title="Shrink UI">🗕</div>
+        <div class="vista-ctrl-btn" id="m_maxBtn" title="Grow UI">🗖</div>
         <div class="vista-ctrl-btn close" id="m_closeBtn" title="Close">✕</div>
       </div>
     </div>
@@ -3070,8 +3088,13 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
       }, duration || 260);
     }
 
-    let isExpanded = false;
+    let uiScale = 1;
     let liveResizeTimer = null;
+
+    function applyUiScale() {
+      mainWindow.style.transformOrigin = "center center";
+      mainWindow.style.transform = "scale(" + uiScale.toFixed(2) + ")";
+    }
 
     function getViewportSize() {
       const vv = window.visualViewport;
@@ -3098,21 +3121,8 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
         const availW = Math.max(180, vp.w - outerGap * 2);
         const availH = Math.max(96, vp.h - outerGap * 2);
 
-        if (mainWindow.classList.contains("minimized")) {
-          mainWindow.style.width = Math.min(availW, 400) + "px";
-          mainWindow.style.height = "26px";
-          if (instant) {
-            requestAnimationFrame(function () { mainWindow.classList.remove("resizing-live"); });
-          }
-          return;
-        }
-
-        const wFactor = isExpanded ? 0.97 : 0.76;
-        const hFactor = isExpanded ? 0.97 : 0.80;
-        const maxInitialW = isExpanded ? 1240 : 760;
-
-        const winW = Math.max(420, Math.min(availW, maxInitialW, Math.floor(availW * wFactor)));
-        const winH = Math.max(96, Math.min(availH, Math.floor(availH * hFactor)));
+        const winW = Math.max(420, Math.min(availW, 760, Math.floor(availW * 0.76)));
+        const winH = Math.max(96, Math.min(availH, Math.floor(availH * 0.80)));
 
         mainWindow.style.width = winW + "px";
         mainWindow.style.height = winH + "px";
@@ -3134,6 +3144,7 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
           hintEl.style.display = innerH < 235 ? "none" : "";
         }
 
+        applyUiScale();
         draw();
 
         if (instant) {
@@ -3143,58 +3154,39 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
           }, 60);
         }
       } else {
+        applyUiScale();
         draw();
       }
     }
 
-    if (isMobile) {
-      minBtn.addEventListener("click", function (e) {
-        e.stopPropagation();
-        if (mainWindow.classList.contains("minimized")) {
-          mainWindow.classList.remove("minimized");
-          triggerAnim("expanding", 260);
-          setTimeout(draw, 270);
-          return;
-        }
-        if (isRunning) {
-          setGameRunningState(false, true);
-        }
-        triggerAnim("minimizing", 240);
-        setTimeout(function () {
-          mainWindow.classList.add("minimized");
-          mainWindow.classList.remove("minimizing");
-        }, 235);
-      });
+    minBtn.style.cursor = "pointer";
+    maxBtn.style.cursor = "pointer";
+    closeBtn.style.cursor = "pointer";
 
-      maxBtn.addEventListener("click", function (e) {
-        e.stopPropagation();
-        if (mainWindow.classList.contains("minimized")) {
-          mainWindow.classList.remove("minimized");
-        }
-        const isNowMax = mainWindow.classList.toggle("maximized");
-        maxBtn.innerText = isNowMax ? "❐" : "🗖";
-        triggerAnim("expanding", 260);
-        setTimeout(draw, 275);
-      });
+    minBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      uiScale = Math.max(0.65, Number((uiScale - 0.08).toFixed(2)));
+      applyUiScale();
+      showNonBlockingToast("🔎 UI Size: " + Math.round(uiScale * 100) + "%");
+    });
 
-      closeBtn.addEventListener("click", function (e) {
-        e.stopPropagation();
-        setGameRunningState(false, false);
-        mainWindow.classList.remove("minimized");
-        showPopup(
-          "🪟 Exit Tetris?",
-          "Closing Tetris will reset your current score and board. Start a fresh session?",
-          "Reset Board"
-        );
-      });
-    } else {
-      maxBtn.addEventListener("click", function (e) {
-        e.stopPropagation();
-        isExpanded = !isExpanded;
-        maxBtn.innerText = isExpanded ? "❐" : "🗖";
-        applyLayout(false);
-      });
-    }
+    maxBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      uiScale = Math.min(1.15, Number((uiScale + 0.08).toFixed(2)));
+      applyUiScale();
+      showNonBlockingToast("🔍 UI Size: " + Math.round(uiScale * 100) + "%");
+    });
+
+    closeBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      const wasRunning = isRunning;
+      setGameRunningState(false, wasRunning);
+      showPopup(
+        "🪟 Wait — Don't Exit!",
+        "Please don't exit the game! Your Tetris board is still waiting right here for you.",
+        "Keep Playing"
+      );
+    });
 
     function bindPlayfulOrb(id, actionFn) {
       const orb = el(id);
