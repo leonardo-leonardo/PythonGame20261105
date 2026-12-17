@@ -88,6 +88,79 @@ combined_html = r"""
   }
 
   /* =========================================================================
+     WINDOWS 7 AERO GLASS CAPTION BUTTONS (Shared: Desktop + Mobile)
+     ========================================================================= */
+  .win7-aero-controls {
+    display: flex;
+    gap: 0;
+    align-items: stretch;
+    border-radius: 0 0 4px 4px;
+    overflow: hidden;
+    border: 1px solid rgba(25, 45, 70, 0.72);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
+    flex-shrink: 0;
+    height: 18px;
+  }
+
+  .win7-ctrl-btn {
+    border: none;
+    border-right: 1px solid rgba(255, 255, 255, 0.45);
+    padding: 0;
+    margin: 0;
+    width: 26px;
+    height: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    position: relative;
+    background: linear-gradient(
+      180deg,
+      rgba(220, 232, 244, 0.92) 0%,
+      rgba(162, 184, 206, 0.85) 48%,
+      rgba(68, 96, 130, 0.88) 50%,
+      rgba(48, 76, 110, 0.94) 100%
+    );
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    transition: filter 0.12s ease, box-shadow 0.12s ease;
+  }
+
+  .win7-ctrl-btn:last-child {
+    border-right: none;
+  }
+
+  .win7-ctrl-btn:hover {
+    filter: brightness(1.18);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 0 6px rgba(120, 205, 255, 0.8);
+  }
+
+  .win7-ctrl-btn:active {
+    filter: brightness(0.92);
+  }
+
+  .win7-close-btn {
+    width: 38px;
+    background: linear-gradient(
+      180deg,
+      rgba(242, 152, 140, 0.95) 0%,
+      rgba(218, 98, 82, 0.92) 48%,
+      rgba(182, 52, 36, 0.95) 50%,
+      rgba(148, 38, 24, 0.98) 100%
+    );
+  }
+
+  .win7-close-btn:hover {
+    background: linear-gradient(
+      180deg,
+      rgba(255, 168, 156, 0.98) 0%,
+      rgba(235, 82, 62, 0.96) 48%,
+      rgba(210, 42, 24, 0.98) 50%,
+      rgba(176, 30, 16, 1) 100%
+    );
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 0 8px rgba(255, 95, 75, 0.85);
+  }
+
+  /* =========================================================================
      DESKTOP VERSION STYLES (Scoped under #desktopModeContainer)
      ========================================================================= */
   #desktopModeContainer .aero-stage {
@@ -196,48 +269,6 @@ combined_html = r"""
     height: 14px;
     object-fit: contain;
     flex-shrink: 0;
-  }
-
-  #desktopModeContainer .window-controls {
-    display: flex;
-    gap: 3px;
-    align-items: center;
-    flex-shrink: 0;
-  }
-
-  #desktopModeContainer .vista-ctrl-btn {
-    width: 22px;
-    height: 16px;
-    background: linear-gradient(to bottom, #f7fbff 0%, #cce5fc 55%, #8ec2f2 100%);
-    border: 1px solid #4585c4;
-    border-radius: 2px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 9px;
-    font-family: 'Segoe UI', sans-serif;
-    color: #0b2542;
-    cursor: pointer;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
-    user-select: none;
-    flex-shrink: 0;
-    transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1),
-                box-shadow 0.12s ease,
-                background 0.14s ease,
-                border-color 0.14s ease;
-  }
-
-  #desktopModeContainer .vista-ctrl-btn:hover {
-    background: linear-gradient(to bottom, #fffdf0 0%, #fff2ad 45%, #ffcf24 48%, #f59c00 86%, #ffe078 100%);
-    border-color: #d48800;
-    color: #071324;
-  }
-
-  #desktopModeContainer .vista-ctrl-btn:active {
-    background: linear-gradient(to bottom, #ffe678 0%, #f5b800 48%, #d98200 86%, #f09c00 100%);
-    border-color: #b56b00;
-    color: #071324;
-    transform: scale(0.92, 0.88);
   }
 
   #desktopModeContainer .window-body {
@@ -1042,51 +1073,6 @@ combined_html = r"""
     flex: 1 1 auto;
   }
 
-  #mobileModeContainer .window-controls {
-    display: flex;
-    gap: 3px;
-    align-items: center;
-    flex-shrink: 0;
-  }
-
-  #mobileModeContainer .vista-ctrl-btn {
-    width: 22px;
-    height: 16px;
-    background: linear-gradient(to bottom, #f7fbff 0%, #cce5fc 55%, #8ec2f2 100%);
-    border: 1px solid #4585c4;
-    border-radius: 2px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 9px;
-    font-family: 'Segoe UI', sans-serif;
-    color: #0b2542;
-    cursor: pointer;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
-    text-shadow: none;
-    user-select: none;
-    flex-shrink: 0;
-    transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1),
-                box-shadow 0.12s ease,
-                background 0.14s ease,
-                border-color 0.14s ease;
-  }
-
-  #mobileModeContainer .vista-ctrl-btn:hover {
-    background: linear-gradient(to bottom, #fffdf0 0%, #fff2ad 45%, #ffcf24 48%, #f59c00 86%, #ffe078 100%);
-    border-color: #d48800;
-    color: #071324;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
-  }
-
-  #mobileModeContainer .vista-ctrl-btn:active {
-    background: linear-gradient(to bottom, #ffe678 0%, #f5b800 48%, #d98200 86%, #f09c00 100%);
-    border-color: #b56b00;
-    color: #071324;
-    transform: scale(0.92, 0.88);
-    box-shadow: inset 0 2px 4px rgba(120, 62, 0, 0.45);
-  }
-
   #mobileModeContainer .window-body {
     padding: 8px 9px;
     display: flex;
@@ -1794,10 +1780,22 @@ combined_html = r"""
         <div class="window-title">
           <img class="window-title-icon" src="https://raw.githubusercontent.com/leonardo-leonardo/PythonGame20261105/refs/heads/main/Tetris%20Game.png" alt=""> Tetris - Windows Vista Aero Edition
         </div>
-        <div class="window-controls">
-          <div class="vista-ctrl-btn" id="d_minBtn" title="Shrink UI">🗕</div>
-          <div class="vista-ctrl-btn" id="d_maxBtn" title="Grow UI">🗖</div>
-          <div class="vista-ctrl-btn close" id="d_closeBtn" title="Close">✕</div>
+        <div class="window-controls win7-aero-controls">
+          <button type="button" class="win7-ctrl-btn win7-min-btn" id="d_minBtn" title="Shrink UI" aria-label="Shrink UI">
+            <svg viewBox="0 0 12 10" width="11" height="9" aria-hidden="true">
+              <rect x="1.5" y="6" width="9" height="2.2" rx="0.4" fill="#ffffff" stroke="#1b2d42" stroke-width="0.9"/>
+            </svg>
+          </button>
+          <button type="button" class="win7-ctrl-btn win7-max-btn" id="d_maxBtn" title="Grow UI" aria-label="Grow UI">
+            <svg viewBox="0 0 12 10" width="11" height="9" aria-hidden="true">
+              <path d="M1.5 1.2h9v7.6h-9z M2.9 3.6v3.8h6.2V3.6z" fill="#ffffff" fill-rule="evenodd" stroke="#1b2d42" stroke-width="0.85" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <button type="button" class="win7-ctrl-btn win7-close-btn" id="d_closeBtn" title="Close" aria-label="Close">
+            <svg viewBox="0 0 12 10" width="11" height="9" aria-hidden="true">
+              <path d="M2.2 1.4 L4.1 1.4 L6 3.7 L7.9 1.4 L9.8 1.4 L7.1 5 L9.8 8.6 L7.9 8.6 L6 6.3 L4.1 8.6 L2.2 8.6 L4.9 5 Z" fill="#ffffff" stroke="#451212" stroke-width="0.85" stroke-linejoin="round"/>
+            </svg>
+          </button>
         </div>
       </div>
 
@@ -1901,7 +1899,9 @@ combined_html = r"""
             <div class="dialog-content">
               <div class="dialog-icon" id="d_popupIcon">🌟</div>
               <p id="d_popupMessage" style="margin:0;white-space:pre-line;">Hey there! Ready to play some Tetris?
-Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sign in with your Name & Password.</p>
+• Click − to make the UI smaller, or □ to make it slightly bigger!
+• Use MOBILE / DESKTOP MODE under HELP to switch layouts anytime.
+• Survive every 30 seconds for +30 bonus points!</p>
               <div id="d_extraModalArea"></div>
             </div>
             <div class="dialog-footer" id="d_dialogFooter">
@@ -1964,10 +1964,22 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
       <div class="window-title">
         <span>🪟</span> Tetris - Windows Vista Aero Edition
       </div>
-      <div class="window-controls">
-        <div class="vista-ctrl-btn" id="m_minBtn" title="Shrink UI">🗕</div>
-        <div class="vista-ctrl-btn" id="m_maxBtn" title="Grow UI">🗖</div>
-        <div class="vista-ctrl-btn close" id="m_closeBtn" title="Close">✕</div>
+      <div class="window-controls win7-aero-controls">
+        <button type="button" class="win7-ctrl-btn win7-min-btn" id="m_minBtn" title="Shrink UI" aria-label="Shrink UI">
+          <svg viewBox="0 0 12 10" width="11" height="9" aria-hidden="true">
+            <rect x="1.5" y="6" width="9" height="2.2" rx="0.4" fill="#ffffff" stroke="#1b2d42" stroke-width="0.9"/>
+          </svg>
+        </button>
+        <button type="button" class="win7-ctrl-btn win7-max-btn" id="m_maxBtn" title="Grow UI" aria-label="Grow UI">
+          <svg viewBox="0 0 12 10" width="11" height="9" aria-hidden="true">
+            <path d="M1.5 1.2h9v7.6h-9z M2.9 3.6v3.8h6.2V3.6z" fill="#ffffff" fill-rule="evenodd" stroke="#1b2d42" stroke-width="0.85" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <button type="button" class="win7-ctrl-btn win7-close-btn" id="m_closeBtn" title="Close" aria-label="Close">
+          <svg viewBox="0 0 12 10" width="11" height="9" aria-hidden="true">
+            <path d="M2.2 1.4 L4.1 1.4 L6 3.7 L7.9 1.4 L9.8 1.4 L7.1 5 L9.8 8.6 L7.9 8.6 L6 6.3 L4.1 8.6 L2.2 8.6 L4.9 5 Z" fill="#ffffff" stroke="#451212" stroke-width="0.85" stroke-linejoin="round"/>
+          </svg>
+        </button>
       </div>
     </div>
 
@@ -2073,7 +2085,9 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
           <div class="dialog-content">
             <div class="dialog-icon" id="m_popupIcon">🌟</div>
             <p id="m_popupMessage" style="margin:0;white-space:pre-line;">Hey there! Ready to play some Tetris?
-Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sign in with your Name & Password.</p>
+• Click − to make the UI smaller, or □ to make it slightly bigger!
+• Use MOBILE / DESKTOP MODE under HELP to switch layouts anytime.
+• Survive every 30 seconds for +30 bonus points!</p>
             <div id="m_extraModalArea"></div>
           </div>
           <div class="dialog-footer" id="m_dialogFooter">
@@ -2785,6 +2799,7 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
     }
 
     let dropCounter = 0;
+    let survivalCounter = 0;
     let dropInterval = 900;
     let lastTime = 0;
     let isRunning = false;
@@ -2938,6 +2953,7 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
       player.level = 1;
       player.squashX = 1;
       player.squashY = 1;
+      survivalCounter = 0;
       updateScore();
       draw();
     }
@@ -3024,6 +3040,27 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
       if (dropCounter > dropInterval) {
         playerDrop();
       }
+
+      survivalCounter += deltaTime;
+      if (survivalCounter >= 30000) {
+        survivalCounter -= 30000;
+        const prevLevel = player.level;
+        player.score += 30;
+        player.level = Math.floor(player.score / 500) + 1;
+        updateScore();
+        triggerScoreAnim("scoreBox", "score", "+30s SURVIVE!");
+        if (player.level > prevLevel) {
+          setTimeout(function () {
+            triggerScoreAnim("levelBox", "level", "LEVEL UP!");
+          }, 140);
+        }
+        showNonBlockingToast("⏱️ Survived 30s! +30 bonus points!");
+        if (sessionSync.loggedIn && (player.score > sessionSync.bestScore || player.level > sessionSync.bestLevel)) {
+          upsertProfileToSupabase(player.score, player.level);
+        }
+        checkLiveMilestones(player.score, player.level);
+      }
+
       draw();
       requestAnimationFrame(update);
     }
@@ -3158,10 +3195,6 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
         draw();
       }
     }
-
-    minBtn.style.cursor = "pointer";
-    maxBtn.style.cursor = "pointer";
-    closeBtn.style.cursor = "pointer";
 
     minBtn.addEventListener("click", function (e) {
       e.stopPropagation();
@@ -3321,7 +3354,7 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
       setGameRunningState(false, wasRunning);
       showPopup(
         "📖 How to Play Tetris",
-        "1. Position and rotate falling blocks to form complete horizontal lines.\n2. Completed lines clear instantly and award points.\n3. Every 500 points increases level and speed!\n4. Register or Log In with Name & Password under LOGIN / TOP 10 to save progress.",
+        "1. Position and rotate falling blocks to form complete horizontal lines.\n2. Completed lines clear instantly and award points.\n3. Survive every 30 seconds to earn +30 bonus points!\n4. Every 500 points increases level and speed.\n5. Use − / □ in the title bar to shrink or grow the UI, and Register/Log In under LOGIN / TOP 10 to save progress.",
         "Got it!"
       );
     });
