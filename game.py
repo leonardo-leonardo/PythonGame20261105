@@ -78,10 +78,10 @@ combined_html = r"""
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: flex-start;
+    justify-content: center;
     width: 100vw;
     height: 100dvh;
-    padding: 4px 8px 8px 8px;
+    padding: 8px;
     background: radial-gradient(ellipse at 25% 15%, rgba(45, 125, 210, 0.35) 0%, transparent 55%),
                 radial-gradient(ellipse at 80% 85%, rgba(20, 145, 185, 0.25) 0%, transparent 50%),
                 radial-gradient(ellipse at 50% 35%, #173559 0%, #0b1a30 58%, #040a14 100%);
@@ -1018,7 +1018,7 @@ combined_html = r"""
     max-width: 98vw;
     position: relative;
     overflow: hidden;
-    transform-origin: top center;
+    transform-origin: center center;
     transition: width 0.26s cubic-bezier(0.22, 1, 0.36, 1),
                 max-width 0.26s cubic-bezier(0.22, 1, 0.36, 1),
                 transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
@@ -3140,7 +3140,7 @@ combined_html = r"""
     let liveResizeTimer = null;
 
     function applyUiScale() {
-      mainWindow.style.transformOrigin = isMobile ? "top center" : "center center";
+      mainWindow.style.transformOrigin = "center center";
       mainWindow.style.transform = "scale(" + uiScale.toFixed(2) + ")";
     }
 
