@@ -64,49 +64,6 @@ combined_html = r"""
     touch-action: manipulation;
   }
 
-  /* Mode Switcher Floating Aero Bar */
-  .mode-switcher-bar {
-    position: fixed;
-    top: 6px;
-    right: 10px;
-    z-index: 99999;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    background: linear-gradient(180deg, rgba(235, 247, 255, 0.92) 0%, rgba(168, 208, 246, 0.88) 100%);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.95);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(27, 88, 158, 0.7);
-    border-radius: 999px;
-    padding: 3px 6px;
-  }
-
-  .mode-switch-btn {
-    border: 1px solid #246bb8;
-    border-radius: 999px;
-    background: linear-gradient(180deg, #c6e8ff 0%, #86cbfc 46%, #459cf0 86%, #74bffa 100%);
-    color: #06182e;
-    font-family: 'Segoe UI', Tahoma, sans-serif;
-    font-size: 11px;
-    font-weight: 700;
-    padding: 3px 10px;
-    cursor: pointer;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
-    transition: transform 0.12s ease, background 0.14s ease;
-    white-space: nowrap;
-  }
-
-  .mode-switch-btn:hover {
-    background: linear-gradient(to bottom, #fffdf0 0%, #fff2ad 45%, #ffcf24 48%, #f59c00 86%, #ffe078 100%);
-    border-color: #c77b00;
-    transform: translateY(-0.5px);
-  }
-
-  .mode-switch-btn:active {
-    transform: translateY(1px);
-  }
-
   .mode-container {
     display: none;
     width: 100%;
@@ -354,7 +311,7 @@ combined_html = r"""
     display: flex;
     flex-direction: column;
     flex: 1 1 0;
-    gap: 6px;
+    gap: 5px;
     min-width: 0;
     min-height: 0;
     overflow: hidden;
@@ -363,7 +320,7 @@ combined_html = r"""
   #desktopModeContainer .side-actions {
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    gap: 4px;
     flex-shrink: 0;
   }
 
@@ -608,10 +565,10 @@ combined_html = r"""
       inset 0 1px 0 rgba(255, 255, 255, 0.88);
     color: #06182e;
     font-family: 'Segoe UI', Tahoma, sans-serif;
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 600;
     letter-spacing: 0.1px;
-    padding: 6px 9px;
+    padding: 4px 9px;
     cursor: pointer;
     width: 100%;
     text-align: center;
@@ -1193,7 +1150,7 @@ combined_html = r"""
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
-    gap: 6px;
+    gap: 5px;
     width: 126px;
     flex-shrink: 0;
   }
@@ -1202,7 +1159,7 @@ combined_html = r"""
     display: flex;
     flex-direction: column;
     width: 100%;
-    gap: 5px;
+    gap: 4px;
     margin-top: 0;
   }
 
@@ -1358,11 +1315,11 @@ combined_html = r"""
     background: linear-gradient(to bottom, #f2f9ff 0%, #cde6fc 55%, #a3cef8 100%);
     border: 1px solid #3576b8;
     border-radius: 6px;
-    padding: 5px 6px;
+    padding: 4px 6px;
     box-shadow:
       0 5px 10px rgba(12, 46, 88, 0.22),
       inset 0 1px 0 rgba(255, 255, 255, 0.95);
-    margin-bottom: 5px;
+    margin-bottom: 4px;
     position: relative;
     overflow: visible;
   }
@@ -1426,7 +1383,7 @@ combined_html = r"""
   }
 
   #mobileModeContainer .stat-value {
-    font-size: 15px;
+    font-size: 14.5px;
     font-weight: 700;
     color: #092c54;
     text-align: center;
@@ -1439,7 +1396,7 @@ combined_html = r"""
     font-size: 7.8px;
     color: #16487d;
     text-align: center;
-    margin-top: 2px;
+    margin-top: 1px;
     font-weight: 600;
     cursor: default;
   }
@@ -1459,10 +1416,10 @@ combined_html = r"""
       inset 0 1px 0 rgba(255, 255, 255, 0.88);
     color: #06182e;
     font-family: 'Segoe UI', Tahoma, sans-serif;
-    font-size: 10px;
+    font-size: 9.5px;
     font-weight: 600;
     letter-spacing: -0.1px;
-    padding: 5.5px 4px;
+    padding: 4.5px 4px;
     cursor: pointer;
     width: 100%;
     text-align: center;
@@ -1476,10 +1433,11 @@ combined_html = r"""
     overflow: hidden;
   }
 
-  #mobileModeContainer #m_syncBoardBtn {
-    font-size: 9.5px;
-    padding: 5.5px 3px;
-    letter-spacing: -0.2px;
+  #mobileModeContainer #m_syncBoardBtn,
+  #mobileModeContainer #m_switchModeBtn {
+    font-size: 9px;
+    padding: 4.5px 3px;
+    letter-spacing: -0.25px;
   }
 
   #mobileModeContainer .vista-btn::before {
@@ -1806,10 +1764,6 @@ combined_html = r"""
 </head>
 <body class="ui-mode-desktop">
 
-<div class="mode-switcher-bar" id="modeSwitcherBar">
-  <button type="button" class="mode-switch-btn" id="toggleUiModeBtn">📱 Switch to Mobile</button>
-</div>
-
 <!-- =========================================================================
      DESKTOP VERSION WRAPPER
      ========================================================================= -->
@@ -1861,6 +1815,7 @@ combined_html = r"""
               <button type="button" class="vista-btn" id="d_startBtn">😊 START</button>
               <button type="button" class="vista-btn login-remind-glow" id="d_syncBoardBtn">🌐 LOGIN / TOP 10</button>
               <button type="button" class="vista-btn" id="d_helpBtn">❓ HELP</button>
+              <button type="button" class="vista-btn" id="d_switchModeBtn">📱 MOBILE MODE</button>
             </div>
 
             <aside class="win7-right-pane" id="d_win7GlassPane" aria-label="Account Status and Top 10 Leaderboard">
@@ -2019,6 +1974,7 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
               <button type="button" class="vista-btn" id="m_startBtn">😊 START</button>
               <button type="button" class="vista-btn login-remind-glow" id="m_syncBoardBtn">🌐 LOGIN / TOP 10</button>
               <button type="button" class="vista-btn" id="m_helpBtn">❓ HELP</button>
+              <button type="button" class="vista-btn" id="m_switchModeBtn">🖥️ DESKTOP MODE</button>
             </div>
           </div>
           <div class="controls-hint">
@@ -2818,6 +2774,7 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
     const startBtn = el("startBtn");
     const syncBoardBtn = el("syncBoardBtn");
     const helpBtn = el("helpBtn");
+    const switchModeBtn = el("switchModeBtn");
     const popupCancelBtn = el("popupCancelBtn");
 
     function hasResumableRun() {
@@ -3377,6 +3334,12 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
       );
     });
 
+    if (switchModeBtn) {
+      switchModeBtn.addEventListener("click", function () {
+        setUiMode(cfg.modeName === "desktop" ? "mobile" : "desktop");
+      });
+    }
+
     popupCancelBtn.addEventListener("click", function () {
       const title = el("dialogTitle").innerText;
       hidePopup();
@@ -3474,8 +3437,6 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
     fetchLeaderboardFromSupabase(10).then(renderAllLeaderboards);
   }
 
-  const toggleUiModeBtn = document.getElementById("toggleUiModeBtn");
-
   function setUiMode(nextMode) {
     currentUiMode = nextMode === "mobile" ? "mobile" : "desktop";
     desktopGame.pauseIfRunning();
@@ -3484,21 +3445,15 @@ Click Continue to look around, or open LOGIN / TOP 10 anytime to register or sig
     if (currentUiMode === "mobile") {
       document.body.classList.remove("ui-mode-desktop");
       document.body.classList.add("ui-mode-mobile");
-      toggleUiModeBtn.innerText = "🖥️ Switch to Desktop";
       mobileGame.applyLayout(false);
       mobileGame.draw();
     } else {
       document.body.classList.remove("ui-mode-mobile");
       document.body.classList.add("ui-mode-desktop");
-      toggleUiModeBtn.innerText = "📱 Switch to Mobile";
       desktopGame.applyLayout(false);
       desktopGame.draw();
     }
   }
-
-  toggleUiModeBtn.addEventListener("click", function () {
-    setUiMode(currentUiMode === "desktop" ? "mobile" : "desktop");
-  });
 
   window.addEventListener("resize", function () {
     desktopGame.applyLayout(true);
