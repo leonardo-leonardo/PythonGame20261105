@@ -78,10 +78,10 @@ combined_html = r"""
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     width: 100vw;
     height: 100dvh;
-    padding: 8px;
+    padding: 4px 8px 8px 8px;
     background: radial-gradient(ellipse at 25% 15%, rgba(45, 125, 210, 0.35) 0%, transparent 55%),
                 radial-gradient(ellipse at 80% 85%, rgba(20, 145, 185, 0.25) 0%, transparent 50%),
                 radial-gradient(ellipse at 50% 35%, #173559 0%, #0b1a30 58%, #040a14 100%);
@@ -94,20 +94,22 @@ combined_html = r"""
     display: flex;
     gap: 0;
     align-items: stretch;
-    border-radius: 0 0 4px 4px;
+    border-radius: 0 0 5px 5px;
     overflow: hidden;
-    border: 1px solid rgba(25, 45, 70, 0.72);
-    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
+    border: 1px solid rgba(15, 32, 54, 0.78);
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.72),
+      0 2px 5px rgba(4, 18, 38, 0.32);
     flex-shrink: 0;
-    height: 18px;
+    height: 20px;
   }
 
   .win7-ctrl-btn {
     border: none;
-    border-right: 1px solid rgba(255, 255, 255, 0.45);
+    border-right: 1px solid rgba(255, 255, 255, 0.55);
     padding: 0;
     margin: 0;
-    width: 26px;
+    width: 30px;
     height: 100%;
     display: inline-flex;
     align-items: center;
@@ -116,12 +118,15 @@ combined_html = r"""
     position: relative;
     background: linear-gradient(
       180deg,
-      rgba(220, 232, 244, 0.92) 0%,
-      rgba(162, 184, 206, 0.85) 48%,
-      rgba(68, 96, 130, 0.88) 50%,
-      rgba(48, 76, 110, 0.94) 100%
+      rgba(235, 244, 255, 0.96) 0%,
+      rgba(182, 204, 226, 0.90) 47%,
+      rgba(82, 114, 148, 0.92) 50%,
+      rgba(56, 86, 122, 0.96) 82%,
+      rgba(104, 140, 178, 0.92) 100%
     );
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.92),
+      inset 0 -1px 2px rgba(255, 255, 255, 0.25);
     transition: filter 0.12s ease, box-shadow 0.12s ease;
   }
 
@@ -131,33 +136,39 @@ combined_html = r"""
 
   .win7-ctrl-btn:hover {
     filter: brightness(1.18);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 0 6px rgba(120, 205, 255, 0.8);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.98),
+      0 0 8px rgba(130, 212, 255, 0.9);
   }
 
   .win7-ctrl-btn:active {
-    filter: brightness(0.92);
+    filter: brightness(0.9);
   }
 
   .win7-close-btn {
-    width: 38px;
+    width: 44px;
     background: linear-gradient(
       180deg,
-      rgba(242, 152, 140, 0.95) 0%,
-      rgba(218, 98, 82, 0.92) 48%,
-      rgba(182, 52, 36, 0.95) 50%,
-      rgba(148, 38, 24, 0.98) 100%
+      rgba(248, 168, 156, 0.98) 0%,
+      rgba(226, 108, 92, 0.95) 47%,
+      rgba(186, 48, 32, 0.97) 50%,
+      rgba(150, 34, 20, 0.99) 82%,
+      rgba(202, 76, 60, 0.95) 100%
     );
   }
 
   .win7-close-btn:hover {
     background: linear-gradient(
       180deg,
-      rgba(255, 168, 156, 0.98) 0%,
-      rgba(235, 82, 62, 0.96) 48%,
-      rgba(210, 42, 24, 0.98) 50%,
-      rgba(176, 30, 16, 1) 100%
+      rgba(255, 184, 172, 1) 0%,
+      rgba(242, 88, 68, 0.98) 47%,
+      rgba(216, 40, 22, 1) 50%,
+      rgba(178, 28, 14, 1) 82%,
+      rgba(226, 72, 54, 0.98) 100%
     );
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 0 8px rgba(255, 95, 75, 0.85);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.98),
+      0 0 10px rgba(255, 98, 76, 0.95);
   }
 
   /* =========================================================================
@@ -1007,7 +1018,7 @@ combined_html = r"""
     max-width: 98vw;
     position: relative;
     overflow: hidden;
-    transform-origin: center center;
+    transform-origin: top center;
     transition: width 0.26s cubic-bezier(0.22, 1, 0.36, 1),
                 max-width 0.26s cubic-bezier(0.22, 1, 0.36, 1),
                 transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
@@ -1782,18 +1793,18 @@ combined_html = r"""
         </div>
         <div class="window-controls win7-aero-controls">
           <button type="button" class="win7-ctrl-btn win7-min-btn" id="d_minBtn" title="Shrink UI" aria-label="Shrink UI">
-            <svg viewBox="0 0 12 10" width="11" height="9" aria-hidden="true">
-              <rect x="1.5" y="6" width="9" height="2.2" rx="0.4" fill="#ffffff" stroke="#1b2d42" stroke-width="0.9"/>
+            <svg viewBox="0 0 14 12" width="13" height="11" aria-hidden="true">
+              <rect x="1.5" y="7" width="11" height="3.2" rx="0.5" fill="#ffffff" stroke="#182a40" stroke-width="1.05"/>
             </svg>
           </button>
           <button type="button" class="win7-ctrl-btn win7-max-btn" id="d_maxBtn" title="Grow UI" aria-label="Grow UI">
-            <svg viewBox="0 0 12 10" width="11" height="9" aria-hidden="true">
-              <path d="M1.5 1.2h9v7.6h-9z M2.9 3.6v3.8h6.2V3.6z" fill="#ffffff" fill-rule="evenodd" stroke="#1b2d42" stroke-width="0.85" stroke-linejoin="round"/>
+            <svg viewBox="0 0 14 12" width="13" height="11" aria-hidden="true">
+              <path d="M1.4 1.2h11.2v9.6H1.4z M3.3 4.1v4.8h7.4V4.1z" fill="#ffffff" fill-rule="evenodd" stroke="#182a40" stroke-width="0.95" stroke-linejoin="round"/>
             </svg>
           </button>
           <button type="button" class="win7-ctrl-btn win7-close-btn" id="d_closeBtn" title="Close" aria-label="Close">
-            <svg viewBox="0 0 12 10" width="11" height="9" aria-hidden="true">
-              <path d="M2.2 1.4 L4.1 1.4 L6 3.7 L7.9 1.4 L9.8 1.4 L7.1 5 L9.8 8.6 L7.9 8.6 L6 6.3 L4.1 8.6 L2.2 8.6 L4.9 5 Z" fill="#ffffff" stroke="#451212" stroke-width="0.85" stroke-linejoin="round"/>
+            <svg viewBox="0 0 14 12" width="14" height="11" aria-hidden="true">
+              <path d="M2.2 1.2 L4.8 1.2 L7 4 L9.2 1.2 L11.8 1.2 L8.5 6 L11.8 10.8 L9.2 10.8 L7 8 L4.8 10.8 L2.2 10.8 L5.5 6 Z" fill="#ffffff" stroke="#3f0f0f" stroke-width="0.95" stroke-linejoin="round"/>
             </svg>
           </button>
         </div>
@@ -1966,18 +1977,18 @@ combined_html = r"""
       </div>
       <div class="window-controls win7-aero-controls">
         <button type="button" class="win7-ctrl-btn win7-min-btn" id="m_minBtn" title="Shrink UI" aria-label="Shrink UI">
-          <svg viewBox="0 0 12 10" width="11" height="9" aria-hidden="true">
-            <rect x="1.5" y="6" width="9" height="2.2" rx="0.4" fill="#ffffff" stroke="#1b2d42" stroke-width="0.9"/>
+          <svg viewBox="0 0 14 12" width="13" height="11" aria-hidden="true">
+            <rect x="1.5" y="7" width="11" height="3.2" rx="0.5" fill="#ffffff" stroke="#182a40" stroke-width="1.05"/>
           </svg>
         </button>
         <button type="button" class="win7-ctrl-btn win7-max-btn" id="m_maxBtn" title="Grow UI" aria-label="Grow UI">
-          <svg viewBox="0 0 12 10" width="11" height="9" aria-hidden="true">
-            <path d="M1.5 1.2h9v7.6h-9z M2.9 3.6v3.8h6.2V3.6z" fill="#ffffff" fill-rule="evenodd" stroke="#1b2d42" stroke-width="0.85" stroke-linejoin="round"/>
+          <svg viewBox="0 0 14 12" width="13" height="11" aria-hidden="true">
+            <path d="M1.4 1.2h11.2v9.6H1.4z M3.3 4.1v4.8h7.4V4.1z" fill="#ffffff" fill-rule="evenodd" stroke="#182a40" stroke-width="0.95" stroke-linejoin="round"/>
           </svg>
         </button>
         <button type="button" class="win7-ctrl-btn win7-close-btn" id="m_closeBtn" title="Close" aria-label="Close">
-          <svg viewBox="0 0 12 10" width="11" height="9" aria-hidden="true">
-            <path d="M2.2 1.4 L4.1 1.4 L6 3.7 L7.9 1.4 L9.8 1.4 L7.1 5 L9.8 8.6 L7.9 8.6 L6 6.3 L4.1 8.6 L2.2 8.6 L4.9 5 Z" fill="#ffffff" stroke="#451212" stroke-width="0.85" stroke-linejoin="round"/>
+          <svg viewBox="0 0 14 12" width="14" height="11" aria-hidden="true">
+            <path d="M2.2 1.2 L4.8 1.2 L7 4 L9.2 1.2 L11.8 1.2 L8.5 6 L11.8 10.8 L9.2 10.8 L7 8 L4.8 10.8 L2.2 10.8 L5.5 6 Z" fill="#ffffff" stroke="#3f0f0f" stroke-width="0.95" stroke-linejoin="round"/>
           </svg>
         </button>
       </div>
@@ -3129,7 +3140,7 @@ combined_html = r"""
     let liveResizeTimer = null;
 
     function applyUiScale() {
-      mainWindow.style.transformOrigin = "center center";
+      mainWindow.style.transformOrigin = isMobile ? "top center" : "center center";
       mainWindow.style.transform = "scale(" + uiScale.toFixed(2) + ")";
     }
 
