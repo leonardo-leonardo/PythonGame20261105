@@ -94,81 +94,153 @@ combined_html = r"""
     display: flex;
     gap: 0;
     align-items: stretch;
-    border-radius: 0 0 5px 5px;
+    border-radius: 0 0 6px 6px;
     overflow: hidden;
-    border: 1px solid rgba(15, 32, 54, 0.78);
+    border: 1px solid rgba(10, 26, 48, 0.88);
+    border-top: none;
     box-shadow:
-      0 1px 0 rgba(255, 255, 255, 0.72),
-      0 2px 5px rgba(4, 18, 38, 0.32);
+      0 1px 0 rgba(255, 255, 255, 0.85),
+      0 3px 8px rgba(4, 18, 38, 0.42),
+      inset 0 1px 0 rgba(255, 255, 255, 0.55);
     flex-shrink: 0;
-    height: 20px;
+    height: 22px;
+    background: rgba(15, 35, 62, 0.35);
   }
 
   .win7-ctrl-btn {
     border: none;
-    border-right: 1px solid rgba(255, 255, 255, 0.55);
+    border-right: 1px solid rgba(255, 255, 255, 0.48);
+    border-left: 1px solid rgba(10, 28, 52, 0.28);
     padding: 0;
     margin: 0;
-    width: 30px;
+    width: 34px;
     height: 100%;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
     position: relative;
+    overflow: hidden;
     background: linear-gradient(
       180deg,
-      rgba(235, 244, 255, 0.96) 0%,
-      rgba(182, 204, 226, 0.90) 47%,
-      rgba(82, 114, 148, 0.92) 50%,
-      rgba(56, 86, 122, 0.96) 82%,
-      rgba(104, 140, 178, 0.92) 100%
+      rgba(245, 250, 255, 0.98) 0%,
+      rgba(198, 218, 238, 0.92) 44%,
+      rgba(86, 120, 158, 0.95) 48%,
+      rgba(50, 82, 118, 0.98) 80%,
+      rgba(98, 140, 184, 0.95) 100%
     );
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.92),
-      inset 0 -1px 2px rgba(255, 255, 255, 0.25);
-    transition: filter 0.12s ease, box-shadow 0.12s ease;
+      inset 0 1px 0 rgba(255, 255, 255, 0.96),
+      inset 0 -2px 3px rgba(170, 220, 255, 0.34),
+      inset 1px 0 0 rgba(255, 255, 255, 0.35);
+    transition:
+      filter 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.16s ease,
+      transform 0.12s cubic-bezier(0.22, 1, 0.36, 1),
+      background 0.16s ease;
+  }
+
+  .win7-ctrl-btn:first-child {
+    border-left: none;
   }
 
   .win7-ctrl-btn:last-child {
     border-right: none;
   }
 
-  .win7-ctrl-btn:hover {
-    filter: brightness(1.18);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.98),
-      0 0 8px rgba(130, 212, 255, 0.9);
+  .win7-ctrl-btn::after {
+    content: "";
+    position: absolute;
+    top: -40%;
+    left: -120%;
+    width: 65%;
+    height: 180%;
+    background: linear-gradient(
+      115deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.65) 50%,
+      rgba(255, 255, 255, 0) 100%
+    );
+    transform: skewX(-22deg);
+    pointer-events: none;
+    transition: left 0.42s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .win7-ctrl-btn:active {
-    filter: brightness(0.9);
+  .win7-ctrl-btn:hover::after {
+    left: 145%;
+  }
+
+  .win7-ctrl-btn svg {
+    position: relative;
+    z-index: 2;
+    filter: drop-shadow(0 1px 1.2px rgba(4, 16, 32, 0.72));
+    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), filter 0.16s ease;
+  }
+
+  .win7-ctrl-btn:hover {
+    filter: brightness(1.16) saturate(1.15);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 1),
+      inset 0 -3px 6px rgba(155, 228, 255, 0.62),
+      0 0 11px rgba(120, 210, 255, 0.92);
+  }
+
+  .win7-min-btn:hover svg {
+    transform: translateY(1.2px) scale(1.08);
+    filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.85));
+  }
+
+  .win7-max-btn:hover svg {
+    transform: scale(1.12);
+    filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.85));
   }
 
   .win7-close-btn {
-    width: 44px;
+    width: 48px;
     background: linear-gradient(
       180deg,
-      rgba(248, 168, 156, 0.98) 0%,
-      rgba(226, 108, 92, 0.95) 47%,
-      rgba(186, 48, 32, 0.97) 50%,
-      rgba(150, 34, 20, 0.99) 82%,
-      rgba(202, 76, 60, 0.95) 100%
+      rgba(255, 182, 170, 0.99) 0%,
+      rgba(232, 108, 92, 0.96) 44%,
+      rgba(188, 42, 26, 0.98) 48%,
+      rgba(146, 26, 14, 1) 80%,
+      rgba(212, 74, 58, 0.96) 100%
     );
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.92),
+      inset 0 -2px 4px rgba(255, 160, 140, 0.35),
+      inset 1px 0 0 rgba(255, 220, 215, 0.38);
   }
 
   .win7-close-btn:hover {
     background: linear-gradient(
       180deg,
-      rgba(255, 184, 172, 1) 0%,
-      rgba(242, 88, 68, 0.98) 47%,
-      rgba(216, 40, 22, 1) 50%,
-      rgba(178, 28, 14, 1) 82%,
-      rgba(226, 72, 54, 0.98) 100%
+      rgba(255, 198, 186, 1) 0%,
+      rgba(248, 86, 66, 0.99) 44%,
+      rgba(220, 34, 16, 1) 48%,
+      rgba(176, 22, 10, 1) 80%,
+      rgba(236, 72, 52, 1) 100%
     );
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.98),
-      0 0 10px rgba(255, 98, 76, 0.95);
+      inset 0 1px 0 rgba(255, 255, 255, 1),
+      inset 0 -3px 7px rgba(255, 145, 120, 0.65),
+      0 0 14px rgba(255, 86, 62, 0.96);
+  }
+
+  .win7-close-btn:hover svg {
+    transform: scale(1.14) rotate(90deg);
+    filter: drop-shadow(0 0 3.5px rgba(255, 235, 230, 0.92));
+  }
+
+  .win7-ctrl-btn:active {
+    filter: brightness(0.86);
+    transform: translateY(0.5px);
+    box-shadow:
+      inset 0 2px 5px rgba(4, 16, 36, 0.58),
+      inset 0 -1px 2px rgba(255, 255, 255, 0.2);
+  }
+
+  .win7-ctrl-btn:active svg {
+    transform: scale(0.92);
   }
 
   /* =========================================================================
@@ -1793,18 +1865,18 @@ combined_html = r"""
         </div>
         <div class="window-controls win7-aero-controls">
           <button type="button" class="win7-ctrl-btn win7-min-btn" id="d_minBtn" title="Shrink UI" aria-label="Shrink UI">
-            <svg viewBox="0 0 14 12" width="13" height="11" aria-hidden="true">
-              <rect x="1.5" y="7" width="11" height="3.2" rx="0.5" fill="#ffffff" stroke="#182a40" stroke-width="1.05"/>
+            <svg viewBox="0 0 16 14" width="16" height="14" aria-hidden="true">
+              <rect x="1.5" y="7.8" width="13" height="4" rx="0.8" fill="#ffffff" stroke="#102238" stroke-width="1.35"/>
             </svg>
           </button>
           <button type="button" class="win7-ctrl-btn win7-max-btn" id="d_maxBtn" title="Grow UI" aria-label="Grow UI">
-            <svg viewBox="0 0 14 12" width="13" height="11" aria-hidden="true">
-              <path d="M1.4 1.2h11.2v9.6H1.4z M3.3 4.1v4.8h7.4V4.1z" fill="#ffffff" fill-rule="evenodd" stroke="#182a40" stroke-width="0.95" stroke-linejoin="round"/>
+            <svg viewBox="0 0 16 14" width="16" height="14" aria-hidden="true">
+              <path d="M1.4 1.2h13.2v11.6H1.4z M3.8 4.8v5.6h8.4V4.8z" fill="#ffffff" fill-rule="evenodd" stroke="#102238" stroke-width="1.2" stroke-linejoin="round"/>
             </svg>
           </button>
           <button type="button" class="win7-ctrl-btn win7-close-btn" id="d_closeBtn" title="Close" aria-label="Close">
-            <svg viewBox="0 0 14 12" width="14" height="11" aria-hidden="true">
-              <path d="M2.2 1.2 L4.8 1.2 L7 4 L9.2 1.2 L11.8 1.2 L8.5 6 L11.8 10.8 L9.2 10.8 L7 8 L4.8 10.8 L2.2 10.8 L5.5 6 Z" fill="#ffffff" stroke="#3f0f0f" stroke-width="0.95" stroke-linejoin="round"/>
+            <svg viewBox="0 0 16 14" width="16" height="14" aria-hidden="true">
+              <path d="M2 1.2 L5.2 1.2 L8 4.8 L10.8 1.2 L14 1.2 L9.9 7 L14 12.8 L10.8 12.8 L8 9.2 L5.2 12.8 L2 12.8 L6.1 7 Z" fill="#ffffff" stroke="#360909" stroke-width="1.25" stroke-linejoin="round"/>
             </svg>
           </button>
         </div>
@@ -1977,18 +2049,18 @@ combined_html = r"""
       </div>
       <div class="window-controls win7-aero-controls">
         <button type="button" class="win7-ctrl-btn win7-min-btn" id="m_minBtn" title="Shrink UI" aria-label="Shrink UI">
-          <svg viewBox="0 0 14 12" width="13" height="11" aria-hidden="true">
-            <rect x="1.5" y="7" width="11" height="3.2" rx="0.5" fill="#ffffff" stroke="#182a40" stroke-width="1.05"/>
+          <svg viewBox="0 0 16 14" width="16" height="14" aria-hidden="true">
+            <rect x="1.5" y="7.8" width="13" height="4" rx="0.8" fill="#ffffff" stroke="#102238" stroke-width="1.35"/>
           </svg>
         </button>
         <button type="button" class="win7-ctrl-btn win7-max-btn" id="m_maxBtn" title="Grow UI" aria-label="Grow UI">
-          <svg viewBox="0 0 14 12" width="13" height="11" aria-hidden="true">
-            <path d="M1.4 1.2h11.2v9.6H1.4z M3.3 4.1v4.8h7.4V4.1z" fill="#ffffff" fill-rule="evenodd" stroke="#182a40" stroke-width="0.95" stroke-linejoin="round"/>
+          <svg viewBox="0 0 16 14" width="16" height="14" aria-hidden="true">
+            <path d="M1.4 1.2h13.2v11.6H1.4z M3.8 4.8v5.6h8.4V4.8z" fill="#ffffff" fill-rule="evenodd" stroke="#102238" stroke-width="1.2" stroke-linejoin="round"/>
           </svg>
         </button>
         <button type="button" class="win7-ctrl-btn win7-close-btn" id="m_closeBtn" title="Close" aria-label="Close">
-          <svg viewBox="0 0 14 12" width="14" height="11" aria-hidden="true">
-            <path d="M2.2 1.2 L4.8 1.2 L7 4 L9.2 1.2 L11.8 1.2 L8.5 6 L11.8 10.8 L9.2 10.8 L7 8 L4.8 10.8 L2.2 10.8 L5.5 6 Z" fill="#ffffff" stroke="#3f0f0f" stroke-width="0.95" stroke-linejoin="round"/>
+          <svg viewBox="0 0 16 14" width="16" height="14" aria-hidden="true">
+            <path d="M2 1.2 L5.2 1.2 L8 4.8 L10.8 1.2 L14 1.2 L9.9 7 L14 12.8 L10.8 12.8 L8 9.2 L5.2 12.8 L2 12.8 L6.1 7 Z" fill="#ffffff" stroke="#360909" stroke-width="1.25" stroke-linejoin="round"/>
           </svg>
         </button>
       </div>
